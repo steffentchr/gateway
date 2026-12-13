@@ -46,3 +46,9 @@ test('moods', async () => {
   const id = res.html.match(/data-mood="(\d+)"/)![1];
   expect((await browser.get(`/moods/${id}`)).html).toMatch(/name="prompt"/);
 });
+
+test('now', async () => {
+  const res = await browser.get('/now');
+  expect(res.status).toBe(200);
+  expect(res.html).toMatch(/data-empty="no-capsules"/);
+});

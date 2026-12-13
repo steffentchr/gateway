@@ -1,5 +1,6 @@
 import type { Connection } from './connections.ts';
 import type { Platform } from './directory.ts';
+import type { Results } from './generation/service.ts';
 
 // The shapes Gateway shows to MCP clients: snake_case, like the capsule schema.
 
@@ -22,4 +23,15 @@ export function presentPlatformCard(p: Platform) {
 
 export function presentConnection(c: Connection) {
   return { platform_id: c.platformId, connected_at: c.connectedAt.toISOString() };
+}
+
+export function presentResults(r: Results) {
+  return {
+    mood: r.mood,
+    generated_at: r.generatedAt?.toISOString() ?? null,
+    stale: r.stale,
+    running: r.running,
+    last_error: r.lastError,
+    signals: r.signals,
+  };
 }

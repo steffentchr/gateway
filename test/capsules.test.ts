@@ -155,3 +155,10 @@ describe('connections screen', () => {
     await mcp.close();
   });
 });
+
+test('only web URLs are accepted', async () => {
+  const { mcp } = await signedInMcp(t, 'fi');
+  const bad = { ...post('js'), url: 'javascript:alert(1)' };
+  expect(await mcp.callError('push_capsule_section', { platform_id: 'x', section: 'feed', items: [bad] })).toMatch(/feed\.0\.url/);
+  await mcp.close();
+});

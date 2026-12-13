@@ -5,10 +5,14 @@ import { Connections } from './connections.ts';
 import { Directory } from './directory.ts';
 import { McpTokens } from './mcp/tokens.ts';
 import { Moods } from './moods.ts';
+import type { Llm } from './generation/llm.ts';
+import { Generation } from './generation/service.ts';
 
 export interface CoreOptions {
   users: string;
   now?: () => Date;
+  llm: Llm;
+  budgetTokens?: number;
 }
 
 // Everything the web UI and the MCP tools share. Neither front door holds logic the other lacks.
@@ -24,7 +28,10 @@ export function createCore(sql: Sql, options: CoreOptions) {
   const capsules = new Capsules(sql, directory, connections, async (accountId) => {
     await sql`update accounts set capsules_changed_at = clock_timestamp() where id = ${accountId}`;
   });
-  return { sql, now, accounts, directory, connections, tokens, capsules, moods };
+  const generation = new Generation({ sql, llm: options.llm, capsules, moods, now, budgetTokens: options.budgetTokens ?? 30_000 });
+  moods.onSaved(async (accountId, moodId) => void generation.trigger(accountId, moodId));
+  moods.onBecameCurrent((accountId, moodId) => generation.whenBecameCurrent(accountId, moodId));
+  return { sql, now, accounts, directory, connections, tokens, capsules, moods, generation };
 }
 
 export type Core = ReturnType<typeof createCore>;

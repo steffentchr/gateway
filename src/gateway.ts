@@ -2,6 +2,7 @@ import express from 'express';
 import cookieParser from 'cookie-parser';
 import { connect, migrate } from './db/db.ts';
 import { createCore } from './core.ts';
+import { UnconfiguredLlm, type Llm } from './generation/llm.ts';
 import { seedDirectory } from './directory.ts';
 import { mcpHandler } from './mcp/server.ts';
 import { webRoutes } from './web/routes.ts';
@@ -13,13 +14,20 @@ export interface GatewayOptions {
   secureCookies?: boolean;
   directoryPath?: URL | string;
   now?: () => Date;
+  llm?: Llm;
+  budgetTokens?: number;
 }
 
 export async function createGateway(options: GatewayOptions) {
   const sql = connect(options.databaseUrl);
   await migrate(sql);
   await seedDirectory(sql, options.directoryPath);
-  const core = createCore(sql, { users: options.users, now: options.now });
+  const core = createCore(sql, {
+    users: options.users,
+    now: options.now,
+    llm: options.llm ?? new UnconfiguredLlm(),
+    budgetTokens: options.budgetTokens,
+  });
 
   const app = express();
   app.set('trust proxy', true);
@@ -44,6 +52,7 @@ export async function createGateway(options: GatewayOptions) {
     scheduler,
     async close() {
       clearInterval(timer);
+      await core.generation.idle();
       await sql.end();
     },
   };

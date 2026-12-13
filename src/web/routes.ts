@@ -8,6 +8,7 @@ import { layout } from './layout.ts';
 import { connectPage, platformPage } from './pages/connect.ts';
 import { capsulePage, connectionsPage } from './pages/connections.ts';
 import { mcpPage } from './pages/mcp.ts';
+import { nowPage } from './pages/now.ts';
 import { moodEditPage, moodsPage } from './pages/moods.ts';
 import { parseWindowLines } from '../moods.ts';
 import { signInPage } from './pages/sign-in.ts';
@@ -46,7 +47,7 @@ export function webRoutes(core: Core, options: WebOptions) {
     }
   };
 
-  router.get('/', (_req, res) => res.redirect(303, '/connect'));
+  router.get('/', (_req, res) => res.redirect(303, '/now'));
 
   router.get('/sign-in', (_req, res) => {
     res.type('html').send(layout('Sign in', signInPage()).value);
@@ -64,13 +65,33 @@ export function webRoutes(core: Core, options: WebOptions) {
       secure: options.secureCookies,
       maxAge: 1000 * 60 * 60 * 24 * 30,
     });
-    res.redirect(303, '/connect');
+    res.redirect(303, result.isNew ? '/connect' : '/now');
   });
 
   router.post('/sign-out', (_req, res) => {
     res.clearCookie(SESSION_COOKIE);
     res.redirect(303, '/sign-in');
   });
+
+  router.get('/now', page('Now', async (_req, _res, account) => nowPage(core, account)));
+
+  router.post('/now/refresh', page('Now', async (_req, res, account) => {
+    await core.generation.refresh(account.id);
+    res.redirect(303, '/now');
+  }));
+
+  router.post('/now/done', page('Now', async (req, res, account) => {
+    const posts = [req.body.posts ?? []]
+      .flat()
+      .map(String)
+      .filter((r) => r.includes(':'))
+      .map((r) => {
+        const at = r.indexOf(':');
+        return { platform_id: r.slice(0, at), native_id: r.slice(at + 1) };
+      });
+    await core.generation.markDone(account.id, posts);
+    res.redirect(303, '/now');
+  }));
 
   router.get('/connect', page('Connect', (req, _res, account) => connectPage(core, account, req.query as Record<string, string>)));
 

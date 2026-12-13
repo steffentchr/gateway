@@ -6,7 +6,7 @@ import { capsuleJsonSchema, type Capsule } from '../capsules.ts';
 import type { Core } from '../core.ts';
 import { GatewayError } from '../errors.ts';
 import { DAYS } from '../moods.ts';
-import { presentConnection, presentPlatform, presentPlatformCard } from '../present.ts';
+import { presentConnection, presentPlatform, presentPlatformCard, presentResults } from '../present.ts';
 
 type Handler<S extends ZodRawShape> = (args: z.infer<z.ZodObject<S>>) => Promise<unknown>;
 
@@ -131,6 +131,35 @@ export function buildMcpServer(core: Core, accountId: number) {
   addTool(server, 'set_time_zone', 'Set the IANA time zone mood windows use, e.g. Europe/Copenhagen.', { time_zone: z.string() }, async (a) => {
     await core.moods.setTimeZone(accountId, a.time_zone);
   });
+
+  addTool(
+    server,
+    'get_results',
+    "Signals for a mood (the current mood by default): what's worth the user's attention, each linking to its posts. Also says when they were generated and whether capsules changed since.",
+    { mood_id: z.number().int().optional() },
+    async (a) => presentResults(await core.generation.results(accountId, a.mood_id)),
+  );
+
+  addTool(
+    server,
+    'refresh',
+    'Generate results for a mood (the current mood by default). With wait, returns the fresh results; otherwise it runs in the background.',
+    { mood_id: z.number().int().optional(), wait: z.boolean().optional() },
+    async (a) => {
+      const moodId = await core.generation.refresh(accountId, a.mood_id, a.wait);
+      return presentResults(await core.generation.results(accountId, moodId));
+    },
+  );
+
+  addTool(
+    server,
+    'mark_done',
+    'Mark posts as dealt with. They never come back as signals, in any mood.',
+    { posts: z.array(z.object({ platform_id: z.string(), native_id: z.string() })).min(1) },
+    async (a) => {
+      await core.generation.markDone(accountId, a.posts);
+    },
+  );
 
   return server;
 }

@@ -4,25 +4,28 @@ import type { Connections } from './connections.ts';
 import type { Directory } from './directory.ts';
 import { GatewayError, NotFoundError } from './errors.ts';
 
+// Capsule URLs become links on Gateway's pages, so only web URLs are accepted.
+const webUrl = () => z.url({ protocol: /^https?$/ });
+
 const extensions = z.record(z.string(), z.unknown()).optional().describe('Platform-specific fields, kept as pushed');
 
 const person = z.strictObject({
   native_id: z.string().min(1),
   display_name: z.string(),
   username: z.string().optional(),
-  profile_url: z.url().optional(),
+  profile_url: webUrl().optional(),
   extensions,
 });
 const personRef = person.omit({ extensions: true });
 
 const post = z.strictObject({
   native_id: z.string().min(1),
-  url: z.url().describe('Required: every signal deep-links to its posts'),
+  url: webUrl().describe('Required: every signal deep-links to its posts'),
   author: personRef,
   created_at: z.iso.datetime({ offset: true }),
   text: z.string().optional(),
-  links: z.array(z.url()).optional(),
-  media: z.array(z.strictObject({ type: z.string(), url: z.url() })).optional(),
+  links: z.array(webUrl()).optional(),
+  media: z.array(z.strictObject({ type: z.string(), url: webUrl() })).optional(),
   group_native_id: z.string().optional(),
   extensions,
 });
@@ -30,7 +33,7 @@ const post = z.strictObject({
 const group = z.strictObject({
   native_id: z.string().min(1),
   name: z.string(),
-  url: z.url().optional(),
+  url: webUrl().optional(),
   description: z.string().optional(),
   member_count: z.number().int().optional(),
   extensions,
@@ -39,7 +42,7 @@ const group = z.strictObject({
 const event = z.strictObject({
   native_id: z.string().min(1),
   name: z.string(),
-  url: z.url().optional(),
+  url: webUrl().optional(),
   starts_at: z.iso.datetime({ offset: true }),
   ends_at: z.iso.datetime({ offset: true }).optional(),
   location: z.string().optional(),
@@ -49,9 +52,9 @@ const event = z.strictObject({
 const identity = z.strictObject({
   username: z.string(),
   display_name: z.string(),
-  profile_url: z.url().optional(),
+  profile_url: webUrl().optional(),
   bio: z.string().optional(),
-  avatar_url: z.url().optional(),
+  avatar_url: webUrl().optional(),
   native_id: z.string().optional(),
   extensions,
 });

@@ -54,12 +54,13 @@ function overlaps(a: MoodWindow, b: MoodWindow) {
   return a.days.some((d) => b.days.includes(d)) && a.start < b.end && b.start < a.end;
 }
 
-export type BecameCurrent = (accountId: number, moodId: number) => Promise<void>;
+export type MoodListener = (accountId: number, moodId: number) => Promise<void>;
 
 export class Moods {
   private readonly sql: Sql;
   private readonly now: () => Date;
-  private readonly becameCurrent: BecameCurrent[] = [];
+  private readonly becameCurrent: MoodListener[] = [];
+  private readonly saved: MoodListener[] = [];
 
   constructor(sql: Sql, now: () => Date) {
     this.sql = sql;
@@ -67,8 +68,13 @@ export class Moods {
   }
 
   // Every route into a mood becoming current (by hand, by window, by deletion) ends here.
-  onBecameCurrent(listener: BecameCurrent) {
+  onBecameCurrent(listener: MoodListener) {
     this.becameCurrent.push(listener);
+  }
+
+  // Called when a mood is created, or its name or prompt changes.
+  onSaved(listener: MoodListener) {
+    this.saved.push(listener);
   }
 
   async createDefault(accountId: number) {
@@ -97,6 +103,7 @@ export class Moods {
     const [mood] = await this.sql<Mood[]>`
       insert into moods (account_id, name, prompt, windows) values (${accountId}, ${fields.name}, ${fields.prompt}, ${this.sql.json(windows as any)})
       returning id, name, prompt, windows`;
+    for (const listener of this.saved) await listener(accountId, mood.id);
     return mood;
   }
 
@@ -107,7 +114,9 @@ export class Moods {
     const [mood] = await this.sql<Mood[]>`
       update moods set name = ${fields.name}, prompt = ${fields.prompt}, windows = ${this.sql.json(windows as any)}
       where id = ${moodId} returning id, name, prompt, windows`;
-    return { mood, promptChanged: fields.name !== existing.name || fields.prompt !== existing.prompt };
+    const promptChanged = fields.name !== existing.name || fields.prompt !== existing.prompt;
+    if (promptChanged) for (const listener of this.saved) await listener(accountId, mood.id);
+    return { mood, promptChanged };
   }
 
   async delete(accountId: number, moodId: number) {
