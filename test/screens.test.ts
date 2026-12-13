@@ -33,3 +33,9 @@ test('MCP', async () => {
   const res = await browser.get('/mcp');
   expect(res.html).toMatch(/claude mcp add --transport http gateway http:\/\/127\.0\.0\.1:\d+\/mcp/);
 });
+
+test('connections', async () => {
+  const res = await browser.get('/connections');
+  expect(res.status).toBe(200);
+  expect(res.html).toMatch(/Connections/);
+});

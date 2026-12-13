@@ -6,6 +6,7 @@ import { GatewayError, NotFoundError } from '../errors.ts';
 import { html, type Html } from './html.ts';
 import { layout } from './layout.ts';
 import { connectPage, platformPage } from './pages/connect.ts';
+import { capsulePage, connectionsPage } from './pages/connections.ts';
 import { mcpPage } from './pages/mcp.ts';
 import { signInPage } from './pages/sign-in.ts';
 
@@ -81,6 +82,17 @@ export function webRoutes(core: Core, options: WebOptions) {
   router.post('/connect/:id/disconnect', page('Connect', async (req, res, account) => {
     await core.connections.disconnect(account.id, String(req.params.id));
     res.redirect(303, localPath(req.body.back, '/connect'));
+  }));
+
+  router.get('/connections', page('Connections', async (_req, _res, account) => connectionsPage(core, account)));
+
+  router.get('/connections/:id/capsule', page('Capsule', async (req, _res, account) => capsulePage(core, account, String(req.params.id))));
+
+  router.post('/connections/:id/disconnect', page('Connections', async (req, res, account) => {
+    const platformId = String(req.params.id);
+    await core.connections.disconnect(account.id, platformId);
+    if (req.body.delete_capsule === '1') await core.capsules.delete(account.id, platformId);
+    res.redirect(303, '/connections');
   }));
 
   router.get('/mcp', page('MCP', async (req, _res, account) => mcpPage(core, account, req)));

@@ -7,7 +7,7 @@ const PAGE_SIZE = 60;
 
 function platformRow(p: Platform, connected: boolean, back: string) {
   return html`
-<div class="card" data-platform="${p.id}" data-connected="${connected}">
+<div class="card" data-platform="${p.id}" data-connected="${String(connected)}">
   <div class="row">
     <a href="/platforms/${p.id}"><strong>${p.name}</strong></a>
     ${p.country ? html`<span class="muted">${p.country}</span>` : ''}

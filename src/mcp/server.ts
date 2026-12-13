@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { z, type ZodRawShape } from 'zod';
+import { capsuleJsonSchema, type Capsule } from '../capsules.ts';
 import type { Core } from '../core.ts';
 import { GatewayError } from '../errors.ts';
 import { presentConnection, presentPlatform, presentPlatformCard } from '../present.ts';
@@ -18,6 +19,14 @@ function addTool<S extends ZodRawShape>(server: McpServer, name: string, descrip
       throw err;
     }
   }) as any);
+}
+
+// What a push returns: enough to confirm it landed, without echoing the whole capsule.
+function summarize(capsule: Capsule) {
+  const counts = Object.fromEntries(
+    (['posts', 'feed', 'groups', 'events', 'contacts'] as const).filter((s) => capsule[s]).map((s) => [s, capsule[s]!.length]),
+  );
+  return { platform: capsule.platform, pushed_at: capsule.pushed_at, has_identity: Boolean(capsule.identity), counts };
 }
 
 export function buildMcpServer(core: Core, accountId: number) {
@@ -57,8 +66,37 @@ export function buildMcpServer(core: Core, accountId: number) {
     await core.connections.connect(accountId, a.platform_id);
   });
 
-  addTool(server, 'disconnect_platform', 'Disconnect a platform. With delete_capsule, its capsule is deleted too.', { platform_id: z.string(), delete_capsule: z.boolean().optional() }, async (a) => {
+  addTool(server, 'disconnect_platform', 'Disconnect a platform; its capsule stops feeding moods. With delete_capsule, the capsule is deleted too.', { platform_id: z.string(), delete_capsule: z.boolean().optional() }, async (a) => {
     await core.connections.disconnect(accountId, a.platform_id);
+    if (a.delete_capsule) await core.capsules.delete(accountId, a.platform_id);
+  });
+
+  addTool(server, 'get_capsule_schema', 'JSON Schema for a capsule: identity, posts, feed, groups, events, contacts and extensions. Every section is optional; a missing section means "not pushed", an empty list means "pushed, none there".', {}, async () =>
+    capsuleJsonSchema(),
+  );
+
+  addTool(server, 'get_capsule', "The user's capsule for a platform.", { platform_id: z.string() }, async (a) => core.capsules.get(accountId, a.platform_id));
+
+  const mode = z.enum(['merge', 'replace']).optional().describe('merge (default) adds or updates items by native_id; replace starts each pushed section over');
+
+  addTool(
+    server,
+    'push_capsule',
+    'Push capsule sections for a platform. Only the sections present are touched. Connects the platform if needed.',
+    { platform_id: z.string(), capsule: z.record(z.string(), z.unknown()).describe('See get_capsule_schema'), mode },
+    async (a) => summarize(await core.capsules.push(accountId, a.platform_id, a.capsule, a.mode)),
+  );
+
+  addTool(
+    server,
+    'push_capsule_section',
+    'Push one capsule section: a list of items for posts, feed, groups, events or contacts, or an object for identity or extensions. Connects the platform if needed.',
+    { platform_id: z.string(), section: z.string(), items: z.unknown(), mode },
+    async (a) => summarize(await core.capsules.pushSection(accountId, a.platform_id, a.section, a.items, a.mode)),
+  );
+
+  addTool(server, 'delete_capsule', "Delete the user's capsule for a platform.", { platform_id: z.string() }, async (a) => {
+    await core.capsules.delete(accountId, a.platform_id);
   });
 
   return server;
