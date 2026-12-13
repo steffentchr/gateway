@@ -1,0 +1,1667 @@
+[
+ {
+  "idx": 286,
+  "card": {
+   "summary": "Artfinder is an online marketplace where independent artists sell original art, prints, sculptures and photography. Buyers browse and filter listings, follow artists, reserve artworks and can commission custom pieces. It also offers a personal shopping service with curators.",
+   "audience": "Art buyers and independent artists selling their work",
+   "features": [
+    "artist shops",
+    "artwork listings",
+    "following artists",
+    "custom commissions",
+    "personal shopping curators",
+    "gift cards"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.artfinder.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 287,
+  "card": {
+   "summary": "Friendica is free, open-source, decentralised social network software that federates with other servers (Diaspora, Hubzilla, ActivityPub and OStatus based). People join an instance or host their own, and post, message and share with fine-grained access control.",
+   "audience": "People wanting a privacy-focused, self-hostable federated social network",
+   "features": [
+    "item-level access lists",
+    "private groups",
+    "one-to-one messaging",
+    "federation with other networks",
+    "public profiles",
+    "customisable themes"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://friendi.ca/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 288,
+  "card": {
+   "summary": "Pozamiatane.pl is a Polish online service for booking vetted independent cleaners for homes and offices. Customers enter a postal code, choose date and parameters, and pay online; cleaners are reviewed by customers. There is little social interaction beyond booking and reviews.",
+   "audience": "Busy households and offices in Polish cities needing cleaning",
+   "features": [
+    "cleaner booking",
+    "customer reviews",
+    "recurring bookings",
+    "online payment"
+   ],
+   "languages": [
+    "pl",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://pozamiatane.pl/",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 289,
+  "card": {
+   "summary": "Sammenholdet is a free Danish Cancer Society app where a person with cancer and their family and friends gather in a closed group. They share updates in one place and coordinate practical help. The crawled pages mostly cover other cancer.dk content, such as the Cancerforum support groups.",
+   "audience": "People with cancer and their family and friends in Denmark",
+   "features": [
+    "closed groups",
+    "shared updates",
+    "practical help coordination",
+    "support groups (Cancerforum)"
+   ],
+   "languages": [
+    "da"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 290,
+  "card": {
+   "summary": "HandIt! is a neighbourhood marketplace where users post everyday tasks such as cleaning or repairs and nearby helpers apply. Users can also lend and borrow items. Payments run via Stripe, and ratings, reviews and in-app chat support trust.",
+   "audience": "Neighbours in Romania and the EU who need or offer help and item lending",
+   "features": [
+    "task posting",
+    "helper applications",
+    "item borrowing and lending",
+    "ratings and reviews",
+    "in-app chat",
+    "community feedback roadmap"
+   ],
+   "languages": [
+    "en",
+    "ro",
+    "ko"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.handit.me/en",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 291,
+  "card": {
+   "summary": "Carwow is a UK online car marketplace that connects buyers with dealers and brands, with car reviews, price comparisons and deals. Pages are mainly editorial reviews and listings rather than user interaction.",
+   "audience": "Car buyers in the UK",
+   "features": [
+    "car reviews",
+    "dealer offers",
+    "price comparison",
+    "EV deals"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 292,
+  "card": {
+   "summary": "mobifriends is a Spanish-origin social platform for meeting new people, for friendship and dating. Users create free profiles, browse verified profiles by location and interest, and chat by text or video.",
+   "audience": "People seeking friends or dates, mainly Spanish-speaking",
+   "features": [
+    "profiles",
+    "text chat",
+    "video chat",
+    "verified profiles",
+    "search filters",
+    "location-based browsing"
+   ],
+   "languages": [
+    "es",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.mobifriends.com/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 293,
+  "card": {
+   "summary": "Bouncing Ball is a French online animation school with live classes led by working studio professionals, plus a Discord community. Per the Rebuild line it is a community of students, recruiters and professionals who share work. The pages focus on paid courses.",
+   "audience": "Animation students and professionals, mainly French-speaking",
+   "features": [
+    "live classes with mentors",
+    "Discord community",
+    "demo reel reviews",
+    "masterclasses"
+   ],
+   "languages": [
+    "fr",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.bouncingball.fr/en/contact/",
+   "capsule_sections": [
+    "identity",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 294,
+  "card": {
+   "summary": "Orbi is a Danish chat app positioned between messaging apps and social media. It offers private end-to-end encrypted chat, events and birthday reminders, with friend requests and control over who can message you. It is currently in beta.",
+   "audience": "Danish users wanting a private alternative to Messenger or WhatsApp",
+   "features": [
+    "private chats",
+    "event planning",
+    "birthday reminders",
+    "friend requests",
+    "blocking",
+    "chat filtering"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://orbichat.io/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 295,
+  "card": {
+   "summary": "Lapse is a British photo-sharing app that works like a disposable camera for sharing photos with friends rather than followers. It is iOS only and in friends-only early access, where users must be invited.",
+   "audience": "Friends sharing photos privately, iOS users",
+   "features": [
+    "disposable-camera photo sharing",
+    "friends-only network",
+    "invites",
+    "contact access"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": false,
+    "ios": true,
+    "android": false
+   },
+   "signup_url": "https://lapse.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 296,
+  "card": {
+   "summary": "KanAlle (CanAll) is a free Danish scheduling tool for finding a meeting time that suits everyone. An organiser creates a poll and emails invitations; participants respond without logging in. It is a utility rather than a social network.",
+   "audience": "People organising meetings in Denmark",
+   "features": [
+    "scheduling polls",
+    "email invitations",
+    "participant groups",
+    "document sharing"
+   ],
+   "languages": [
+    "da",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://kanalle.dk/en",
+   "capsule_sections": [
+    "identity",
+    "events"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 297,
+  "card": {
+   "summary": "Little Bridge is an English-learning platform for children aged 6-12 with a moderated social network called DigiPals. Kids create a profile, message friends from other countries and use learning content; parents manage accounts through a dashboard.",
+   "audience": "Children aged 6-12 learning English, and their parents and teachers",
+   "features": [
+    "DigiPals community",
+    "moderated messaging",
+    "child profiles",
+    "parent dashboard",
+    "teacher dashboard",
+    "learning content"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.littlebridge.com/join-today/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 298,
+  "card": {
+   "summary": "Footy Addicts is a UK platform where casual football players find, book and organise local games. Organisers get attendance tracking and waiting lists, and there are city pages and a mobile app.",
+   "audience": "Casual football players and game organisers in the UK",
+   "features": [
+    "game listings",
+    "game booking",
+    "game hosting tools",
+    "waiting lists",
+    "player stats",
+    "city communities"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": true
+   },
+   "signup_url": "https://footyaddicts.com/users/sign_up",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 299,
+  "card": {
+   "summary": "Revyze is a mobile learning app where students watch short videos and take quizzes made by other students and teachers for curricula such as GCSE, A-Level, SAT and AP. Users can create and share videos and quizzes; there is a free tier and paid Revyze Plus.",
+   "audience": "Secondary school students in France and the UK preparing for exams",
+   "features": [
+    "short student-made videos",
+    "quizzes",
+    "user profiles",
+    "content sharing",
+    "revision capsules"
+   ],
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://revyze.fr/getapp",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 300,
+  "card": {
+   "summary": "blento is an open-source personal website builder on the AT Protocol (Bluesky ecosystem), where users keep their data on their own personal data server. People build pages from customisable cards (links, text, media, maps) and a public beta lists recently updated community pages.",
+   "audience": "People with a Bluesky/atproto identity wanting a personal page",
+   "features": [
+    "personal pages",
+    "customisable cards",
+    "atproto identity",
+    "community page discovery",
+    "blog posts"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://blento.app/",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 301,
+  "card": {
+   "summary": "Equals is a Dutch organisation supporting women in careers, tech and entrepreneurship through a member club, programs, events, role-model campaigns and tuition-free Dutch courses. The crawled pages describe programs and campaigns more than an app.",
+   "audience": "Women in tech and entrepreneurship in the Netherlands",
+   "features": [
+    "member club",
+    "events",
+    "role-model campaigns",
+    "entrepreneurship programs",
+    "job listings"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 302,
+  "card": {
+   "summary": "Lounges.tv is a UK pay-per-view live streaming platform where creators, artists and venues sell tickets and subscriptions to live and on-demand events and keep 80 percent of revenue. Fans follow creator profiles and can book meet and greets.",
+   "audience": "Creators, artists and venues hosting paid streams, and their fans",
+   "features": [
+    "pay-per-view streams",
+    "creator profiles",
+    "following creators",
+    "subscriptions",
+    "tips",
+    "meet and greet booking"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://lounges.tv/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 303,
+  "card": {
+   "summary": "LesBeSocial is a social app for lesbian, bisexual and queer women and non-binary people, founded in 2011. Members browse profiles, chat, share media, join interest groups and find local events and nearby members on a map. It positions itself as friendship-focused, not dating.",
+   "audience": "LGBTQ women and non-binary people worldwide",
+   "features": [
+    "profiles",
+    "chat",
+    "interest groups",
+    "event calendar",
+    "map of nearby members",
+    "moderated profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://lesbesocial.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 304,
+  "card": {
+   "summary": "Make.org is a French civic participation platform that runs citizen consultations, where people submit and vote on proposals about topics such as climate, women's rights or AI. Partners such as companies and public bodies sponsor consultations, and some use an AI Q&A tool.",
+   "audience": "Citizens in France and Europe, and organisations running consultations",
+   "features": [
+    "citizen consultations",
+    "proposal submission",
+    "voting on proposals",
+    "partner-run events",
+    "AI Q&A on topics"
+   ],
+   "languages": [
+    "fr",
+    "en",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 305,
+  "card": {
+   "summary": "Needle.social is a French platform from academic research where users collect findings (articles, books, films, music, games) on a personal thread and discover others with shared interests. It avoids attention capture and personal branding.",
+   "audience": "People wanting a slower, interest-based discovery network, French-speaking",
+   "features": [
+    "findings cards",
+    "personal thread",
+    "shared interests discovery",
+    "collaborative additions",
+    "bug reporting"
+   ],
+   "languages": [
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://needle.social/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 306,
+  "card": {
+   "summary": "Future Maps is an app and cooperative for finding vegan and sustainable restaurants and cafes in Germany, Austria and Switzerland, with a transparency-focused sustainability rating and EU-hosted, non-tracking privacy. The cooperative runs volunteer city communities and events. The pages emphasise the map and ratings over social interaction.",
+   "audience": "People seeking sustainable and vegan places in German-speaking Europe",
+   "features": [
+    "sustainability ratings",
+    "map of venues",
+    "cooperative membership",
+    "city community volunteers",
+    "community events"
+   ],
+   "languages": [
+    "en",
+    "de"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://future.coop/membership",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 307,
+  "card": {
+   "summary": "ManoMano is a French online marketplace for DIY, home improvement and gardening products, with product listings, comparisons and delivery and returns. It is a shop with no social layer in the pages.",
+   "audience": "DIY and gardening shoppers, individuals and professionals in France",
+   "features": [
+    "product listings",
+    "product comparisons",
+    "seller marketplace"
+   ],
+   "languages": [
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 308,
+  "card": {
+   "summary": "SocialHuman is a Finnish social app where every photo and video must be captured live in the in-app camera and passes authenticity checks before posting. It has feeds from people you follow, groups and private messaging, for adults 18 and over.",
+   "audience": "Adults wanting a feed of verified human-made posts",
+   "features": [
+    "in-app camera posts",
+    "post verification",
+    "follow feeds",
+    "groups",
+    "private messaging",
+    "trust score"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://socialhuman.dev/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 309,
+  "card": {
+   "summary": "Vennjoy is an Estonian platform for discovering and saving films, series, games, books, concerts and activities, and sharing them with friends. Users pick a handle, keep a private collection with public or private profile, and start conversations about finds. The public catalog can be browsed without an account.",
+   "audience": "People who want to discover entertainment and plan activities with friends",
+   "features": [
+    "personal collections",
+    "handles",
+    "public or private profiles",
+    "friend sharing",
+    "discovery catalog",
+    "feed of discoveries"
+   ],
+   "languages": [
+    "en",
+    "es",
+    "fr",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://vennjoy.com/en/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 310,
+  "card": {
+   "summary": "WayBack is a Danish social memory app that lets friends find shared past moments through timeline comparison, get venue recommendations and send activity invitations. Photo data stays on the device unless shared. A business side lets venues send time-based promotions. Marked as new.",
+   "audience": "Friends in Denmark wanting to share memories and plan meetups, and local venues",
+   "features": [
+    "shared memory timelines",
+    "activity invitations",
+    "venue recommendations",
+    "privacy controls",
+    "venue promotions"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "events",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 311,
+  "card": {
+   "summary": "Leaflet is a publishing platform for blogs and newsletters, with independent publications hosted at subdomains. Authors write posts and readers can subscribe. The crawled pages are publications by individual authors.",
+   "audience": "Writers, bloggers and newsletter authors",
+   "features": [
+    "publications",
+    "blog posts",
+    "newsletter subscriptions",
+    "public author pages"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://leaflet.pub/",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 312,
+  "card": {
+   "summary": "WeHunt is a Swedish app for hunters with maps, real-time tracking of hunters and dogs, team communication and hunt planning, plus an accessory shop and optional paid plans. It reports a large active user base and a desktop version for planning.",
+   "audience": "Hunters and hunting teams in the Nordics",
+   "features": [
+    "hunting teams",
+    "live location tracking",
+    "shared maps",
+    "team chat",
+    "hunt calendar",
+    "team documents"
+   ],
+   "languages": [
+    "en",
+    "sv"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://wehunt.app/en/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 313,
+  "card": {
+   "summary": "10er is a Danish donation platform where creators, mainly podcasters, get recurring or per-episode support from fans. Supporters pay via Stripe and may receive extras such as ad-free episodes. Each creator has a public support page.",
+   "audience": "Danish podcasters and creators, and their supporters",
+   "features": [
+    "creator support pages",
+    "per-episode or monthly support",
+    "supporter perks",
+    "payouts"
+   ],
+   "languages": [
+    "da",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://10er.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 315,
+  "card": {
+   "summary": "b2match is an Austrian event platform for hosting in-person, virtual and hybrid networking events with participant profiles, AI matchmaking and a meeting scheduler. Organisers pay for packages; participants register and request meetings with each other.",
+   "audience": "Event organisers and participants at business and research networking events",
+   "features": [
+    "participant profiles",
+    "meeting scheduling",
+    "AI matchmaking",
+    "event websites",
+    "agenda",
+    "event discovery",
+    "workspace contacts"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.b2match.com/explore",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 317,
+  "card": {
+   "summary": "Acter is a mobile-first organising app for civil society groups, built on the Matrix protocol with end-to-end encryption. Groups collaborate in chat, and the team runs public demo sessions. Funding comes from NGO backers and planned subscriptions.",
+   "audience": "Civil society organisations and activist groups",
+   "features": [
+    "group chat",
+    "encrypted communication",
+    "decentralised data",
+    "organising spaces"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://acter.global/",
+   "capsule_sections": [
+    "identity",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 318,
+  "card": {
+   "summary": "1 Table Pour 4 is a French program that connects students at shared meals of four in partner restaurants and businesses in Paris and Lyon. Students sign up with a student email, set availability and join solo, as a duo or as a group; restaurants offer tables.",
+   "audience": "Students in France, and restaurants and businesses hosting them",
+   "features": [
+    "student profiles",
+    "shared meal matching",
+    "restaurant partner accounts",
+    "trust pact",
+    "ambassadors"
+   ],
+   "languages": [
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://1tablepour4.fr/260510/etudiant.html",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 319,
+  "card": {
+   "summary": "mypreffy is a Danish recommendation app for travel-related experiences where people follow others with similar tastes, share their own reviews, save bucket lists and plan trips together. It avoids anonymous ratings.",
+   "audience": "Travellers wanting personal recommendations from like-minded people",
+   "features": [
+    "following users",
+    "shared reviews",
+    "bucket lists",
+    "collaborative trip planning",
+    "location listings"
+   ],
+   "languages": [
+    "en",
+    "da"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.mypreffy.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 320,
+  "card": {
+   "summary": "Fruitz is a dating app, run by the French company FLASHGAP, with location-based matching and messaging. Users must be 18 or older and sign up with a phone number; it has Android and iOS downloads.",
+   "audience": "Adult singles looking for matches, French-based",
+   "features": [
+    "profiles",
+    "matching",
+    "messaging",
+    "location-based matching",
+    "push notifications"
+   ],
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://fruitz.io/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 321,
+  "card": {
+   "summary": "Knockk is a French app for making friends in real life through organised local activities and outings. Users join or organise activities, find communities and venues, and can earn money from activities they create. It has standard, premium and pro account types.",
+   "audience": "Adults in France, such as newcomers to a city, wanting friends",
+   "features": [
+    "activity organising",
+    "outings",
+    "communities",
+    "friend requests",
+    "partner venues",
+    "ambassador programme"
+   ],
+   "languages": [
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://knockk.app/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 322,
+  "card": {
+   "summary": "BRYGHT is a German creator platform for building a community and selling digital products such as courses, memberships and workshops. Creators have shop pages and the company was founded in October 2025.",
+   "audience": "Creators and coaches selling digital products, German-speaking",
+   "features": [
+    "creator shops",
+    "courses",
+    "memberships",
+    "communities",
+    "workshops"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://bryght.social/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 323,
+  "card": {
+   "summary": "The crawled Modyst pages describe an unrelated online shop selling folding yoga mats and snow globe tumblers. This does not match the Rebuild description of a content platform for independent filmmakers, so the platform itself could not be verified.",
+   "audience": "Unclear; the pages show a consumer product shop",
+   "features": [
+    "product shop"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [],
+   "status": "unclear",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 324,
+  "card": {
+   "summary": "Macingo is an Italian service for comparing and booking transport of bulky goods such as cars, furniture and boats across Italy and Europe through verified carriers. Customers request quotes and book online; carriers have their own portal. It is a booking service rather than a social network.",
+   "audience": "People and companies in Italy and Europe shipping bulky goods, and carriers",
+   "features": [
+    "transport quote requests",
+    "carrier portal",
+    "booking management",
+    "shared load optimisation"
+   ],
+   "languages": [
+    "en",
+    "it"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.macingo.com/en/",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 325,
+  "card": {
+   "summary": "MaMaMesh, operated by Momunity ApS, is a Danish app where mothers meet other mothers in interest-based groups (MaMaGroups), chat before meeting and get help organising meet-ups. A new app version was being tested.",
+   "audience": "Mothers in Denmark",
+   "features": [
+    "mother groups",
+    "chat",
+    "meet-up organising",
+    "chatbot suggestions",
+    "member profiles"
+   ],
+   "languages": [
+    "da"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://mamamesh.com/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 326,
+  "card": {
+   "summary": "Mastodon is a decentralised, open-source social network made of independent servers. Users create accounts on a server and follow people across servers, with chronological timelines, no ads and per-server moderation. Official iOS and Android apps exist.",
+   "audience": "Anyone wanting a non-corporate microblogging network",
+   "features": [
+    "microblog posts",
+    "follow across servers",
+    "chronological timeline",
+    "polls",
+    "server communities",
+    "account migration",
+    "moderation tools"
+   ],
+   "languages": [
+    "en",
+    "gl",
+    "ar",
+    "th"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://joinmastodon.org/servers",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 327,
+  "card": {
+   "summary": "CircleCam is a German friends-only social app for sharing photos and videos that disappear after 24 hours with people you know. It aims to replace feeds of creators and brands with a private feed of friends. It is described as new.",
+   "audience": "Friends sharing everyday moments privately",
+   "features": [
+    "disappearing photos and videos",
+    "friends-only feed",
+    "child-safety reporting",
+    "invites"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://circlecam.app/en",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 328,
+  "card": {
+   "summary": "Last.fm is a UK music service that tracks what people listen to (scrobbling) across streaming services and gives personal stats, recommendations and artist pages. A paid Pro tier adds editing and reports.",
+   "audience": "Music listeners who want to track and discover music",
+   "features": [
+    "scrobbling",
+    "listening history and stats",
+    "music recommendations",
+    "public profiles",
+    "artist pages",
+    "weekly reports"
+   ],
+   "languages": [
+    "en",
+    "pt"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.last.fm/pt/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 329,
+  "card": {
+   "summary": "MyCamper is a Swiss-based peer-to-peer rental platform for motorhomes, caravans and campervans across the DACH region and the Nordics. Private owners list vehicles and renters book them with insurance and roadside assistance. Interaction is limited to listings and bookings.",
+   "audience": "Campervan renters and private vehicle owners in Europe",
+   "features": [
+    "vehicle listings",
+    "booking calendar",
+    "owner accounts",
+    "insurance",
+    "gift vouchers"
+   ],
+   "languages": [
+    "de",
+    "fr",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://mycamper.ch/login",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 331,
+  "card": {
+   "summary": "Breeze is a Dutch dating app where matches cannot chat; instead the app organises a first date at a partner bar. Users get daily profile suggestions and pay per date with tokens. It operates in several countries including the UK, Netherlands and US.",
+   "audience": "Singles who want real-life dates instead of chatting",
+   "features": [
+    "daily profile suggestions",
+    "date planning at partner venues",
+    "verified daters",
+    "date tokens",
+    "post-date ratings"
+   ],
+   "languages": [
+    "en",
+    "nl",
+    "fr"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.breeze.social/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 332,
+  "card": {
+   "summary": "YPIA (Young People in the Arts) is a London-based network for early-career arts professionals, founded in 2008. It runs monthly talks, workshops and networking events, has a mentor scheme, and lists jobs and opportunities. Membership is paid.",
+   "audience": "Early-career arts professionals in London and the UK",
+   "features": [
+    "monthly events",
+    "workshops",
+    "mentor scheme",
+    "job opportunities",
+    "member accounts",
+    "newsletter"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.ypia.co.uk/register",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 333,
+  "card": {
+   "summary": "GuruWalk is a Spanish marketplace for free walking tours led by local guides in hundreds of cities, where travellers book without paying upfront and tip afterwards. Guides list tours and travellers leave reviews.",
+   "audience": "Travellers and local guides",
+   "features": [
+    "tour listings",
+    "tour booking",
+    "traveller reviews",
+    "guide profiles",
+    "city guides blog"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.guruwalk.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 334,
+  "card": {
+   "summary": "RunClubs.nl is a Dutch directory of running clubs and group runs, with a map and city calendars. Users can browse free but need an account to join runs or create clubs; clubs post planned runs.",
+   "audience": "Runners in the Netherlands and run club organisers",
+   "features": [
+    "run club directory",
+    "group run calendar",
+    "club creation",
+    "city pages",
+    "race calendar",
+    "weather forecast"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.runclubs.nl/runclubs",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 335,
+  "card": {
+   "summary": "Glia is a UK iPhone app, called a memory composer, for logging moments and reflections, with an AI to turn them into stories and keepsakes you can share with loved ones. Users can react to each other's memories. It is early-stage with few reviews.",
+   "audience": "People who want to keep and share personal memories",
+   "features": [
+    "memory logging",
+    "keepsakes",
+    "timeline",
+    "sharing with loved ones",
+    "reactions",
+    "AI conversations"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": null
+   },
+   "signup_url": "https://apps.apple.com/us/app/glia-memory-composer/id6741760790",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 336,
+  "card": {
+   "summary": "The Travel Squad is a UK company running large group trips for solo travellers and an app where participants connect. Travellers join trips such as ski, sail and surf weeks and chat in groups beforehand.",
+   "audience": "Solo travellers aged 18 and over, mainly UK-based",
+   "features": [
+    "group trips",
+    "pre-trip group chats",
+    "info chats",
+    "trip announcements"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://thetravelsquad.com/trips.php",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 337,
+  "card": {
+   "summary": "Be My Eyes connects blind and low-vision people with sighted volunteers via live video, plus an AI image description feature, and has operated since 2015. Companies also offer support through it. Users register as either a blind or low-vision person or a volunteer.",
+   "audience": "Blind and low-vision people, sighted volunteers and companies",
+   "features": [
+    "live video calls with volunteers",
+    "AI visual descriptions",
+    "volunteer accounts",
+    "company support profiles",
+    "185+ languages"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.bemyeyes.com/download-app/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 338,
+  "card": {
+   "summary": "getnext is a German fan platform where creators and artists post exclusive content and sell memberships and merchandise directly to fans. Fans follow creator pages, view posts and pay monthly tiers.",
+   "audience": "Artists and creators, and their paying fans, mainly German-speaking",
+   "features": [
+    "creator pages",
+    "paid memberships",
+    "exclusive posts",
+    "merchandise shop",
+    "fan voting",
+    "fan community"
+   ],
+   "languages": [
+    "en",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://getnext.to/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 339,
+  "card": {
+   "summary": "ReseauCulture.fr is an independent Mastodon server for French arts and culture, launched in July 2025 with support from the French Ministry of Culture. Museums, theatres and cultural bodies post publicly and the public follows and interacts across the fediverse. It had about 27 active users on its pages.",
+   "audience": "French cultural institutions and their audiences",
+   "features": [
+    "Mastodon server",
+    "institution accounts",
+    "public posts",
+    "follow across fediverse",
+    "documentation centre"
+   ],
+   "languages": [
+    "fr",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://reseauculture.fr/about",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 340,
+  "card": {
+   "summary": "Momly is a pregnancy tracker app with tools for weight, blood pressure, contractions and appointments, plus weekly updates and over 115 articles. The pages show no social features. It is made by the Listonic team.",
+   "audience": "Expectant mothers",
+   "features": [
+    "pregnancy tracking",
+    "weekly articles",
+    "appointment calendar",
+    "birth plan",
+    "baby registry"
+   ],
+   "languages": [
+    "en",
+    "it",
+    "pl",
+    "es"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": true
+   },
+   "signup_url": "https://momly.app/",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 341,
+  "card": {
+   "summary": "Timeleft is an app that organises weekly dinners, coffees and walks where small groups of compatible strangers meet in vetted venues in over 200 cities. Users sign up, are matched on personality and book events; there is no swiping.",
+   "audience": "Adults wanting to meet new people in their city",
+   "features": [
+    "group dinners with strangers",
+    "coffee meetups",
+    "walks",
+    "personality matching",
+    "women-only and singles events",
+    "city event calendars"
+   ],
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://timeleft.com/lyon/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 342,
+  "card": {
+   "summary": "Take Take Take is a chess app, launched in April 2026, for playing games online, reviewing them and earning medals. Players can challenge friends, join clubs and tournaments with creators and solve daily puzzles. It is available on iOS, Android and web.",
+   "audience": "Chess players who want to improve",
+   "features": [
+    "online chess games",
+    "challenging friends",
+    "clubs",
+    "tournaments",
+    "game review",
+    "creator communities",
+    "medals"
+   ],
+   "languages": [
+    "en",
+    "es",
+    "nb",
+    "pt"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://taketaketake.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ }
+]

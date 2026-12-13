@@ -1,0 +1,1597 @@
+[
+ {
+  "idx": 227,
+  "card": {
+   "summary": "Gameram is a social network for gamers, with mobile and web apps. Users build a profile, follow and befriend other gamers, post game moments, ask questions about games, and join community groups called tribes. It also has direct messages and group calls.",
+   "audience": "gamers on mobile, PC and console",
+   "features": [
+    "gamer profiles",
+    "game posts",
+    "personalized game feed",
+    "community groups (tribes)",
+    "direct messaging",
+    "group calls",
+    "friends and followers"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://gameram.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 228,
+  "card": {
+   "summary": "Breeze is a dating app that matches users and then organises the first date at a partner bar instead of having them chat first. Users get daily profile suggestions, pick a date slot, and pay per date through tokens.",
+   "audience": "singles in cities in the Netherlands, UK, Belgium, France, Germany, US and Ireland",
+   "features": [
+    "dating profiles",
+    "daily match suggestions",
+    "date planner",
+    "organised in-person dates",
+    "verified users",
+    "date ratings"
+   ],
+   "languages": [
+    "en",
+    "nl",
+    "fr"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.breeze.social/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 230,
+  "card": {
+   "summary": "Dangdi is a planned social commerce network for Chinese people living or travelling outside China. It has so far run a lifestyle magazine reaching readers in Denmark, and the pages describe plans for a mobile app combining community, e-commerce and travel.",
+   "audience": "Chinese diaspora, travellers and cross-border shoppers outside China",
+   "features": [
+    "community",
+    "local news and lifestyle content",
+    "e-commerce",
+    "travel information"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 231,
+  "card": {
+   "summary": "Qela is a gamified community builder for organisations, movements and NGOs. Organisers plan events, assign tasks as quests to supporters and volunteers, collect donations, run votes and share news, while supporters use a mobile app and earn points redeemable in a rewards shop.",
+   "audience": "NGOs, movements and organisations mobilising supporters and volunteers",
+   "features": [
+    "quests and tasks",
+    "event planning",
+    "voting",
+    "points and rewards shop",
+    "news sharing",
+    "donations",
+    "quizzes"
+   ],
+   "languages": [
+    "en",
+    "uk"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.qela.app/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 232,
+  "card": {
+   "summary": "LunchIn is a professional networking organisation that runs local clubs meeting over lunch, with a networking app for sharing contact details and following up. Members pay an annual fee and can join meetings and visit other clubs.",
+   "audience": "professionals and entrepreneurs, mainly in Sweden",
+   "features": [
+    "local clubs",
+    "networking meetings",
+    "member profiles",
+    "contact sharing app",
+    "weekly question",
+    "member of the day"
+   ],
+   "languages": [
+    "en",
+    "sv"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 233,
+  "card": {
+   "summary": "UnicornsBG is a closed community of startup founders in Bulgaria. Members join weekly mastermind sessions, monthly live meetups and guest speaker events, with a vetted membership and a 14-day free trial.",
+   "audience": "startup founders in Bulgaria",
+   "features": [
+    "closed founder community",
+    "weekly mastermind sessions",
+    "live meetups",
+    "public events",
+    "peer mentoring",
+    "vetted membership"
+   ],
+   "languages": [
+    "bg",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://unicorns.bg/en/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 234,
+  "card": {
+   "summary": "Saltside Technologies is the company behind ikman.lk, a classifieds marketplace in Sri Lanka, plus related property and motor guides. The pages describe a business and a product idea submission tool rather than a social network.",
+   "audience": "buyers and sellers in Sri Lanka (company site)",
+   "features": [
+    "classified listings",
+    "marketplace"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 235,
+  "card": {
+   "summary": "Pepper is a community where users share and vote on deals and discounts. The crawled pages mostly cover a Pepper Business account for merchants.",
+   "audience": "bargain hunters; businesses posting deals",
+   "features": [
+    "deal posts",
+    "voting",
+    "comments",
+    "business accounts"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://business.pepper.com/register",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 236,
+  "card": {
+   "summary": "Prematch is a football app for grassroots players and fans, showing market values, performance statistics and results of local and regional matches. It also has a partner clubs portal.",
+   "audience": "grassroots footballers and fans in Europe",
+   "features": [
+    "player profiles",
+    "market values",
+    "match results",
+    "partner clubs",
+    "statistics"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 237,
+  "card": {
+   "summary": "Scale&Grow is a Dutch growth programme and community for scale-up entrepreneurs, with membership, a year-long programme and events. Members meet online and in person.",
+   "audience": "scale-up entrepreneurs in the Netherlands",
+   "features": [
+    "member community",
+    "events",
+    "programmes",
+    "peer support"
+   ],
+   "languages": [
+    "nl"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 239,
+  "card": {
+   "summary": "Glia is a memory composer, described as a multiplayer wiki for personal memories organised around people and keepsakes. The pages are mostly a founder's reflections and field notes, so the product's current state is hard to tell.",
+   "audience": "people who want to record and connect personal memories",
+   "features": [
+    "memory pages",
+    "people and keepsakes",
+    "shared stories"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 240,
+  "card": {
+   "summary": "Youmie builds branded member apps for clubs, associations and communities, with calendar, noticeboard, push notifications and membership administration. Each club gets its own app for its members.",
+   "audience": "clubs, associations and communities in the Netherlands",
+   "features": [
+    "member app",
+    "calendar",
+    "noticeboard",
+    "push notifications",
+    "membership administration",
+    "almanac"
+   ],
+   "languages": [
+    "nl",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 241,
+  "card": {
+   "summary": "InterNations is a network for expats with city communities in about 420 cities. Members create profiles, attend local events and read guides and tips on expat life.",
+   "audience": "expats living abroad",
+   "features": [
+    "member profiles",
+    "city communities",
+    "events",
+    "interest groups",
+    "expat guides"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 242,
+  "card": {
+   "summary": "Orb is a web3 social app for exploring the decentralised internet, available on the App Store and Google Play. The pages say little about specific social functions.",
+   "audience": "web3 users",
+   "features": [
+    "social app",
+    "web3 community"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://orb.club/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 244,
+  "card": {
+   "summary": "Offinity Diaries is a private journaling platform for people working on a personal or professional project. Users set goals, write journal entries and share them only with a small circle they choose, who can comment and support.",
+   "audience": "people documenting a project with a small trusted circle",
+   "features": [
+    "private journals",
+    "goals",
+    "entries shared with a chosen circle",
+    "comments",
+    "no public feed"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://about.offinity.io/en/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 245,
+  "card": {
+   "summary": "Snows ProAm is a sports and fitness app with activity and step tracking, and workout groups where coaches assign training and follow athletes. It connects athletes to locations and training.",
+   "audience": "athletes, coaches and clubs",
+   "features": [
+    "activity tracking",
+    "workout groups",
+    "coach tools",
+    "athlete profiles",
+    "training communities"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://snowsproam.com",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 246,
+  "card": {
+   "summary": "Malt is a marketplace connecting freelancers and companies in Europe, with freelancer profiles, resources and a newsroom. It works as a hiring platform, not a social network.",
+   "audience": "freelancers and companies hiring them",
+   "features": [
+    "freelancer profiles",
+    "project matching",
+    "resources",
+    "events"
+   ],
+   "languages": [
+    "fr",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 247,
+  "card": {
+   "summary": "Polse is a platform for football fans to predict scores, vote in polls and rate players, with team pages and communities.",
+   "audience": "football fans",
+   "features": [
+    "fan polls",
+    "score predictions",
+    "team pages",
+    "community groups",
+    "discussions"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 248,
+  "card": {
+   "summary": "Robes was a clothing rental community; its page says the app is being discontinued by the end of 2025 and that Robes joined the Finnish secondhand app Bought.",
+   "audience": "former users of Robes rental",
+   "features": [
+    "clothing rental"
+   ],
+   "languages": [
+    "fi"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [],
+   "status": "closed",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 249,
+  "card": {
+   "summary": "Venlig is an app for finding and joining real-life activities and meetups with people who share interests, shown in the Danish App Store.",
+   "audience": "people in Denmark looking for local activities",
+   "features": [
+    "activity meetups",
+    "interest matching",
+    "event discovery"
+   ],
+   "languages": [
+    "en",
+    "da"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": null
+   },
+   "signup_url": "https://apps.apple.com/dk/app/venlig/id6747340001",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 250,
+  "card": {
+   "summary": "HumHub is open source intranet and community software with over 80 modules, offered as SaaS or self-hosted. Organisations use it for communication, spaces and knowledge sharing.",
+   "audience": "organisations needing an intranet or community platform",
+   "features": [
+    "spaces",
+    "user profiles",
+    "activity stream",
+    "modules",
+    "file sharing",
+    "messaging"
+   ],
+   "languages": [
+    "en",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.humhub.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 251,
+  "card": {
+   "summary": "WeMeet is a WeRoad service for meeting people at local events, run by the group-travel company WeRoad. The pages mostly describe WeRoad's group trips for solo travellers and its community login.",
+   "audience": "solo travellers aged 18 to 53, event-goers",
+   "features": [
+    "group trips",
+    "local events",
+    "community login"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.weroad.com/wemeet",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 252,
+  "card": {
+   "summary": "Ditto is a social app and community for building friendships around shared interests, with a strand aimed at neurodivergent people.",
+   "audience": "people seeking friends through shared interests",
+   "features": [
+    "interest matching",
+    "community stories",
+    "profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://beditto.com/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 253,
+  "card": {
+   "summary": "Tangled is a federated code forge and social coding platform where users host repositories, open issues and pull requests, run on the AT Protocol, and operated by Tangled Labs Oy.",
+   "audience": "software developers",
+   "features": [
+    "code repositories",
+    "pull requests",
+    "issues",
+    "public profiles",
+    "activity logs"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://tangled.org/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 254,
+  "card": {
+   "summary": "Grunex is a Czech gaming and esports portal with news, game releases, quizzes, game servers and articles for players and community events.",
+   "audience": "Czech-speaking gamers",
+   "features": [
+    "gaming news",
+    "quizzes",
+    "game servers",
+    "tournaments",
+    "articles"
+   ],
+   "languages": [
+    "cs"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://grunex.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 255,
+  "card": {
+   "summary": "Crossiety is a Swiss local community platform for news, events and a marketplace, with municipality pages used by residents, clubs and businesses.",
+   "audience": "residents of Swiss municipalities",
+   "features": [
+    "local news",
+    "events",
+    "marketplace",
+    "municipality pages",
+    "club pages"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://crossiety.ch/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 256,
+  "card": {
+   "summary": "Olio is a local sharing app where neighbours give away surplus food and other items, with a business offering for redistributing surplus food.",
+   "audience": "neighbours sharing items, businesses with surplus food",
+   "features": [
+    "item listings",
+    "local sharing",
+    "requests",
+    "volunteers"
+   ],
+   "languages": [
+    "en",
+    "es"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://olioapp.com/en/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 257,
+  "card": {
+   "summary": "Bump (from amo) is a location-sharing app for creating a personal map of friends and places, with real-time location and music integration. The pages also list a sibling chat app called Sugar.",
+   "audience": "young people sharing location with friends",
+   "features": [
+    "live location sharing",
+    "friend map",
+    "places",
+    "music integration",
+    "chat"
+   ],
+   "languages": [
+    "en",
+    "fr",
+    "ja"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": null
+   },
+   "signup_url": "https://get.amo.co/en",
+   "capsule_sections": [
+    "identity",
+    "contacts",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 258,
+  "card": {
+   "summary": "Trustpilot is a review platform where people write and read reviews of companies, with tools for businesses to respond.",
+   "audience": "consumers and companies",
+   "features": [
+    "company reviews",
+    "ratings",
+    "public reviewer profiles",
+    "business replies"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.trustpilot.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 259,
+  "card": {
+   "summary": "Element is an end-to-end encrypted messenger and collaboration app built on the Matrix protocol, for individuals and organisations.",
+   "audience": "privacy-focused users and organisations",
+   "features": [
+    "encrypted messaging",
+    "group chats",
+    "rooms",
+    "calls"
+   ],
+   "languages": [
+    "en",
+    "sv"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://element.io/",
+   "capsule_sections": [
+    "identity",
+    "contacts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 260,
+  "card": {
+   "summary": "Monkeymind is a pre-launch page that collects emails for a launch notice. The site says almost nothing about the product.",
+   "audience": "unknown",
+   "features": [],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [],
+   "status": "beta",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 261,
+  "card": {
+   "summary": "Rap Fame is a mobile app where aspiring rappers record over beats and share tracks, with competitions and a hip-hop community.",
+   "audience": "aspiring rappers and hip-hop fans",
+   "features": [
+    "recording studio",
+    "beats",
+    "competitions",
+    "community",
+    "artist profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://rapfame.app/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 262,
+  "card": {
+   "summary": "MYMCO is a mobile app for climbers, mountaineers and hikers to log trips, plan adventures and find compatible outdoor partners.",
+   "audience": "mountain sports enthusiasts",
+   "features": [
+    "partner matching",
+    "trip logs",
+    "adventure planning",
+    "community",
+    "ambassadors"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://mymcoapp.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 263,
+  "card": {
+   "summary": "Daryse is a football community and app where players create profiles to show their talent and connect with scouts, agents and coaches.",
+   "audience": "footballers and scouts worldwide",
+   "features": [
+    "player profiles",
+    "talent showcase",
+    "scout connections",
+    "aftercare programme"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.daryse.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 264,
+  "card": {
+   "summary": "ParkShare lets residents of a building offer free spots to guests by asking neighbours through an app.",
+   "audience": "residents of apartment complexes in Europe",
+   "features": [
+    "parking requests",
+    "neighbour sharing",
+    "guest parking"
+   ],
+   "languages": [
+    "en",
+    "de",
+    "es",
+    "nl"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://parkshare.net/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 265,
+  "card": {
+   "summary": "SureShot lets event organisers collect photos and videos from attendees through a web page or app.",
+   "audience": "event organisers and attendees",
+   "features": [
+    "video collection",
+    "photo uploads",
+    "event galleries"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://sureshot.video/",
+   "capsule_sections": [
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 266,
+  "card": {
+   "summary": "Aphetor is a sports media and creator brand running The Creator Games, linking brands with young sports audiences. The pages are corporate and investor-focused.",
+   "audience": "young sports fans, brands, investors",
+   "features": [
+    "creator competitions",
+    "sponsorship",
+    "media content"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 267,
+  "card": {
+   "summary": "PeerTube.tv is a PeerTube video-sharing instance run by Framasoft, part of a federated network of video platforms where users upload and watch videos.",
+   "audience": "video creators and viewers",
+   "features": [
+    "video uploads",
+    "channels",
+    "federation",
+    "comments",
+    "public profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://peertube.tv/signup",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 268,
+  "card": {
+   "summary": "DriveLife is a platform for car enthusiasts with a social app, a directory of car events and clubs, and car maintenance tracking.",
+   "audience": "car enthusiasts in the UK",
+   "features": [
+    "event directory",
+    "clubs",
+    "ticket sales",
+    "vehicle profiles",
+    "member community"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://app.mydrivelife.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 269,
+  "card": {
+   "summary": "Vivino is a wine app and marketplace where people scan and rate wines, read reviews and buy wine.",
+   "audience": "wine drinkers",
+   "features": [
+    "wine ratings",
+    "reviews",
+    "marketplace",
+    "user profiles",
+    "following friends"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.vivino.com/en/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 270,
+  "card": {
+   "summary": "TrueGaming Network runs sites for tracking gaming achievements across Xbox, PlayStation and Steam, with guides and communities.",
+   "audience": "achievement-hunting gamers",
+   "features": [
+    "achievement tracking",
+    "guides",
+    "leaderboards",
+    "forums"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://truegamingnetwork.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 271,
+  "card": {
+   "summary": "mu is a social platform for conversation on politics, photography, tech and memes, built on the AT Protocol.",
+   "audience": "people wanting a conversation-focused social network",
+   "features": [
+    "posts",
+    "discover feed",
+    "profiles",
+    "topic discussions"
+   ],
+   "languages": [
+    "en",
+    "es"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://mu.social/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 272,
+  "card": {
+   "summary": "ScoutsCapital is a social app where football players, coaches and clubs have profiles and talent seekers find players. The company is raising a pre-seed round.",
+   "audience": "footballers, coaches, clubs and scouts",
+   "features": [
+    "player profiles",
+    "match records",
+    "club websites",
+    "scout discovery"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://app.scoutscapital.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 273,
+  "card": {
+   "summary": "Doubble is a dating app for pairs of friends: two friends match with two others and get a group chat.",
+   "audience": "young singles with friends",
+   "features": [
+    "friend pairs",
+    "group matching",
+    "group chat",
+    "dating profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://doubble.app/",
+   "capsule_sections": [
+    "identity",
+    "contacts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 274,
+  "card": {
+   "summary": "Babysits connects parents with babysitters, nannies and childminders, with profiles, reviews and messaging.",
+   "audience": "parents and babysitters",
+   "features": [
+    "babysitter profiles",
+    "reviews",
+    "messaging",
+    "booking"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.babysits.org/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 275,
+  "card": {
+   "summary": "Banana Sport is a Prague app to book group sports classes and training with trainers.",
+   "audience": "athletes and trainers in Prague",
+   "features": [
+    "class booking",
+    "trainer profiles",
+    "group lessons",
+    "events"
+   ],
+   "languages": [
+    "cs",
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.bananasport.cz/",
+   "capsule_sections": [
+    "identity",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 277,
+  "card": {
+   "summary": "iSportConnect is a private network for people in the sports business, with free membership, discussions, events and a marketplace.",
+   "audience": "sports industry professionals",
+   "features": [
+    "member profiles",
+    "discussions",
+    "events",
+    "marketplace",
+    "private network"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.isportconnect.com/sign-in/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 278,
+  "card": {
+   "summary": "Bana is a carpooling platform for parents in Belgium sharing the school run and activity trips.",
+   "audience": "parents in Belgium",
+   "features": [
+    "carpool groups",
+    "ride sharing",
+    "community"
+   ],
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.bana.community/en",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 279,
+  "card": {
+   "summary": "Bought is a Finnish secondhand marketplace app where users sell and buy items, and sellers connect email to find past purchases.",
+   "audience": "secondhand buyers and sellers",
+   "features": [
+    "item listings",
+    "secondhand marketplace",
+    "store browsing"
+   ],
+   "languages": [
+    "en",
+    "fi"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://bought.app/en/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 280,
+  "card": {
+   "summary": "Leets is a French app for finding sports partners and joining local sessions.",
+   "audience": "amateur athletes in France",
+   "features": [
+    "sports partner matching",
+    "sessions",
+    "local community"
+   ],
+   "languages": [
+    "fr"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.leets.app/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 281,
+  "card": {
+   "summary": "Polarsteps is a travel app to plan and track trips and share them with friends and followers.",
+   "audience": "travellers",
+   "features": [
+    "trip tracking",
+    "travel journals",
+    "followers",
+    "trip planning"
+   ],
+   "languages": [
+    "en",
+    "nl",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.polarsteps.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 282,
+  "card": {
+   "summary": "Tonsser makes apps for young athletes, mainly Grinta, to log games and training and track progress.",
+   "audience": "young football players",
+   "features": [
+    "activity logging",
+    "performance stats",
+    "goals",
+    "profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://tonsser.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 283,
+  "card": {
+   "summary": "The Ones Who Came Before is a fan community for Assassin's Creed with news, theories and updates.",
+   "audience": "Assassin's Creed fans",
+   "features": [
+    "fan news",
+    "community theories",
+    "project log"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.theoneswhocamebefore.com/",
+   "capsule_sections": [
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 285,
+  "card": {
+   "summary": "Reedsy is a marketplace where authors find editors, designers and marketers, with a writing tool and a writer community.",
+   "audience": "authors and publishing professionals",
+   "features": [
+    "professional profiles",
+    "hiring marketplace",
+    "writing community",
+    "writing tool"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://reedsy.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ }
+]

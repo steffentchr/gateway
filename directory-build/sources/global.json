@@ -1,0 +1,14 @@
+[
+ {"id": "facebook", "name": "Facebook", "url": "https://www.facebook.com", "country": "United States", "categories": ["Bundled"], "description": "Meta's social network: profiles, a news feed, groups, events, pages and Messenger."},
+ {"id": "instagram", "name": "Instagram", "url": "https://www.instagram.com", "country": "United States", "categories": ["Photo sharing", "Video sharing"], "description": "Meta's photo and short-video network: posts, stories, reels, follows and direct messages."},
+ {"id": "linkedin", "name": "LinkedIn", "url": "https://www.linkedin.com", "country": "United States", "categories": ["Networking"], "description": "Professional network: career profiles, connections, a feed of posts, groups, events and jobs."},
+ {"id": "x", "name": "X", "url": "https://x.com", "country": "United States", "categories": ["Microblogging"], "description": "Microblogging network formerly called Twitter: short posts, follows, replies, reposts and communities."},
+ {"id": "threads", "name": "Threads", "url": "https://www.threads.com", "country": "United States", "categories": ["Microblogging"], "description": "Meta's text-first microblogging app tied to Instagram accounts, federated with the fediverse."},
+ {"id": "tiktok", "name": "TikTok", "url": "https://www.tiktok.com", "country": "China", "categories": ["Video sharing"], "description": "Short-video network driven by an algorithmic For You feed, with follows, comments and live streams."},
+ {"id": "youtube", "name": "YouTube", "url": "https://www.youtube.com", "country": "United States", "categories": ["Video sharing"], "description": "Google's video platform: channels, subscriptions, comments, Shorts, live streams and playlists."},
+ {"id": "reddit", "name": "Reddit", "url": "https://www.reddit.com", "country": "United States", "categories": ["Forum", "Community"], "description": "Network of topic communities (subreddits) with voted posts and threaded comments."},
+ {"id": "bluesky", "name": "Bluesky", "url": "https://bsky.app", "country": "United States", "categories": ["Microblogging"], "description": "Decentralised microblogging network on the AT Protocol, with custom feeds and portable accounts."},
+ {"id": "mastodon", "name": "Mastodon", "url": "https://joinmastodon.org", "country": "Germany", "categories": ["Microblogging"], "description": "Federated, open-source microblogging network of independent servers in the fediverse."},
+ {"id": "spotify", "name": "Spotify", "url": "https://open.spotify.com", "country": "Sweden", "categories": ["Other"], "description": "Music and podcast streaming with public playlists, follows, listening activity and artist pages."},
+ {"id": "lastfm", "name": "Last.fm", "url": "https://www.last.fm", "country": "United Kingdom", "categories": ["Community"], "description": "Music tracking ('scrobbling') with listening history, taste profiles, friends, groups and event listings."}
+]

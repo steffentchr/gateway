@@ -1,0 +1,1583 @@
+[
+ {
+  "idx": 404,
+  "card": {
+   "summary": "FotoBingo is a photo game for events. Guests scan a QR code to get a bingo card of photo challenges on their phone, and the proof photos are gathered into a shared collection for the host. It is used at weddings, parties and company events, with per-event pricing.",
+   "audience": "hosts and guests at weddings, parties and company events",
+   "features": [
+    "photo bingo games",
+    "shared photo collections",
+    "game lobbies",
+    "QR code joining",
+    "customizable challenges"
+   ],
+   "languages": [
+    "en",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://fotobingo.app/en/corporate",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 405,
+  "card": {
+   "summary": "Happy Helper is a Danish platform for booking home services, mainly cleaning. Customers describe a job and are matched with a cleaner or pick one themselves, and individuals can sign up as self-employed helpers with profiles, prices and areas.",
+   "audience": "households in Denmark and people who want to work as cleaners",
+   "features": [
+    "helper profiles",
+    "reviews and ratings",
+    "booking marketplace",
+    "social login"
+   ],
+   "languages": [
+    "da",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://happyhelper.dk/login",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 406,
+  "card": {
+   "summary": "The only crawled page says 'Thank you for stopping by', so the site content could not be seen. The Rebuild directory describes it as matching travellers with local advice from like-minded people.",
+   "audience": "travellers (per directory listing)",
+   "features": [],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [],
+   "status": "unclear",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 407,
+  "card": {
+   "summary": "Innocode is a Nordic technology and communications company that sells a Citizen App for municipalities, a local events calendar, local offers and news apps. The apps serve as a communication channel between residents and their municipality; it is a vendor, not a consumer social network.",
+   "audience": "municipalities and local media in Norway, Sweden and Denmark",
+   "features": [
+    "citizen app",
+    "local events calendar",
+    "local offers",
+    "news app"
+   ],
+   "languages": [
+    "en",
+    "nb",
+    "da",
+    "sv"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 408,
+  "card": {
+   "summary": "coapp is a white-label community platform and mobile app that organizations use to run their own member communities. Members have profiles, a feed, group and one-to-one chat, events and bookings, and operators can sell memberships and tickets.",
+   "audience": "community founders and organizations running member communities",
+   "features": [
+    "member profiles",
+    "community feed",
+    "group chats",
+    "direct messaging",
+    "event management",
+    "bookings",
+    "memberships",
+    "polls"
+   ],
+   "languages": [
+    "en",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://en.coapp.io/community-app",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 409,
+  "card": {
+   "summary": "play2match is an Italian app for booking social beach volleyball matches. Players book via the app, an algorithm forms balanced mixed teams, a Lead Matcher hosts, and a post-match social gathering follows.",
+   "audience": "adults in Italian cities who want to play sport and meet people",
+   "features": [
+    "match booking",
+    "balanced team formation",
+    "Lead Matcher hosts",
+    "post-match meetups",
+    "sports events"
+   ],
+   "languages": [
+    "it"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.play2match.it/partite",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 410,
+  "card": {
+   "summary": "Nabogo is a carpooling app for everyday trips such as commuting, mainly in rural Denmark and also Norway. Drivers and passengers book shared rides, with subsidies and points, and sign in with a phone number.",
+   "audience": "commuters and people in rural areas in Denmark and Norway",
+   "features": [
+    "ride sharing",
+    "ride booking",
+    "driver and passenger roles",
+    "in-app payments",
+    "points and subsidies"
+   ],
+   "languages": [
+    "en",
+    "da",
+    "no"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://app.nabogo.com/book",
+   "capsule_sections": [
+    "identity",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 411,
+  "card": {
+   "summary": "DeineTierwelt is a German pet site with a classified pet market using online identity checks, a magazine with breed portraits, and a pet community with groups per species.",
+   "audience": "pet owners and animal lovers in Germany",
+   "features": [
+    "pet classifieds",
+    "species groups",
+    "community profiles",
+    "pet magazine"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.deine-tierwelt.de/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 412,
+  "card": {
+   "summary": "OffCircl is a platform for newcomers and international students in The Hague to find events and meet people. Users browse upcoming events, RSVP with a simple ticket flow and see who is going.",
+   "audience": "international students and newcomers in The Hague",
+   "features": [
+    "event listings",
+    "RSVP ticketing",
+    "attendee lists",
+    "user accounts"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://offcircl.com/",
+   "capsule_sections": [
+    "identity",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 413,
+  "card": {
+   "summary": "Yes Gurl is a friendship app for women, mainly in their 20s and 30s, that matches users on personality compatibility from a personality test. It also runs a blog and online magazine on friendship.",
+   "audience": "women in the UK seeking friendships",
+   "features": [
+    "personality-based matching",
+    "friend matching",
+    "blog and magazine",
+    "profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://yesgurl.co.uk/download/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 414,
+  "card": {
+   "summary": "Almenr is a Danish platform for people who want to start or join co-living communities. Members get a profile, are matched with others and with projects, and can invest in projects through crowdfunding.",
+   "audience": "people in Denmark who want to build co-living communities",
+   "features": [
+    "member profiles",
+    "matching with people and projects",
+    "community projects",
+    "crowdfunding",
+    "newsletter"
+   ],
+   "languages": [
+    "da",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://almenr.dk/u/becomemember",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 415,
+  "card": {
+   "summary": "Jigsaw is a dating service built around real-life events for singles aged 25-55, such as mixers and speed dating. Members are verified and book tickets to events through its store.",
+   "audience": "singles aged 25-55 in the UK and US",
+   "features": [
+    "in-person singles events",
+    "member verification",
+    "event ticketing",
+    "community guidelines"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.jigsaw.co/",
+   "capsule_sections": [
+    "identity",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 416,
+  "card": {
+   "summary": "Side is a social app for sharing real-life experiences with friends and finding things to do together, rather than scrolling. It is available on iPhone in the EU and Norway, with an Android waitlist.",
+   "audience": "friends who want to share and plan real-life activities",
+   "features": [
+    "experience sharing",
+    "activity discovery",
+    "friends",
+    "community guidelines"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": false
+   },
+   "signup_url": "https://side-social.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 417,
+  "card": {
+   "summary": "Purple is a Danish, ad-free open social network where users post and follow people without an algorithmic feed. It runs under Danish and EU law, including GDPR.",
+   "audience": "general social media users, particularly in Denmark",
+   "features": [
+    "public profiles",
+    "posts",
+    "chronological feed",
+    "follows",
+    "topic profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://purple.social/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 418,
+  "card": {
+   "summary": "LoveCrafts is a UK-based craft marketplace selling yarn and knitting and crochet supplies, plus patterns from independent designers. The pages show the shop, designer sales and affiliate programs rather than much community functionality.",
+   "audience": "knitters, crocheters and pattern designers",
+   "features": [
+    "pattern marketplace",
+    "designer accounts",
+    "product shop",
+    "affiliate program"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://designers.lovecrafts.com/",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 419,
+  "card": {
+   "summary": "Job Today is a job search and messaging app that connects job seekers with small businesses, with listings in the US, UK and Spain. Employers can post jobs and candidates and employers chat in the app.",
+   "audience": "job seekers and small employers",
+   "features": [
+    "job listings",
+    "candidate-employer messaging",
+    "job matching",
+    "employer accounts"
+   ],
+   "languages": [
+    "en",
+    "es"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://jobtoday.com/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 420,
+  "card": {
+   "summary": "Threema is a Swiss end-to-end encrypted messenger for individuals and organizations. It offers chats, calls, groups, distribution lists, a web and desktop client and a paid license model.",
+   "audience": "privacy-conscious individuals and organizations",
+   "features": [
+    "encrypted messaging",
+    "group chats",
+    "distribution lists",
+    "voice and video calls",
+    "desktop and web client"
+   ],
+   "languages": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://threema.com/de/download",
+   "capsule_sections": [
+    "identity",
+    "contacts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 421,
+  "card": {
+   "summary": "Hivebrite is a software platform that organizations (alumni networks, nonprofits, associations) use to build branded online communities. It has a mobile app, page builder, membership and engagement tools; the pages shown are mostly marketing and demo booking.",
+   "audience": "organizations running member communities",
+   "features": [
+    "branded community sites",
+    "member directory",
+    "mobile app",
+    "events",
+    "groups",
+    "automations"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://hivebrite.io/demo/",
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 422,
+  "card": {
+   "summary": "BookRix is a German online community for writers and readers. Members publish stories, follow authors, join channels and writing contests, and can self-publish.",
+   "audience": "writers and readers, mainly German-speaking",
+   "features": [
+    "author profiles",
+    "story publishing",
+    "channels",
+    "writing contests",
+    "community chat",
+    "self-publishing"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://bookrix.com/de",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 423,
+  "card": {
+   "summary": "Knuddels is a German chat community, around since 1999, with chat channels, over 100 online games and a photo-matching game. Registration needs only a nickname and password.",
+   "audience": "German-speaking chat users making friends or flirting",
+   "features": [
+    "chat channels",
+    "private chat",
+    "online games",
+    "photo matching game",
+    "profiles"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.knuddels.de/download",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 424,
+  "card": {
+   "summary": "IsIn Health is a professional network for healthcare professionals and organisations built around verified profiles. It is still in development, with a controlled beta planned and an urgent-staffing matching test.",
+   "audience": "healthcare professionals and organisations",
+   "features": [
+    "professional profiles",
+    "verified credentials",
+    "connection discovery",
+    "opportunity posting",
+    "urgent matching"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://discover.isinhealth.com/professionals",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 425,
+  "card": {
+   "summary": "Raisin is a guide to natural wine and food venues, with listings of thousands of bars, restaurants and winemakers worldwide. A Pro platform lets venues and winemakers appear on its map.",
+   "audience": "natural wine and food lovers, and venues",
+   "features": [
+    "venue map",
+    "venue and winemaker listings",
+    "pro accounts for venues"
+   ],
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://pro.raisin.digital/en/index.html",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 426,
+  "card": {
+   "summary": "Swelv is a social reading app, described as the Strava for reading. Users see what friends read, share books and read together.",
+   "audience": "readers who want to read with friends",
+   "features": [
+    "friend activity feed",
+    "book sharing",
+    "reading progress",
+    "shared reading",
+    "notifications"
+   ],
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.swelv.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 427,
+  "card": {
+   "summary": "StudyStream is a video platform where students study together in live focus rooms around the clock, with a Pomodoro timer and study streaks.",
+   "audience": "students and remote workers",
+   "features": [
+    "live focus rooms",
+    "study streaks",
+    "Pomodoro timer",
+    "virtual coworking"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://app.studystream.live/login",
+   "capsule_sections": [
+    "identity",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 428,
+  "card": {
+   "summary": "Yoospot is a mobile app where users share and ask for recommendations of favourite places with friends and earn reward points.",
+   "audience": "friends sharing place recommendations",
+   "features": [
+    "place recommendations",
+    "friend recommendations",
+    "recommendation requests",
+    "reward points"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.yoospot.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 429,
+  "card": {
+   "summary": "The only page crawled is a news article about WeAre8, a different social platform, so nothing is known about Desenma itself. The Rebuild listing calls it a Scandinavian design marketplace in stealth, and no site content was found.",
+   "audience": "unknown",
+   "features": [],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [],
+   "status": "unclear",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 430,
+  "card": {
+   "summary": "Vestiaire Collective is a marketplace for buying and selling pre-loved designer fashion. The crawled pages are mostly product listings and promotions.",
+   "audience": "buyers and sellers of second-hand designer fashion",
+   "features": [
+    "marketplace listings",
+    "seller accounts",
+    "brand browsing"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://us.vestiairecollective.com/",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 431,
+  "card": {
+   "summary": "Zen Social gives each community its own app with a feed, groups, events and newsletters, ad-free. It is currently free while still under development.",
+   "audience": "local groups, associations and member organizations",
+   "features": [
+    "community feed",
+    "groups",
+    "events",
+    "newsletters",
+    "member management",
+    "extensions"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://zensocial.app/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 432,
+  "card": {
+   "summary": "Platforum 9 is a social audio app for legal professionals, with live discussions, expert sessions, messaging and networking.",
+   "audience": "legal professionals worldwide",
+   "features": [
+    "live audio sessions",
+    "secure messaging",
+    "expert Q&As",
+    "masterclasses",
+    "networking",
+    "mentorship"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://platforum9.com/",
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "groups",
+    "contacts",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 433,
+  "card": {
+   "summary": "Tellonym lets users receive anonymous questions and compliments (Tells) and publicly answer them on their profile. It has apps and a web version.",
+   "audience": "teens and young adults",
+   "features": [
+    "anonymous messages",
+    "public answers",
+    "profiles",
+    "safety filters"
+   ],
+   "languages": [
+    "en",
+    "ar"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://tellonym.me/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 434,
+  "card": {
+   "summary": "The crawled pages are about an online casino game ('Chicken Road') in multiple languages, not about a local business discovery app, so the domain appears repurposed. The Rebuild line describes xplore as a discovery app for independent businesses.",
+   "audience": "unknown",
+   "features": [],
+   "languages": [
+    "en",
+    "uk",
+    "el",
+    "de",
+    "pl"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [],
+   "status": "closed",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 435,
+  "card": {
+   "summary": "ThisCussion is a European discussion platform in public beta that requires verified identities for respectful conversations on important topics.",
+   "audience": "people wanting accountable public discussion in Europe",
+   "features": [
+    "verified identities",
+    "discussion threads",
+    "public beta"
+   ],
+   "languages": [
+    "fi",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://beta.thiscussion.eu/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 436,
+  "card": {
+   "summary": "Coworkies is a directory, network and job board for the coworking industry, founded in Berlin in 2016. It lists jobs and coworking spaces and offers an API.",
+   "audience": "coworking professionals and operators",
+   "features": [
+    "job board",
+    "space directory",
+    "professional network",
+    "API"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.coworkies.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 437,
+  "card": {
+   "summary": "Whympr is an outdoor app combining offline maps, routes, weather and avalanche information with community sharing of outings. It began in Chamonix.",
+   "audience": "mountain and outdoor sports enthusiasts",
+   "features": [
+    "route sharing",
+    "offline maps",
+    "satellite maps",
+    "weather and avalanche bulletins",
+    "community outings"
+   ],
+   "languages": [
+    "fr",
+    "en",
+    "it"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://get.whympr.com/en",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 438,
+  "card": {
+   "summary": "The Delegate Wranglers is a UK community for event professionals with directories, job listings, industry news and supplier partner pages.",
+   "audience": "event and hospitality professionals in the UK",
+   "features": [
+    "supplier directory",
+    "job listings",
+    "industry news",
+    "partner profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://thedelegatewranglers.com/",
+   "capsule_sections": [
+    "identity",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 439,
+  "card": {
+   "summary": "Monnett is a Luxembourg-based European social network that is ad-light, with a chronological feed, no engagement algorithm and paid memberships including human verification. It is free to join and focuses on photo and video sharing.",
+   "audience": "people leaving mainstream social media and creators",
+   "features": [
+    "chronological feed",
+    "follows",
+    "creator profiles",
+    "human verification",
+    "photo and video posts",
+    "memberships"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://monnett.social/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 440,
+  "card": {
+   "summary": "StarKid Universe is a twelve-month mindfulness program for families, with guided monthly topics, sold by subscription and to companies. It has no visible social layer.",
+   "audience": "families with children under twelve",
+   "features": [
+    "guided mindfulness program",
+    "family activities",
+    "subscription plans"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 441,
+  "card": {
+   "summary": "The only crawled pages are default Laravel API landing pages, so the product could not be seen. The Rebuild listing describes a multilingual learning platform for the Italian driving theory exam with study groups and multiplayer quizzes.",
+   "audience": "expats preparing for the Italian driving theory exam (per directory)",
+   "features": [
+    "study groups",
+    "multiplayer quizzes",
+    "progress tracking"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 442,
+  "card": {
+   "summary": "Vota is an independent restaurant rating app and website with listings of restaurants in many countries and reviews.",
+   "audience": "diners looking for restaurants",
+   "features": [
+    "restaurant ratings",
+    "restaurant listings",
+    "reviews"
+   ],
+   "languages": [
+    "en",
+    "es",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://vota.org/download",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 444,
+  "card": {
+   "summary": "The Pavilion for People is a virtual space tied to global events such as COP, where people and communities who cannot attend can share stories and take part.",
+   "audience": "communities and individuals excluded from global events",
+   "features": [
+    "virtual event space",
+    "story sharing",
+    "community invitations"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.thepavilionforpeople.com/",
+   "capsule_sections": [
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 446,
+  "card": {
+   "summary": "NOMO is a private map-based community, available as an iOS app, to see where friends are and discover places while travelling or at home.",
+   "audience": "friends who want to share places and moments",
+   "features": [
+    "map of friends",
+    "place sharing",
+    "private community"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": null
+   },
+   "signup_url": "https://nomolife.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 447,
+  "card": {
+   "summary": "Qwice is a French social network aimed at positive interaction, where users choose the topics and people they follow, with a research lab on social media harms.",
+   "audience": "French-speaking social media users",
+   "features": [
+    "personalised feed",
+    "topic follows",
+    "discussion posts",
+    "Qwice Lab"
+   ],
+   "languages": [
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://qwice.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 448,
+  "card": {
+   "summary": "flohmarkt is self-hostable open source software for small ads published by registered users. The crawled pages are only generic Codeberg pages, so no running service was seen.",
+   "audience": "people hosting their own classified ads site",
+   "features": [
+    "small ads",
+    "registered users",
+    "self-hosting"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 449,
+  "card": {
+   "summary": "STUNITED is a social platform for students, graduates and businesses with videos, 72-hour stories, groups, chat, jobs and events. It lists around 3,000 members.",
+   "audience": "students, graduates and businesses in the UK",
+   "features": [
+    "member profiles",
+    "stories",
+    "groups",
+    "chat",
+    "job postings",
+    "events",
+    "videos"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://new.stunited.org/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 450,
+  "card": {
+   "summary": "The ChangeMakers of Bulgaria is a club of innovators run by MOVE.BG that accepts members by application, nomination or invitation, with events and a network.",
+   "audience": "innovators and founders in Bulgaria",
+   "features": [
+    "membership club",
+    "member tiers",
+    "networking events"
+   ],
+   "languages": [
+    "bg",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://changemakers.move.bg/club/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 451,
+  "card": {
+   "summary": "IndyRiot is a direct-to-fan platform where artists build branded fan spaces with music player, feeds, subscriptions and community spaces.",
+   "audience": "artists and their fans",
+   "features": [
+    "artist-branded platforms",
+    "fan feeds",
+    "subscriptions",
+    "community spaces",
+    "music player"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://indyriot.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 452,
+  "card": {
+   "summary": "CLIQ is a UK app for finding real-life clubs and events, with listings such as pilates classes and dads' meetups. Tickets and waitlists are handled in the app.",
+   "audience": "people in the UK looking to meet others in person",
+   "features": [
+    "clubs",
+    "event listings",
+    "ticketing",
+    "waitlists"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.thecliq.app/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 453,
+  "card": {
+   "summary": "Shouter, shown on the crawled pages as Handyhand, lets homeowners post a task and receive bids from local professionals in Denmark and the Netherlands.",
+   "audience": "homeowners and tradespeople in Denmark and the Netherlands",
+   "features": [
+    "task posting",
+    "bidding",
+    "in-app messaging",
+    "provider profiles"
+   ],
+   "languages": [
+    "da",
+    "nl"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://handyhand.dk/app",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 454,
+  "card": {
+   "summary": "Freelio is a Danish professional networking platform with profiles built from work-style tests, posts, communities, newsletters and meet-ups.",
+   "audience": "professionals in Denmark",
+   "features": [
+    "profiles",
+    "posts",
+    "communities",
+    "newsletters",
+    "meet-ups",
+    "mentor connections"
+   ],
+   "languages": [
+    "da"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://freelio.dk/start/person",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 455,
+  "card": {
+   "summary": "Women in Sales Network is a free Berlin-based community for women in sales, with events, webinars, workshops and a newsletter. The pages show events and partners, not an app.",
+   "audience": "women in sales",
+   "features": [
+    "events",
+    "webinars",
+    "workshops",
+    "newsletter",
+    "partner program"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.womeninsales.network/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 456,
+  "card": {
+   "summary": "Instabridge is a Wi-Fi sharing community app with a map of free hotspots and also sells eSIM and mobile plans.",
+   "audience": "smartphone users wanting free Wi-Fi",
+   "features": [
+    "shared Wi-Fi hotspots",
+    "hotspot map",
+    "eSIM plans"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www2.instabridge.com/",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 457,
+  "card": {
+   "summary": "Fountain is a podcast and music app with Lightning micropayments, live listening, recommendations from other users and a creator hosting platform.",
+   "audience": "podcast listeners and podcasters",
+   "features": [
+    "podcast app",
+    "recommendations",
+    "live streaming",
+    "fan payments",
+    "social features"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://fountain.fm/app",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 458,
+  "card": {
+   "summary": "Lovnty is described as an AI and VR social platform for dating, events and calling. The only crawled page is a login page, so little is verified.",
+   "audience": "people looking to date and connect (per directory)",
+   "features": [
+    "login with Google or Apple",
+    "dating",
+    "VR calling"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://lovnty.com/login",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 460,
+  "card": {
+   "summary": "CSFD is a Czech film database where users rate films and write reviews, with rankings and film pages.",
+   "audience": "Czech movie fans",
+   "features": [
+    "film ratings",
+    "user reviews",
+    "rankings",
+    "film pages"
+   ],
+   "languages": [
+    "cs"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.csfd.cz/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ }
+]

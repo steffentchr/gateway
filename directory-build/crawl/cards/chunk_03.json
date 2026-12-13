@@ -1,0 +1,1591 @@
+[
+ {
+  "idx": 168,
+  "card": {
+   "summary": "Mybzz is a networking app and website for entrepreneurs, startup founders and investors. Users create profiles, browse or search others with an AI-assisted matching function, and message their contacts. It also has business events, offers, a brand ranking and a Pitch Arena video-pitch feature on a waitlist.",
+   "audience": "entrepreneurs, startup founders and investors",
+   "features": [
+    "member profiles",
+    "AI matching",
+    "contact list",
+    "chat",
+    "business events",
+    "offers",
+    "brand directory",
+    "video pitches"
+   ],
+   "languages": [
+    "en",
+    "es"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://mybzz.com/register",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 169,
+  "card": {
+   "summary": "Studis Online is a German-language community for students and prospective students. It has a large discussion forum, editorial articles, a database of universities and degree programs, and tools such as a BAfoeG calculator. The crawled pages are mostly reference content, with some security-challenge pages.",
+   "audience": "students and prospective students in Germany",
+   "features": [
+    "discussion forum",
+    "editorial articles",
+    "university directory",
+    "degree program database"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 170,
+  "card": {
+   "summary": "ProntoPro is an Italian marketplace where people find local professionals and tradespeople. Users compare prices, photos and reviews, and contact professionals through a free chat.",
+   "audience": "people in Italy looking for local professionals and services",
+   "features": [
+    "professional profiles",
+    "customer reviews",
+    "direct chat",
+    "service quotes"
+   ],
+   "languages": [
+    "it"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 171,
+  "card": {
+   "summary": "HejChatten is a closed Danish app for school classes where children, their parents and teachers chat. Children cannot create accounts themselves, parents manage chat times and rules, and AI moderation looks for problems. It offers channels for topics like homework and playdates, stickers and avatars.",
+   "audience": "schoolchildren in Denmark, their parents and teachers",
+   "features": [
+    "class group chats",
+    "custom channels",
+    "parent controls",
+    "AI moderation",
+    "stickers and avatars",
+    "parent-to-parent messaging"
+   ],
+   "languages": [
+    "da",
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.hejchatten.dk/en",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 172,
+  "card": {
+   "summary": "24frames is a free community site for amateur and indie filmmakers and film fans. Users browse films by trending, newest and top rated, submit their own films, and follow users and collections. The site says it is not investor-funded.",
+   "audience": "amateur filmmakers and indie film fans",
+   "features": [
+    "film submissions",
+    "browse films",
+    "user profiles",
+    "film collections",
+    "community discussion"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://24frames.mov/auth",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 173,
+  "card": {
+   "summary": "Uncommon Club, per its pages, is a Berlin company that runs artist-led team-building events, offsites and retreats for companies. The pages describe a service business with offerings and prices rather than a social network, although the directory calls it a self-exploration community.",
+   "audience": "companies and teams in Berlin",
+   "features": [
+    "team-building events",
+    "workshops",
+    "retreats and offsites"
+   ],
+   "languages": [
+    "en",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "events"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 174,
+  "card": {
+   "summary": "Sugar (from amo) is an iPhone chat app with an unlimited canvas where users place text, images, GIFs, videos and drawings. The same developer also makes Bump, a friends location-sharing map app. Pages are mainly App Store listings and a short landing page.",
+   "audience": "friends who want a creative way to chat",
+   "features": [
+    "canvas chat",
+    "media sharing",
+    "friend connections",
+    "location sharing (Bump)"
+   ],
+   "languages": [
+    "en",
+    "fr",
+    "ja",
+    "de",
+    "ru"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": null
+   },
+   "signup_url": "https://apps.apple.com/us/app/sugar-chat-beyond-the-bubble/id6470037899",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 175,
+  "card": {
+   "summary": "The Newsroom builds provenance tools for journalism and offers AI training for newsrooms. Its tools extract claims, match them to sources, sign them and embed verifiable credentials in articles. It is a B2B tool with no social layer.",
+   "audience": "newsrooms and media organisations",
+   "features": [
+    "claim provenance tool",
+    "content credentials",
+    "AI training for newsrooms"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.thenewsroom.ai/try-it",
+   "capsule_sections": [],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 176,
+  "card": {
+   "summary": "Velout is a solo-travel app that matches travellers with compatible companions after a travel personality quiz. Users are phone and video verified and chat before planning trips together. The site also has travel stories and a partner programme for tourism businesses.",
+   "audience": "solo travellers",
+   "features": [
+    "verified profiles",
+    "travel personality quiz",
+    "companion matching",
+    "private chat",
+    "travel stories"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "contacts",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 177,
+  "card": {
+   "summary": "After5 is a friendship app for women across about 12 European cities. Users create profiles, explore interest-based Circles, send Likes to start conversations and join small-group Gatherings. It sells memberships that include gathering credits.",
+   "audience": "women looking for friendships in European cities",
+   "features": [
+    "profiles",
+    "interest-based Circles",
+    "likes and 1-1 matching",
+    "small-group gatherings",
+    "chat"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": null
+   },
+   "signup_url": "https://after-5.co/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 178,
+  "card": {
+   "summary": "Dyad is a social network for starting and finding face-to-face conversations about topics that matter. Joining is by waitlist with an application and agreement to community standards. The site stresses collective governance and offers a conversation series.",
+   "audience": "people who want in-person conversations",
+   "features": [
+    "conversation matching",
+    "waitlist membership",
+    "community standards",
+    "conversation series"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://dyad.social/waitlist",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 179,
+  "card": {
+   "summary": "Steady is a European membership platform where independent creators publish newsletters, podcasts and magazines and charge members for access. Creators run their own membership pages with tiers; the platform says it has no competing algorithms.",
+   "audience": "independent publishers and creators in Europe, and their paying supporters",
+   "features": [
+    "creator membership pages",
+    "paid membership tiers",
+    "newsletters",
+    "podcasts",
+    "member communities"
+   ],
+   "languages": [
+    "en",
+    "de",
+    "it"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://steady.page/en/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 180,
+  "card": {
+   "summary": "SoundCloud is an audio platform where artists, bands and DJs upload tracks and listeners stream, follow and comment. Profiles show tracks, albums, playlists, follower counts and play counts.",
+   "audience": "music listeners and audio creators worldwide",
+   "features": [
+    "artist profiles",
+    "track uploads",
+    "follows",
+    "comments on tracks",
+    "playlists",
+    "reposts"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://soundcloud.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 181,
+  "card": {
+   "summary": "freemind is an anonymous discussion platform with a weekly question. Users give an opinion, see where others agree or disagree, chat one-to-one with someone holding a different view and rate mutual understanding. Operated by Digital Peace Talks gUG in Germany.",
+   "audience": "people who want respectful debate across opposing views",
+   "features": [
+    "weekly question",
+    "anonymous profiles",
+    "one-to-one chats",
+    "understanding ratings",
+    "opinion map"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://freemind.chat/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 183,
+  "card": {
+   "summary": "MYCY is described in the directory as a socially connected media platform for connecting content and people. The only crawled page is the LinkedIn About page, which does not describe MYCY, so the product cannot be verified.",
+   "audience": "unknown",
+   "features": [
+    "content curation (per directory)",
+    "user connections (per directory)"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 184,
+  "card": {
+   "summary": "GoodCrowd is a German social crowdfunding platform. Users start fundraising campaigns for personal causes and community projects, and supporters donate and follow. The site has a blog with campaign tips and offers German and English support.",
+   "audience": "people raising or donating money for causes in Germany and Austria",
+   "features": [
+    "crowdfunding campaigns",
+    "donations",
+    "campaign pages",
+    "blog guides"
+   ],
+   "languages": [
+    "en",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 185,
+  "card": {
+   "summary": "Nighters is a social app for finding and joining nightlife plans. Users pick a vibe, join a matching plan, and an AI character called NYX suggests plans. The terms list Community, Explore, messaging and Plans, and venues can promote events.",
+   "audience": "people looking for nights out, and venues",
+   "features": [
+    "plans and events",
+    "AI plan suggestions",
+    "messaging",
+    "community",
+    "venue promotion tools"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.nighters.app/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 186,
+  "card": {
+   "summary": "Pelican is a beta mobile app for Android and iOS that combines shared agenda, messaging, group chats, events, tasks, posts, channels and shared albums for families, friends and groups. Operated by Active Software SRL in Uruguay.",
+   "audience": "families, friends and groups",
+   "features": [
+    "shared agenda",
+    "group chats",
+    "event planning",
+    "channels",
+    "shared albums",
+    "posts",
+    "task reminders"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.pelican-tools.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 187,
+  "card": {
+   "summary": "Sdui is a communication and organisation platform for schools and kindergartens in Germany, with messaging and a planner. The crawled pages are mostly login pages with little detail.",
+   "audience": "schools, kindergartens, teachers, parents and pupils",
+   "features": [
+    "school messaging",
+    "planner",
+    "school groups"
+   ],
+   "languages": [
+    "en",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 188,
+  "card": {
+   "summary": "DiGiDi is a Danish subscription platform where creators, mostly musicians, have profile pages and supporters pay a monthly fee (for example DKK 50) for backstage content. Pages are in Danish with an English entry page.",
+   "audience": "Danish creators and their paying supporters",
+   "features": [
+    "creator profiles",
+    "monthly subscriptions",
+    "backstage content",
+    "music catalogues"
+   ],
+   "languages": [
+    "da",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://digidi.net/en",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 189,
+  "card": {
+   "summary": "Portal da Queixa is a Portuguese consumer-complaints and reputation site. Consumers post complaints and reviews about brands, and brand managers register to respond. Brand pages show trust scores and rankings.",
+   "audience": "consumers in Portugal and the brands they review",
+   "features": [
+    "complaint posts",
+    "brand pages",
+    "trust ratings",
+    "brand responses",
+    "alerts"
+   ],
+   "languages": [
+    "pt"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://portaldaqueixa.com/register",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 190,
+  "card": {
+   "summary": "Feeld is a dating and social app for open-minded people exploring relationships and desire, with over 14 million registered accounts per its own claim. It also runs in-person experiences and an intimacy forum event.",
+   "audience": "adults exploring alternative relationships and the queer community",
+   "features": [
+    "profiles",
+    "matching",
+    "chat",
+    "in-person events",
+    "glossary"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://feeld.co/download",
+   "capsule_sections": [
+    "identity",
+    "contacts",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 192,
+  "card": {
+   "summary": "SoNexy is a social learning network by Evolution Journey S.R.L. in Romania. People connect with others to learn, share knowledge and create educational content. Most crawled pages are legal text or reCAPTCHA notices.",
+   "audience": "learners and people who like to teach, Romania",
+   "features": [
+    "learning network",
+    "knowledge sharing",
+    "educational content",
+    "connections"
+   ],
+   "languages": [
+    "en",
+    "ro"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://sonexy.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 193,
+  "card": {
+   "summary": "inClimate is a professional network and job platform for the climate sector, with a feed for questions and posts, job alerts and listings. It claims 25,000+ professionals in 140+ countries. Sign-in is by Google or email.",
+   "audience": "climate professionals and job seekers",
+   "features": [
+    "professional profiles",
+    "community feed",
+    "job listings",
+    "job alerts",
+    "newsletter"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.inclimate.com/signin",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 194,
+  "card": {
+   "summary": "INSPO is a social network for experts and professionals to publish knowledge, build a thought-leadership portfolio and grow an audience. It says it has thousands of professionals from many countries; the pages are mostly about, press and contact.",
+   "audience": "professionals and thought leaders",
+   "features": [
+    "expert profiles",
+    "content publishing",
+    "follower network",
+    "monetisation"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 195,
+  "card": {
+   "summary": "WeScoop is a mobile social app offering encrypted messaging with friends, with a French website for ads, jobs and contact. Pages say little else about features.",
+   "audience": "friends, plus advertisers",
+   "features": [
+    "encrypted messaging",
+    "friend connections",
+    "advertising"
+   ],
+   "languages": [
+    "fr"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.wescoop.app/app",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 196,
+  "card": {
+   "summary": "Homebase is a private peer-to-peer service with secure storage, chat, video calls, photos, location sharing and personal social networking, where users own their data. Apps cover phones, tablets and desktops.",
+   "audience": "privacy-minded individuals",
+   "features": [
+    "chat",
+    "video calls",
+    "photo sharing",
+    "location sharing",
+    "social data sync",
+    "personal storage"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://homebase.id/download",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 197,
+  "card": {
+   "summary": "Tribe IRL is a platform for community leaders to run in-person communities, handling events, ticketing, memberships and communication. Each community has a public page, and members can use a community app for tickets and reminders. Free to start with a fee on paid tickets.",
+   "audience": "community organisers and their members, e.g. run clubs and supper clubs",
+   "features": [
+    "community pages",
+    "event ticketing",
+    "memberships",
+    "member database",
+    "community app"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://tribeirl.com/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 199,
+  "card": {
+   "summary": "TrustedHousesitters is a marketplace where pet owners find house and pet sitters in exchange for accommodation. It has member profiles, reviews, a code of conduct and a community forum.",
+   "audience": "pet owners and travelling house sitters",
+   "features": [
+    "member profiles",
+    "reviews",
+    "messaging",
+    "community forum",
+    "sit listings"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 200,
+  "card": {
+   "summary": "Overgear is a marketplace for MMO game services such as boosting and in-game items, with game guides and a site for boosters to earn money. The social layer is limited to buyer-seller dealings.",
+   "audience": "online gamers",
+   "features": [
+    "seller marketplace",
+    "booster accounts",
+    "game guides"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://overgear.com/",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 202,
+  "card": {
+   "summary": "Blento lets people build a personal website from customisable cards, linked to Bluesky accounts, and shows recently updated sites from the community. It is described as a public beta.",
+   "audience": "Bluesky users and creators wanting a personal page",
+   "features": [
+    "personal pages",
+    "customisable cards",
+    "community showcase"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://blento.app/",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 203,
+  "card": {
+   "summary": "Relengo is a peer-to-peer rental marketplace where neighbours lend and rent outdoor gear, cameras and tools. It launched in Berlin with an iOS and Android waitlist, holds payments until handover, and publishes guides.",
+   "audience": "people in Berlin who rent or lend items",
+   "features": [
+    "item listings",
+    "local search",
+    "secure payments",
+    "renter lender profiles",
+    "guides"
+   ],
+   "languages": [
+    "en",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://relengo.app/en",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 204,
+  "card": {
+   "summary": "Housr is a student housing platform for the UK and US with property search, rental agreements and bundled utility bills. It is a service rather than a social network.",
+   "audience": "students in the UK and US",
+   "features": [
+    "property search",
+    "bills packages",
+    "rental agreements"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.housr.com/en-gb",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 205,
+  "card": {
+   "summary": "Sylvester Rewilding is a network of collectively owned and funded rewilding projects and wildlife sanctuaries across Europe. The site has a blog, glossary and campaigns; people support by donating and joining.",
+   "audience": "people interested in rewilding and conservation",
+   "features": [
+    "rewilding projects",
+    "community campaigns",
+    "blog",
+    "supporter donations"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 206,
+  "card": {
+   "summary": "Girls Across The Grid is a community for women who love motorsport, with group chats, watch parties and in-person events plus a blog of member stories. Founded in 2022 and launched in November.",
+   "audience": "women motorsport fans",
+   "features": [
+    "group chats",
+    "watch parties",
+    "events",
+    "blog",
+    "member community"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://girlsacrossthegrid.com/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 207,
+  "card": {
+   "summary": "Thrift Map is an iOS app with a map of thrift stores, flea markets and second-hand shops. The listing mentions an updated database and navigation, with no social features.",
+   "audience": "second-hand shoppers",
+   "features": [
+    "store map",
+    "flea market database",
+    "navigation"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": null
+   },
+   "signup_url": "https://apps.apple.com/us/app/thrift-map-flea-market-finder/id6760224614",
+   "capsule_sections": [],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 208,
+  "card": {
+   "summary": "Gutefrage is a German-language question-and-answer platform where users ask questions and the community answers, with voting, discussions and a reputation system. The directory says it has 1.85 million active users.",
+   "audience": "German-speaking internet users",
+   "features": [
+    "questions and answers",
+    "user discussions",
+    "voting",
+    "reputation points"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 209,
+  "card": {
+   "summary": "Cupid Hive is an online dating site where users register, create profiles, search for matches and message. Pages are mostly login pages.",
+   "audience": "singles seeking dates",
+   "features": [
+    "profiles",
+    "match search",
+    "messaging"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.cupidhive.com/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 210,
+  "card": {
+   "summary": "Flimmer is a Danish video app for children aged 6-12, as an alternative to YouTube, with over 2000 editor-reviewed videos. Parents create accounts and profiles for children, with free and premium tiers.",
+   "audience": "Danish children aged 6-12 and their parents",
+   "features": [
+    "curated videos",
+    "child profiles",
+    "parental controls",
+    "premium subscription"
+   ],
+   "languages": [
+    "da"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://flimmer.app/",
+   "capsule_sections": [
+    "identity",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 211,
+  "card": {
+   "summary": "Blybahn is a European social media app in beta where people share moments with family and friends in private groups they create, with no algorithm choosing content. It states ISO 27001 certification and hosting on Scaleway's European cloud.",
+   "audience": "families and friends in Europe, Dutch-speaking users",
+   "features": [
+    "private groups",
+    "moment sharing",
+    "chronological feed",
+    "privacy controls"
+   ],
+   "languages": [
+    "en",
+    "nl"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://blybahn.app/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 212,
+  "card": {
+   "summary": "oso.social is a Dutch open social network where users post, follow, share, and see events. The crawl captured a parked domain page for www.oso.social, an event page and a frontpage, so status is not fully clear.",
+   "audience": "Dutch-speaking users",
+   "features": [
+    "posts",
+    "follows",
+    "events",
+    "frontpage feed"
+   ],
+   "languages": [
+    "nl",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://oso.social/en/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "events",
+    "contacts"
+   ],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 213,
+  "card": {
+   "summary": "Mobilizon is an open-source, federated platform for creating, sharing and finding events and groups, started by Framasoft in 2019 and now maintained by Kaihuri. Instances connect across the fediverse.",
+   "audience": "activists, associations and local communities organising events",
+   "features": [
+    "event creation",
+    "groups",
+    "federated instances",
+    "profiles",
+    "event discovery"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://mobilizon.org/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 214,
+  "card": {
+   "summary": "True Followrs is a creator platform where creators earn recurring income from subscribers who get exclusive content and chat. Creator profiles show follower counts and monthly prices.",
+   "audience": "content creators and paying fans",
+   "features": [
+    "creator profiles",
+    "paid subscriptions",
+    "chat with creators",
+    "exclusive content"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://app.truefollowrs.com/en",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 215,
+  "card": {
+   "summary": "FragNebenan is an Austrian and German neighbourhood network where neighbours ask for help, borrow things and attend local events. It claims over 60,000 users and has a B2B offering.",
+   "audience": "neighbours in Austria and Germany",
+   "features": [
+    "neighbour help requests",
+    "item borrowing",
+    "local events",
+    "neighbourhood groups"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://fragnebenan.com/home",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 217,
+  "card": {
+   "summary": "Dooiu is an AI-enabled community platform where members connect with professionals and communities, book time and pay in one place, with a smart assistant. Sign-in uses phone verification.",
+   "audience": "community builders, professionals and their clients",
+   "features": [
+    "professional profiles",
+    "AI assistant",
+    "chat",
+    "appointments",
+    "payments",
+    "communities"
+   ],
+   "languages": [
+    "en",
+    "es"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://dooiu.com/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 218,
+  "card": {
+   "summary": "Movellas was a community for teenagers to read, write and share stories. The only page says it is being rebuilt with generative AI and stories remain safe.",
+   "audience": "teenage readers and writers",
+   "features": [
+    "story publishing",
+    "reading",
+    "community"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 219,
+  "card": {
+   "summary": "Thinkie is a small private invitation-only social network for conversation about current events, promising not to sell data or use AI to review content.",
+   "audience": "invited members interested in world events",
+   "features": [
+    "invitation-only membership",
+    "conversation feed",
+    "privacy"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 220,
+  "card": {
+   "summary": "Linkup is an app for creating and joining local activities called linkups, such as drinks, dining and exercise, with a help centre for hosting. One crawled subdomain showed unrelated gambling content, so that page was ignored.",
+   "audience": "people looking for local social activities",
+   "features": [
+    "linkup events",
+    "event hosting",
+    "event discovery",
+    "help centre"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.linkupapp.io/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 221,
+  "card": {
+   "summary": "Mapbuzz is a location-based app and map for discovering local places and meeting like-minded people. The crawl returned little beyond category search and admin login pages.",
+   "audience": "people exploring local places",
+   "features": [
+    "place map",
+    "place categories",
+    "local discovery"
+   ],
+   "languages": [],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 222,
+  "card": {
+   "summary": "Resilience Web is a UK community interest company that maps groups working on social and environmental justice into local webs, with 18 webs and over 1,454 listings. Volunteers can propose listings.",
+   "audience": "activists and community groups in the UK",
+   "features": [
+    "group listings",
+    "local webs",
+    "listing proposals",
+    "volunteer network"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 223,
+  "card": {
+   "summary": "The directory lists this as Tekkit.io, but the crawled site is Dogfinance, a professional social network for finance, banking, insurance and audit professionals with member profiles and a job section. Matching to the directory entry is uncertain.",
+   "audience": "finance professionals, job seekers and students",
+   "features": [
+    "member profiles",
+    "professional network",
+    "job listings",
+    "discussions"
+   ],
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://dogfinance.com/en",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 224,
+  "card": {
+   "summary": "Jumbl is a photo-sharing app where users are paired with three friends, get a theme and each adds a picture to a shared post, with comments and reactions.",
+   "audience": "friends sharing photos",
+   "features": [
+    "themed photo posts",
+    "friend groups of four",
+    "comments",
+    "reactions"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 225,
+  "card": {
+   "summary": "Goin' is a community platform that universities use to connect prospective and current students, including buddy programmes. It is sold to higher-education institutions, with success stories and news.",
+   "audience": "university students and higher-education institutions",
+   "features": [
+    "student community",
+    "buddy programmes",
+    "pre-enrolment connections",
+    "institution communities"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 226,
+  "card": {
+   "summary": "Parentally is a Dutch marketplace connecting expectant and new parents with professionals such as doulas and course providers, plus an events site for workshops and meetups.",
+   "audience": "expectant and new parents in the Netherlands",
+   "features": [
+    "professional listings",
+    "events calendar",
+    "workshops",
+    "support groups"
+   ],
+   "languages": [
+    "nl",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.parentally.nl/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ }
+]

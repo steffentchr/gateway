@@ -1,0 +1,1633 @@
+[
+ {
+  "idx": 55,
+  "card": {
+   "summary": "Bravais Social is a social network that combines posting with workplace-style tools such as calendars, chats, projects, video calls and AI assistance. People sign up with email or a Google, Microsoft or GitHub account.",
+   "audience": "teams and creators wanting social and collaboration tools in one place",
+   "features": [
+    "user accounts",
+    "chat",
+    "audio and video calls",
+    "shared calendars",
+    "project tools",
+    "AI chat assistant"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://bravais.social/auth",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 56,
+  "card": {
+   "summary": "W Social is a European social network for microblogging, run by W Social AB in Sweden and built on the AT Protocol. Accounts are tied to identity verification and posts are public.",
+   "audience": "people wanting a European, verified-human alternative to large social networks",
+   "features": [
+    "public posts",
+    "public profiles",
+    "verified identity",
+    "live streaming",
+    "chat",
+    "custom feeds",
+    "lists",
+    "saved items",
+    "embeddable posts"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://wsocial.eu/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 57,
+  "card": {
+   "summary": "Hello Poetry is a community and publishing site where writers post poems, tag them and read poems from other members. It also hosts classic poems and writer profiles.",
+   "audience": "poets and poetry readers",
+   "features": [
+    "poem publishing",
+    "author profiles",
+    "tags",
+    "poem feeds",
+    "classic poets directory",
+    "comments and votes"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://hellopoetry.com",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 59,
+  "card": {
+   "summary": "Pletly is a care coordination platform for caregivers, families and professional care providers. Its Pletly Pal app has a private social feed and messaging for sharing updates about the person being cared for, and Pletly Care serves professional teams.",
+   "audience": "family and professional caregivers, including for autism, memory care and personal assistance",
+   "features": [
+    "private care feed",
+    "caregiver messaging",
+    "care overview",
+    "shared resource hub",
+    "care team coordination",
+    "ambassador community"
+   ],
+   "languages": [
+    "en",
+    "no"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://care.pletly.com/login",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 60,
+  "card": {
+   "summary": "Fredie helps people build social skills and friendships through a social skill trainer app, courses, a card game and a journal, mostly sold through its own shop. It mentions a community of followers but the pages mainly describe learning products.",
+   "audience": "German-speaking adults who want to improve social skills and make friends",
+   "features": [
+    "social skills training app",
+    "courses",
+    "friendship journal",
+    "card game",
+    "online shop"
+   ],
+   "languages": [
+    "de",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://fredie.com/social-skill-training-app-en/",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 61,
+  "card": {
+   "summary": "Mysterium Network is an open-source decentralized network where people share bandwidth as nodes and developers build on it, with a VPN and a node app (MystNodes) as products. It is infrastructure rather than a place for people to interact socially.",
+   "audience": "node operators, developers and VPN users",
+   "features": [
+    "bandwidth sharing nodes",
+    "VPN service",
+    "developer tools",
+    "token rewards"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": true
+   },
+   "signup_url": "https://www.mystnodes.com/",
+   "capsule_sections": [],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 62,
+  "card": {
+   "summary": "MuseScore is a free sheet music catalog and notation community where members upload, browse, play and download scores. It is paired with notation software and online music courses.",
+   "audience": "musicians, music students and teachers worldwide",
+   "features": [
+    "score uploads",
+    "public profiles",
+    "sheet music catalog",
+    "comments and ratings",
+    "playlists",
+    "music courses",
+    "following users"
+   ],
+   "languages": [
+    "en",
+    "ko"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://musescore.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 63,
+  "card": {
+   "summary": "Somo is an events app that lists local events in many European cities and helps people find activities and meet others. The pages show city event listings and terms for event participation and user content.",
+   "audience": "people looking for local events and social activities",
+   "features": [
+    "city event listings",
+    "event participation",
+    "user accounts",
+    "AI-assisted event suggestions"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://somo.social/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 64,
+  "card": {
+   "summary": "Parkrun organises free weekly 5k and 2k community events in parks around the world, run largely by volunteers. Participants register and take part in local events and volunteer.",
+   "audience": "runners, walkers and volunteers of all abilities",
+   "features": [
+    "weekly local events",
+    "volunteering",
+    "participant profiles",
+    "event locations",
+    "charity donations"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.parkrun.com/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 65,
+  "card": {
+   "summary": "Oase is a Danish, invitation-only private space for families, friends and organisations, with messaging, activity planning and shared expense tracking. It has no ads or open feeds.",
+   "audience": "families, friends and small real-life communities in Denmark",
+   "features": [
+    "private community spaces",
+    "messaging",
+    "activity planning",
+    "expense tracking",
+    "invitation-only membership"
+   ],
+   "languages": [
+    "da",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://hi.oase.app/en/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 66,
+  "card": {
+   "summary": "Peerby is a Dutch platform where neighbours borrow and lend everyday items. The classic free version was replaced by a paid membership model and it has expanded to the US.",
+   "audience": "neighbours in the Netherlands and US cities who want to share items",
+   "features": [
+    "item lending requests",
+    "neighbourhood sharing",
+    "user accounts",
+    "paid membership"
+   ],
+   "languages": [
+    "en",
+    "nl"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://app.peerby.com/en/welcome",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 67,
+  "card": {
+   "summary": "Mpify is a white-label marketplace for sports clubs where members buy, sell and rent used sports gear within the club, branded as the club's own. It is offered to clubs in Sweden.",
+   "audience": "members of sports clubs in Sweden",
+   "features": [
+    "club marketplace listings",
+    "member-only access",
+    "buying and selling",
+    "rentals",
+    "club branding"
+   ],
+   "languages": [
+    "sv"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.mpify.club/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 68,
+  "card": {
+   "summary": "EUTOO is a social app made and hosted in the EU, with public posts, photo and video updates, groups and private messages. It is aimed at adults in EU countries.",
+   "audience": "adults living in the European Union",
+   "features": [
+    "public posts",
+    "photo and video updates",
+    "groups",
+    "private messages",
+    "friends"
+   ],
+   "languages": [
+    "en",
+    "mt"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://eutoo.eu/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 69,
+  "card": {
+   "summary": "Quouch is a queer travel platform inspired by couch-surfing, where travellers meet, stay with and host each other. It also has city guides with queer venues and a home swap option.",
+   "audience": "LGBTQ+ travellers",
+   "features": [
+    "hosting and stays",
+    "meeting local travellers",
+    "city queer maps",
+    "home swap",
+    "city guides"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.quouch.com/",
+   "capsule_sections": [
+    "identity",
+    "contacts",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 70,
+  "card": {
+   "summary": "Thursday is a dating app that organises in-person events and trips for singles instead of relying on endless swiping. Pages show upcoming events, ski trips and ticket offers.",
+   "audience": "singles in the UK and other cities",
+   "features": [
+    "dating profiles",
+    "in-person events",
+    "singles trips",
+    "event ticketing",
+    "community perks"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.thursday.com/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 71,
+  "card": {
+   "summary": "SPOR is a Romanian social network for short posts, where users share news and thoughts locally and nationally. Users can pay a small daily fee to promote a post to a chosen audience.",
+   "audience": "Romanian speakers",
+   "features": [
+    "short posts",
+    "post promotion",
+    "user profiles",
+    "local discovery"
+   ],
+   "languages": [
+    "ro"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://spor-network.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 72,
+  "card": {
+   "summary": "Luive is an ad-free social network and monetisation platform where creators post, tell stories and stream live, and earn from subscribers. It has a feed and a short-video section called Waves.",
+   "audience": "content creators and their subscribers",
+   "features": [
+    "posts and stories",
+    "live streaming",
+    "short videos (Waves)",
+    "subscriptions",
+    "public profiles",
+    "feed"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://luive.com/register",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 73,
+  "card": {
+   "summary": "Label Emmaüs is a French online marketplace of second-hand goods from over 180 social and solidarity economy shops. Users browse and buy items; the pages show no social layer beyond a blog.",
+   "audience": "French shoppers buying second-hand goods",
+   "features": [
+    "online marketplace",
+    "second-hand catalogue",
+    "blog"
+   ],
+   "languages": [
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 74,
+  "card": {
+   "summary": "Community Waves is a free online space built on HumHub for people involved in community-led change, mainly in the Transition movement. It has topic spaces, events and discussions where members ask questions and share ideas.",
+   "audience": "people in community-led and Transition movement initiatives",
+   "features": [
+    "topic spaces",
+    "discussions",
+    "events",
+    "member profiles",
+    "directory of spaces"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://communitywaves.space/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 75,
+  "card": {
+   "summary": "The pages crawled belong to Inspire Me Korea, an online shop selling Korean culture subscription boxes and gifts, which does not match the fan community description in the directory. No social platform is visible in the pages.",
+   "audience": "unclear; the pages show shoppers of Korean products",
+   "features": [
+    "online shop",
+    "subscription boxes",
+    "blog"
+   ],
+   "languages": [
+    "en",
+    "fr",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [],
+   "status": "unclear",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 77,
+  "card": {
+   "summary": "Timpik is a Spanish sports social network where people organise and join games, find sports partners and book pitches. It runs on web and mobile.",
+   "audience": "amateur athletes in Spain and other countries",
+   "features": [
+    "event organising",
+    "player matching",
+    "sports partner search",
+    "facility booking",
+    "user accounts"
+   ],
+   "languages": [
+    "es",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.timpik.com/externalLogin.jsp",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 78,
+  "card": {
+   "summary": "Cyberspace is a text-first social network launched in October 2025 with no ads, algorithms or tracking. Members write, read and host personal pages on a subdomain directory.",
+   "audience": "people who want a quiet, text-based social space",
+   "features": [
+    "text posts",
+    "blogs",
+    "member home pages",
+    "connections",
+    "ad-free reading"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://cyberspace.online/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 79,
+  "card": {
+   "summary": "Conflingo is a Norwegian-run ad-free social platform that combines public interest discussions with private group chats and events. It also has personality tests, surveys and a social sandbox game.",
+   "audience": "people looking for ad-free interest-based discussion",
+   "features": [
+    "public discussions",
+    "private group chats",
+    "events",
+    "personality tests",
+    "surveys",
+    "customisable feeds"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.conflingo.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 80,
+  "card": {
+   "summary": "Sill reads a user's Bluesky and Mastodon feeds and ranks the most-shared links from the last 24 hours. It is a link aggregation tool on top of existing networks rather than a network of its own.",
+   "audience": "Bluesky and Mastodon users",
+   "features": [
+    "link aggregation",
+    "popular link ranking",
+    "grouped posts per link",
+    "sharing links"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://sill.social/",
+   "capsule_sections": [
+    "identity",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 81,
+  "card": {
+   "summary": "Tangled is a federated Git hosting and collaboration platform where developers host repositories, open pull requests and issues, and follow others' activity. It is operated by Tangled Labs Oy and reached version 1.0.",
+   "audience": "software developers and open source communities",
+   "features": [
+    "git repositories",
+    "pull requests",
+    "issues",
+    "user activity profiles",
+    "self-hosting"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://tangled.org/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 82,
+  "card": {
+   "summary": "Hivvy is a community platform for leaders, creators and educators to hold intentional conversations and build paid communities. Users must be 13 or older and sign up with email.",
+   "audience": "creators, leaders and educators",
+   "features": [
+    "communities",
+    "discussions",
+    "creator monetisation",
+    "user profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.hivvy.app/auth/signup",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 84,
+  "card": {
+   "summary": "Krisenchat is a free, 24/7 text-based crisis counselling service with trained human counsellors. It is for people under 25; conversations are one-to-one with counsellors rather than between users.",
+   "audience": "young people under 25 in Germany in a crisis",
+   "features": [
+    "crisis chat with counsellors",
+    "confidential messaging",
+    "user accounts"
+   ],
+   "languages": [
+    "de",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://chat.krisenchat.de/",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 85,
+  "card": {
+   "summary": "The Breakfast is a members-only app for meeting new people in person over breakfast, explicitly not dating or networking. There are iOS and Android downloads and a small merchandise shop.",
+   "audience": "people wanting to meet new people in their city",
+   "features": [
+    "breakfast meetups",
+    "member-only network",
+    "user profiles",
+    "event invitations",
+    "podcast episodes"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://thebreakfast.app/download",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 86,
+  "card": {
+   "summary": "Get2gether is a vetted private social club app in cities such as London and Singapore, with curated dinners, gallery visits and game nights. Membership is by application and is not for dating.",
+   "audience": "founders, creatives and professionals seeking friendships",
+   "features": [
+    "curated events",
+    "membership by application",
+    "member profiles",
+    "city chapters"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": null
+   },
+   "signup_url": "https://get2gethernow.com/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 87,
+  "card": {
+   "summary": "Chitalnik is a Bulgarian reading platform where users track books, take notes, build bookshelves and share reading with friends. It offers paid subscription plans.",
+   "audience": "Bulgarian-speaking readers",
+   "features": [
+    "bookshelves",
+    "reading notes",
+    "book pages",
+    "friends",
+    "subscription plans"
+   ],
+   "languages": [
+    "bg"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://chitalnik.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 88,
+  "card": {
+   "summary": "Mio is a Danish ad-free platform for communities, with events, internal communication and flexible group tools. Users sign up with email or phone number.",
+   "audience": "Danish communities, clubs and organisations",
+   "features": [
+    "community groups",
+    "events",
+    "internal messaging",
+    "ad-free platform",
+    "phone or email sign-in"
+   ],
+   "languages": [
+    "en",
+    "da"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://hejmio.dk/register",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 89,
+  "card": {
+   "summary": "WoCoPa describes itself as a European social communication platform and local digital ecosystem linking people, communities, businesses and public institutions. The only page available is a general description, so launch status and features are not confirmed.",
+   "audience": "people, local communities, businesses and institutions in Europe",
+   "features": [
+    "local communities",
+    "communication tools",
+    "business and institution accounts"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "groups"
+   ],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 90,
+  "card": {
+   "summary": "Peanut is a community app for women through fertility, pregnancy, motherhood and menopause, where members ask questions and connect with each other. The pages mostly show a shop and consent notices.",
+   "audience": "women in fertility, pregnancy, motherhood and menopause stages",
+   "features": [
+    "community Q&A",
+    "member matching",
+    "groups",
+    "support conversations"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.peanut-app.io/download",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 91,
+  "card": {
+   "summary": "Meetball is a networking app where users see what nearby people are looking for and offer help or connect over shared challenges. It has community spaces and an early-access sign-up with referral codes.",
+   "audience": "people wanting to network and meet like-minded people",
+   "features": [
+    "needs and offers",
+    "community spaces",
+    "connections",
+    "early access referrals"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://earlyfans.meetball.fun/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 92,
+  "card": {
+   "summary": "myGolf is a Spanish golf platform for booking courses and tournaments and recording digital scores, with a blog and a custom golf apparel shop. Social features are not described in the crawled pages.",
+   "audience": "golfers in Spain",
+   "features": [
+    "course booking",
+    "tournaments",
+    "digital scorecards",
+    "apparel shop"
+   ],
+   "languages": [
+    "es"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://mygolf.es/",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 93,
+  "card": {
+   "summary": "Done is a Swedish service marketplace for home installations such as electrical and plumbing work, booked through video calls with craftsmen. It is a service booking site with no social layer.",
+   "audience": "homeowners in Sweden",
+   "features": [
+    "service booking",
+    "video consultations",
+    "quotes"
+   ],
+   "languages": [
+    "sv",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://bokning.doneservices.se/",
+   "capsule_sections": [],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 94,
+  "card": {
+   "summary": "MyPolis is a civic participation platform where young citizens send proposals for their cities and connect with local politicians. It runs a community portal and school programmes.",
+   "audience": "young citizens in Portugal and Europe",
+   "features": [
+    "civic proposals",
+    "community portal",
+    "passwordless sign-in",
+    "school programmes"
+   ],
+   "languages": [
+    "pt",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://portal.mypolis.eu/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 95,
+  "card": {
+   "summary": "Atelie is a Norwegian online art marketplace with profiles for more than 1,000 professional artists, plus studio tools, a map and news. Visitors browse and buy art; no social feed is shown.",
+   "audience": "art buyers and professional artists in Norway and Europe",
+   "features": [
+    "artist profiles",
+    "artwork marketplace",
+    "studio map",
+    "artist tools"
+   ],
+   "languages": [
+    "nb"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://atelie.art/artist-profile",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 96,
+  "card": {
+   "summary": "Encore Musicians is a UK booking marketplace connecting clients with musicians for weddings, parties and events. Musicians have public profiles; it is a hiring service.",
+   "audience": "event clients and professional musicians in the UK",
+   "features": [
+    "musician profiles",
+    "booking requests",
+    "musician marketplace"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://encoremusicians.com/",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 97,
+  "card": {
+   "summary": "Fanvue is a creator subscription platform where creators post content, chat with subscribers and earn money. It offers an API and an app store for third-party tools.",
+   "audience": "content creators and their paying fans",
+   "features": [
+    "creator subscriptions",
+    "posts",
+    "chat",
+    "media sharing",
+    "creator API",
+    "app store"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.fanvue.com/signin",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 98,
+  "card": {
+   "summary": "Eduki is a German marketplace where teachers create, share and sell class-tested teaching materials. Authors have profiles and the site is available in several languages.",
+   "audience": "teachers",
+   "features": [
+    "teaching materials",
+    "author profiles",
+    "downloads",
+    "help center"
+   ],
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "el"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://eduki.com/de",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 99,
+  "card": {
+   "summary": "EQUALS is a music app where people rate songs, follow artists and make friends through shared taste. Artist pages show ratings and follower counts.",
+   "audience": "music fans and superfans",
+   "features": [
+    "song ratings",
+    "artist pages",
+    "followers",
+    "music-based friendships",
+    "community"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://equa.ls/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 100,
+  "card": {
+   "summary": "Skillbourg is a Luxembourg recruitment platform where candidates import a CV and are matched to jobs with AI scoring, and employers rank applicants. It is a hiring tool without a social layer.",
+   "audience": "job seekers and recruiters in Europe",
+   "features": [
+    "job listings",
+    "candidate profiles",
+    "AI matching",
+    "employer directory"
+   ],
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://skillbourg.com/en/jobs",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 101,
+  "card": {
+   "summary": "Venga lets people create digital invitations with RSVP links and share event photos in one place. Guests respond and view event pages.",
+   "audience": "people hosting parties and events",
+   "features": [
+    "digital invitations",
+    "RSVP links",
+    "photo sharing",
+    "templates",
+    "private or public events"
+   ],
+   "languages": [
+    "en",
+    "sv"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://venga.app/",
+   "capsule_sections": [
+    "identity",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 102,
+  "card": {
+   "summary": "CasinoGrounds is a casino streaming site with an active forum where members post big wins and discuss games. The forum pages are in English.",
+   "audience": "online casino enthusiasts",
+   "features": [
+    "forum threads",
+    "big wins posts",
+    "streaming",
+    "member discussions"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://casinogrounds.com",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 103,
+  "card": {
+   "summary": "Parlia is a community encyclopedia of opinions where users vote on and read viewpoints on contested topics. It is run by Turi Munthe and also links to an Opinion DNA assessment.",
+   "audience": "people interested in debate and opinions",
+   "features": [
+    "opinion voting",
+    "topic pages",
+    "opinion listings",
+    "public profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.parlia.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 104,
+  "card": {
+   "summary": "JohnnyBet is a sports betting tips community where users share predictions and join risk-free competitions. It is available in many languages and has user prediction profiles.",
+   "audience": "sports bettors and tipsters",
+   "features": [
+    "tip sharing",
+    "prediction profiles",
+    "competitions",
+    "leaderboards",
+    "multi-language sites"
+   ],
+   "languages": [
+    "en",
+    "de",
+    "el",
+    "ja",
+    "pl",
+    "vi"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://johnnybet.com",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 105,
+  "card": {
+   "summary": "Blindmate is a German dating app where friends help match single users by swiping and answering questions on their behalf. Matches can then chat.",
+   "audience": "single people in Germany and their friends",
+   "features": [
+    "friend-assisted matching",
+    "swiping",
+    "matches",
+    "chat",
+    "friend profiles"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://blindmate.de/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 106,
+  "card": {
+   "summary": "Bookis is a Nordic online bookstore where users buy and sell used books, with a help centre and gift cards. It claims 500,000 users across Norway and Sweden; the pages show a marketplace without a social feed.",
+   "audience": "book buyers and sellers in Norway and Sweden",
+   "features": [
+    "used book listings",
+    "user accounts",
+    "gift cards",
+    "help center"
+   ],
+   "languages": [
+    "no",
+    "en",
+    "sv"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://bookis.com/no",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 107,
+  "card": {
+   "summary": "Topics Chat is a chat and community app in open beta where creators host group chats and earn from paid replies, subscriptions and calls. It also has activity ranking pages.",
+   "audience": "creators and community builders",
+   "features": [
+    "group chat rooms",
+    "paid replies",
+    "subscriptions",
+    "1:1 calls",
+    "user rankings",
+    "donations"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.topicschat.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 108,
+  "card": {
+   "summary": "Fishbrain is a Swedish fishing app with logged catches, fishing spot maps and a fish identifier, used by more than 20 million people. Users log catches and see others' catches.",
+   "audience": "anglers worldwide",
+   "features": [
+    "catch logging",
+    "fishing spot maps",
+    "fish identifier",
+    "public profiles",
+    "feed of catches"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://fishbrain.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 109,
+  "card": {
+   "summary": "PhotoChallenge is a German photo game for weddings and events where guests scan a QR code, receive a photo challenge and upload their shot to a shared gallery without an app or account. The hosts manage the gallery.",
+   "audience": "couples and event hosts",
+   "features": [
+    "QR code photo challenges",
+    "shared photo gallery",
+    "guest uploads",
+    "no account needed"
+   ],
+   "languages": [
+    "en",
+    "es",
+    "it"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://photochallenge.wedding/",
+   "capsule_sections": [
+    "posts",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 110,
+  "card": {
+   "summary": "The Female Traveller is a German-language community for women who travel solo, with travel partner search, listings of women's travel services, a blog and a members-only camping map.",
+   "audience": "women who travel solo",
+   "features": [
+    "travel partner search",
+    "member area",
+    "blog",
+    "service listings",
+    "camping map"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://thefemaletraveller.de/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 111,
+  "card": {
+   "summary": "Pleroma is open source social networking software compatible with Fediverse services such as Mastodon and Pixelfed. The pages are release announcements and documentation for people running servers.",
+   "audience": "people running or using Fediverse servers",
+   "features": [
+    "federated microblogging",
+    "emoji reactions",
+    "follows and followers",
+    "reporting",
+    "self-hosting"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ }
+]

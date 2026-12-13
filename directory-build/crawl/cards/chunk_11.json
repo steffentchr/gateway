@@ -1,0 +1,1297 @@
+[
+ {
+  "idx": 650,
+  "card": {
+   "summary": "Yubo is a social app for making friends through group video hangouts, livestreams (Lives) and one-on-one chats. It stresses age verification (18+) and moderation, and avoids likes and follower counts.",
+   "audience": "young adults looking to make new friends",
+   "features": [
+    "group hangouts",
+    "livestreams",
+    "one-on-one chats",
+    "interest-based discovery",
+    "swiping to meet people",
+    "safety tools"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.yubo.live/",
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 651,
+  "card": {
+   "summary": "NaszaKlasa is a mobile app for reconnecting with old school classmates. Users search for former classmates, browse schools and classes, share and comment on photos and videos, and chat in the app. It is run by ourCLASS in Denmark and is not the former Nasza Klasa website.",
+   "audience": "Polish adults who want to reconnect with school friends",
+   "features": [
+    "classmate search",
+    "school and class pages",
+    "photo and video sharing",
+    "comments",
+    "built-in chat",
+    "search filters"
+   ],
+   "languages": [
+    "pl"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.naszaklasa.app/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 652,
+  "card": {
+   "summary": "Univera is a mobile platform for university students in Ukraine with class schedules, job vacancies and polls on university matters. Companies can post jobs and promotions aimed at students, and users sign in by phone number or Telegram.",
+   "audience": "university students in Ukraine and companies hiring them",
+   "features": [
+    "class schedules",
+    "job vacancies",
+    "university polls and voting",
+    "company promotions",
+    "student verification"
+   ],
+   "languages": [
+    "en",
+    "uk"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://get.univera.app/",
+   "capsule_sections": [
+    "identity",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 653,
+  "card": {
+   "summary": "Ranken is a community and ranking platform for tennis, beach tennis and padel players in Brazil. Players find opponents of similar level, compete and track their ranking; a separate hub handles registrations, tournaments and payments.",
+   "audience": "racket sport players in Brazil",
+   "features": [
+    "player rankings",
+    "matches against similar-level players",
+    "tournaments",
+    "tennis, beach tennis and padel communities"
+   ],
+   "languages": [
+    "pt"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://hub.ranken.com.br/login",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 654,
+  "card": {
+   "summary": "ToutArtisan is a French marketplace connecting people who need work done with independent tradespeople and service providers across about 65 categories. Clients post requests for free, professionals register, set coverage areas and respond; there is an app for iOS and Android.",
+   "audience": "people in France seeking tradespeople, and independent professionals",
+   "features": [
+    "service requests",
+    "professional profiles",
+    "local area coverage",
+    "city and category directories",
+    "request and appointment management"
+   ],
+   "languages": [
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://toutartisan.fr/",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 655,
+  "card": {
+   "summary": "MyPublicInbox is a messaging platform where people contact public profiles (writers, musicians, athletes, experts) with a guaranteed response. Public profiles are compensated for reading messages via a credit system called Tempos, and senders are reimbursed if there is no timely reply.",
+   "audience": "people wanting to reach public figures and experts, and public profiles managing inbound messages",
+   "features": [
+    "public profiles",
+    "paid inbox messaging",
+    "guaranteed replies",
+    "verified profiles",
+    "profile directory by field"
+   ],
+   "languages": [
+    "es",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.mypublicinbox.com/beapublicprofile",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 656,
+  "card": {
+   "summary": "XING is a professional networking and job platform for German-speaking countries, with around a million job listings and profiles for members. It also sells recruiting and advertising products to employers.",
+   "audience": "professionals and job seekers in German-speaking countries, and recruiters",
+   "features": [
+    "professional profiles",
+    "job search",
+    "job recommendations",
+    "recruiter outreach",
+    "company pages"
+   ],
+   "languages": [
+    "en",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://login.xing.com/",
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 657,
+  "card": {
+   "summary": "Scala Sports is a player platform for racket sports (tennis, padel) used by clubs and national federations under their own branding. Players sign up for ladders, box leagues and flex leagues, get matched with local players, arrange matches in in-app chat and submit scores.",
+   "audience": "racket sport players, clubs and federations",
+   "features": [
+    "leagues and ladders",
+    "player matching",
+    "in-app chat",
+    "score reporting",
+    "standings",
+    "club events"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.scalasports.com/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 659,
+  "card": {
+   "summary": "Newsmast is a non-profit, ad-free Mastodon server run by the Newsmast Foundation for knowledge-sharing on matters of public interest. Users post and discuss topics, follow topical channels and tune their timeline, including optional content from Bluesky and Threads.",
+   "audience": "people interested in public-interest discussion in the fediverse",
+   "features": [
+    "microblog posts",
+    "topical channels",
+    "timeline customization",
+    "fediverse federation",
+    "trending page"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://newsmast.org/auth/sign-in",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 660,
+  "card": {
+   "summary": "OClocher is a mobile app for Christians in France that gathers information from parishes, dioceses and communities: mass times, parish news, group messaging and community activities. Parishes can pay for a synced website and widgets.",
+   "audience": "Christians and parishes in France",
+   "features": [
+    "parish pages",
+    "mass schedules",
+    "parish news",
+    "group messaging",
+    "community activities",
+    "parish website widget"
+   ],
+   "languages": [
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.oclocher.fr/",
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 661,
+  "card": {
+   "summary": "GetYourGuide is an online marketplace where travellers book tours, activities and experiences worldwide. Suppliers list activities and affiliate partners earn commissions; the pages show no user-to-user social layer.",
+   "audience": "travellers booking activities, and travel suppliers",
+   "features": [
+    "bookable activities",
+    "supplier marketplace",
+    "affiliate program"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.getyourguide.com/",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 662,
+  "card": {
+   "summary": "AllPlay is a pickup football app from Stockholm that shows open games and pitches on a map. Users join a game with a tap or create their own, and can join cups and teams.",
+   "audience": "people in Stockholm who want spontaneous football",
+   "features": [
+    "open games map",
+    "create and join games",
+    "cups",
+    "teams",
+    "live map"
+   ],
+   "languages": [
+    "en",
+    "sv"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": false
+   },
+   "signup_url": "https://getallplay.com/download",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 663,
+  "card": {
+   "summary": "OpenPeeps Forge is a self-hosted Forgejo code forge hosting the open-source OpenPeeps community platform code, with repositories, issues and a contributor wiki. It is a developer tool for contributors rather than a social network.",
+   "audience": "contributors to the OpenPeeps open-source project",
+   "features": [
+    "git repositories",
+    "issue tracker",
+    "contributor wiki",
+    "activity feeds"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 664,
+  "card": {
+   "summary": "Better.ette is a gamified app where users report good deeds, which are scored and shown as stars in a shared digital night sky to inspire others. The pages include a privacy policy, child safety standards and a demo page.",
+   "audience": "people who want to build a habit of positive actions",
+   "features": [
+    "good-deed reporting",
+    "scoring",
+    "shared night sky of stars",
+    "child safety policy"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://betterette.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 665,
+  "card": {
+   "summary": "FLOWN offers virtual co-working sessions where people work alongside others (body doubling) to stay focused. Members join drop-in sessions around the clock, structured sessions and accountability groups; there are lifetime memberships and university offerings.",
+   "audience": "people who want accountability while working or studying",
+   "features": [
+    "virtual co-working sessions",
+    "drop-in focus rooms",
+    "accountability groups",
+    "partner sessions",
+    "coaching"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://flown.com/faqs",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 666,
+  "card": {
+   "summary": "Rooverse is a social network that promises no AI-generated content or bots, where people share authentic moments. It has a web app with email or Google sign-up and requires users to be 18 or older.",
+   "audience": "adults who want a human-only social network",
+   "features": [
+    "profiles",
+    "posts",
+    "human-only content",
+    "web registration"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://web.rooverse.app/register",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 667,
+  "card": {
+   "summary": "WonderLive is an early-access mobile social network where users create profiles, post, comment, report and block, with creator rewards and a parents section for young users. It states it aims to be non-extractive toward creators and communities.",
+   "audience": "social media users and creators, including families",
+   "features": [
+    "profiles",
+    "posts",
+    "comments",
+    "reporting and blocking",
+    "creator rewards",
+    "parental controls"
+   ],
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://wonderlive.io/en",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 668,
+  "card": {
+   "summary": "Asynco is an international community exploring the future of work through collective critical thinking, with a focus on remote work and digital autonomy. Members share knowledge and discuss ideas together.",
+   "audience": "remote workers and people interested in the future of work",
+   "features": [
+    "community discussions",
+    "knowledge sharing",
+    "collective projects"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 669,
+  "card": {
+   "summary": "Newsflare is a marketplace where people upload videos that may be licensed to media clients, with payment to the uploader. Buyers such as publishers, brands and TV productions license the content; it is a licensing marketplace rather than a social feed.",
+   "audience": "video creators and media buyers",
+   "features": [
+    "video uploads",
+    "video licensing",
+    "creator payments",
+    "buyer marketplace"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://submit.newsflare.com/",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 671,
+  "card": {
+   "summary": "Questo is a mobile app for self-guided city exploration games and walking quests with puzzles and stories, available in over 1,000 cities. Players pick a quest and follow clues at their own pace, alone or with friends or family.",
+   "audience": "travellers and locals who like city puzzle games",
+   "features": [
+    "self-guided city quests",
+    "puzzles and storytelling",
+    "gift subscriptions",
+    "city game catalogue"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://questoapp.com/",
+   "capsule_sections": [
+    "identity",
+    "events"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 672,
+  "card": {
+   "summary": "HandiHomepage is a free, customizable private homepage bundling a photo gallery, chat, social feed, music player and task manager, without algorithms or tracking. It requires no sign-up and also sells privacy-oriented products.",
+   "audience": "privacy-minded people, including seniors",
+   "features": [
+    "private homepage",
+    "photo gallery",
+    "secure chat",
+    "unfiltered social feed",
+    "music player",
+    "task manager"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://handihomepage.com/",
+   "capsule_sections": [
+    "identity",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 673,
+  "card": {
+   "summary": "Nemili connects people with others who have made the career transition they are considering, matching them by story rather than job title. Users describe where they want to go and are matched for career conversations. It is run from Milan and is for people aged 18+.",
+   "audience": "people exploring a career change",
+   "features": [
+    "career matching",
+    "profiles with stories",
+    "career conversations",
+    "profile pictures"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://nemili.co/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 674,
+  "card": {
+   "summary": "Hoplr is a social network for neighbourhoods where residents meet neighbours, ask for help, borrow items, organize activities and read local news. Local authorities and organisations also use it for resident communication and participation.",
+   "audience": "residents of neighbourhoods in Belgium and Europe, and local authorities",
+   "features": [
+    "neighbourhood feed",
+    "neighbourhood calendar",
+    "marketplace",
+    "posts",
+    "local authority communication",
+    "borrowing and help requests"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.hoplr.com/login",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 675,
+  "card": {
+   "summary": "ArtNight runs guided painting courses and creative workshops in over 55 cities in Germany and Austria, plus online sessions, led by artists for all skill levels. Participants book events; the pages show no ongoing social network.",
+   "audience": "adults in Germany and Austria wanting a painting event",
+   "features": [
+    "event booking",
+    "guided painting classes",
+    "online painting courses",
+    "group events"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.artnight.com/",
+   "capsule_sections": [
+    "events"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 676,
+  "card": {
+   "summary": "Semble is a collaborative space for mapping the web, where users save links, curate collections and follow others, built on open social protocols. It integrates with tools such as Notion and Zotero.",
+   "audience": "researchers and knowledge workers",
+   "features": [
+    "link saving",
+    "collections",
+    "following users",
+    "communities",
+    "Notion and Zotero integration",
+    "public profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://semble.so/login?redirect=%2Fexplore%2Fprofiles",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 677,
+  "card": {
+   "summary": "Solo Female Travelers is an online community and platform for women who travel solo, with advice, courses and women-only tours that support female-owned businesses. It reports over 400,000 members.",
+   "audience": "women who travel solo",
+   "features": [
+    "community of members",
+    "travel advice",
+    "women-only tours",
+    "courses"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.solofemaletravelers.club/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 678,
+  "card": {
+   "summary": "8PM SOCIAL is a European social network where friends share a moment from their day at one set time, 8 PM, instead of scrolling an algorithmic feed. The press page gives a launch date of June 18, 2026, and it was founded in Munich.",
+   "audience": "young people who want close-friend sharing",
+   "features": [
+    "daily 8 PM moment sharing",
+    "friends",
+    "no algorithmic feed"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.8pm.social/en",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 679,
+  "card": {
+   "summary": "My Social Collection is a mobile app for collectors of comics, cards, vinyl and similar items to catalogue and showcase collections, connect with others and trade or sell items.",
+   "audience": "collectors of comics, cards, vinyl and other items",
+   "features": [
+    "collection cataloguing",
+    "collector community",
+    "marketplace listings",
+    "item trading"
+   ],
+   "languages": [
+    "it",
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://mysocialcollection.com/en",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 680,
+  "card": {
+   "summary": "Fr. App is a short-video social app where users unlock videos and stories to reveal rewards and earn in-app diamonds that can be converted to cash. Unlocks can be bought via Apple Pay or Google Pay, and there are daily free unlocks.",
+   "audience": "users who want to watch short videos and earn rewards",
+   "features": [
+    "short videos",
+    "private stories",
+    "unlock rewards",
+    "in-app currency",
+    "creator content"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.thefr.app/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 681,
+  "card": {
+   "summary": "ReChord lets users record voice notes of up to 60 seconds and pin them to places on a map, kept private or shared publicly. It is built by a small UK team around voices tied to real locations.",
+   "audience": "people who like voice-based, location-linked sharing",
+   "features": [
+    "voice recordings",
+    "map pins",
+    "private or public sharing",
+    "profiles",
+    "interactions on voices"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://rechord.life/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 682,
+  "card": {
+   "summary": "Draugiem.lv is a Latvian social network with login and registration, pages, catalogues and annual page rankings, plus content like weather and games.",
+   "audience": "Latvian-speaking users",
+   "features": [
+    "user profiles",
+    "pages",
+    "page rankings",
+    "mobile site",
+    "catalogues"
+   ],
+   "languages": [
+    "lv"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.draugiem.lv/?login=0",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 683,
+  "card": {
+   "summary": "noii organizes real-life events for singles in Switzerland and Germany, such as pub quizzes, after-work meetups and New Year's Eve parties. Users download the app to see events and book tickets.",
+   "audience": "singles aged roughly 21 to 42 in Switzerland and Germany",
+   "features": [
+    "singles events",
+    "ticket booking",
+    "event listings",
+    "profiles"
+   ],
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.noii.ch/",
+   "capsule_sections": [
+    "identity",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 684,
+  "card": {
+   "summary": "Flure is an online dating platform, said to have launched in 1993 and covering over 40 countries, that matches users by preferences such as age range, communication style and relationship values. It has profiles, contact exchange and a help centre.",
+   "audience": "singles looking for relationships",
+   "features": [
+    "dating profiles",
+    "compatibility matching",
+    "contact exchange",
+    "safety tools"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.flure.com/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 685,
+  "card": {
+   "summary": "CitySocializer is a subscription service that organizes local social events so adults aged 25 and up can meet people and make friends in person. The site is offered in English, French, Spanish and German.",
+   "audience": "adults aged 25+ wanting to make friends locally",
+   "features": [
+    "local social events",
+    "member matching by activity",
+    "event booking",
+    "subscription membership"
+   ],
+   "languages": [
+    "en",
+    "fr",
+    "es",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 687,
+  "card": {
+   "summary": "Matrix is an open protocol and network for decentralised, secure communication, with chat for friends, families and communities. The matrix.org site hosts account sign-in, foundation news and conference material.",
+   "audience": "people and communities wanting decentralised messaging",
+   "features": [
+    "decentralised chat",
+    "communities",
+    "open protocol",
+    "single sign-on accounts"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://account.matrix.org/login",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 688,
+  "card": {
+   "summary": "Jaumo is a dating and friendship app built around interest-based communities (for example pet lovers, gamers, hikers) with verified profiles. It reports over 90 million downloads and has pages in many languages.",
+   "audience": "singles and people seeking friends",
+   "features": [
+    "interest communities",
+    "profile verification",
+    "dating matches",
+    "chat"
+   ],
+   "languages": [
+    "sv",
+    "cs",
+    "vi",
+    "tr",
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.jaumo.com/sv",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 689,
+  "card": {
+   "summary": "Jamdar connects musicians locally so they can find people to jam with, form bands and advertise gigs. Profiles list instruments, skill level, genres and city.",
+   "audience": "musicians and bands",
+   "features": [
+    "musician profiles",
+    "band finding",
+    "gig listings",
+    "instrument and genre filters"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.jamdar.app/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 691,
+  "card": {
+   "summary": "FuPa is a German community platform for amateur football with regional pages, results, standings, transfers and cup information. Users and clubs follow teams, news and media.",
+   "audience": "amateur football players, clubs and fans in Germany",
+   "features": [
+    "regional football pages",
+    "results and standings",
+    "transfer news",
+    "cup pages",
+    "club administration",
+    "media content"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://support.fupa.net/support/home",
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 692,
+  "card": {
+   "summary": "Picter is a platform where photographers and visual artists submit work to contests, awards and open calls run by institutions. It also supports contest management, jurors and client photo delivery, with over 400,000 users reported.",
+   "audience": "professional photographers and visual artists",
+   "features": [
+    "contest submissions",
+    "open calls",
+    "contest management",
+    "juror tools",
+    "client photo delivery"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://submit.picter.com/login",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 694,
+  "card": {
+   "summary": "Relive is an outdoor activity app for runners, cyclists, hikers and skiers that tracks activities and turns them into animated 3D video stories to share. Users can follow friends and view their activities.",
+   "audience": "outdoor sports enthusiasts",
+   "features": [
+    "activity tracking",
+    "3D video stories",
+    "friend activity",
+    "explore by place",
+    "sharing"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.relive.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 695,
+  "card": {
+   "summary": "Mailo is a French webmail and cloud service with calendar, storage, office suite and chat, with editions for schools, local authorities, professionals and children aged 6 to 14. It focuses on privacy; it is mainly a communication tool.",
+   "audience": "individuals, families, schools, businesses and local governments in France",
+   "features": [
+    "webmail",
+    "calendar",
+    "cloud storage",
+    "children's email with parental control",
+    "chat and video"
+   ],
+   "languages": [
+    "fr",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.mailo.com/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 696,
+  "card": {
+   "summary": "HayHay is a Swedish mobile app for horse owners offering expert advice from vets, nutritionists and other specialists, plus guides on horse care and training. The Rebuild line also describes a chat community for horse enthusiasts.",
+   "audience": "horse owners and enthusiasts in Sweden",
+   "features": [
+    "expert advice",
+    "knowledge guides",
+    "chat",
+    "equestrian profiles"
+   ],
+   "languages": [
+    "sv"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.hayhayapp.se/",
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 698,
+  "card": {
+   "summary": "Aula is Denmark's communication platform between schools, daycare and parents, with school sites and contact pages under aula.dk subdomains. The crawled pages are mostly school sites, so features are taken from the Rebuild line.",
+   "audience": "parents, pupils and staff of Danish schools and daycare",
+   "features": [
+    "school-parent messaging",
+    "groups",
+    "school profile pages",
+    "contact information"
+   ],
+   "languages": [
+    "da"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.aula.dk",
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ }
+]

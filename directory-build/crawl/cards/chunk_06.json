@@ -1,0 +1,1690 @@
+[
+ {
+  "idx": 343,
+  "card": {
+   "summary": "ASMALLWORLD is a members' community for luxury travellers, with a curated hotel collection, travel perks and editorial content. Members attend events and masterclasses and can book tailor-made journeys through a design service.",
+   "audience": "luxury travellers",
+   "features": [
+    "member community",
+    "member events",
+    "masterclasses",
+    "curated hotel perks",
+    "editorial content",
+    "bespoke trip planning"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.asmallworld.com/",
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 344,
+  "card": {
+   "summary": "Feeberse is a football-focused social network and mobile app with live scores, match alerts, micro-videos and a merchandise store. Fans and creators post content, make predictions and chat in the app.",
+   "audience": "football fans, mainly Spanish-speaking",
+   "features": [
+    "public profiles",
+    "micro-videos",
+    "match predictions",
+    "in-app chat",
+    "creator profiles",
+    "competitions"
+   ],
+   "languages": [
+    "en",
+    "es"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://app-store.feeberse.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 345,
+  "card": {
+   "summary": "Gofrendly is a free, women-only friendship app founded in 2016. Women create profiles around their interests and life stage, get matched with others nearby, and join events such as coffee meetups, hikes and book clubs.",
+   "audience": "women looking for friends nearby",
+   "features": [
+    "interest-based profiles",
+    "friend matching",
+    "local events",
+    "group activities",
+    "community guidelines",
+    "blog"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.gofrendly.com/join-gofrendly/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 346,
+  "card": {
+   "summary": "Tori is a Finnish online classified marketplace where people list and search for new and second-hand goods, free items, property and services. Listings can be filtered by category, price, location and condition.",
+   "audience": "people in Finland buying and selling goods",
+   "features": [
+    "classified listings",
+    "search filters",
+    "free item listings",
+    "seller accounts",
+    "store accounts",
+    "paid ad promotion"
+   ],
+   "languages": [
+    "fi",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.tori.fi/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 347,
+  "card": {
+   "summary": "Theta is a non-profit, democratically owned Danish platform positioned as an alternative to commercial social media. Users create public, private or secret groups to post, comment, share documents and organise events; it is in open beta and supports login from other apps.",
+   "audience": "Danish civil society organisations and communities",
+   "features": [
+    "public, private and secret groups",
+    "posts and comments",
+    "document sharing",
+    "events",
+    "verified profiles",
+    "Login with Theta",
+    "group migration from Facebook"
+   ],
+   "languages": [
+    "da",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://app.theta.dk/login?redirect=%2F",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 348,
+  "card": {
+   "summary": "Fiction Express is an online reading platform for schools where students read serialised books by professional authors and vote on plot developments. Books are graded by CEFR level and aimed at language and literacy learning.",
+   "audience": "students and teachers in schools",
+   "features": [
+    "serialised books",
+    "reader voting on plot",
+    "CEFR-levelled library",
+    "teacher resources",
+    "author interaction"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://en.fictionexpress.com/",
+   "capsule_sections": [
+    "identity",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 349,
+  "card": {
+   "summary": "Happn is a location-based dating app that shows people you have recently crossed paths with. When two users like each other they get a Crush and can chat. Pages report over 150 million users and offer advertising formats.",
+   "audience": "singles aged 18-35",
+   "features": [
+    "location-based matching",
+    "profiles",
+    "Crush mutual likes",
+    "chat",
+    "safety tools",
+    "sponsored profiles"
+   ],
+   "languages": [
+    "en",
+    "tr",
+    "es",
+    "pt",
+    "fr"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.happn.com/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 350,
+  "card": {
+   "summary": "Scuk.cz is a Czech online food marketplace where local farmers and small producers sell groceries to consumers, with pickup points and home delivery. Producers set their own prices and Scuk handles fulfilment; it has no user-to-user features shown.",
+   "audience": "consumers buying local food in the Czech Republic",
+   "features": [
+    "producer listings",
+    "product catalogue",
+    "pickup points",
+    "home delivery",
+    "blog"
+   ],
+   "languages": [
+    "cs"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.scuk.cz/",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 351,
+  "card": {
+   "summary": "Buzzard is a German media app that shows news from across the opinion spectrum with journalistic analysis, and sells school licences with lesson plans, debates and quizzes for media literacy. Individuals can subscribe or redeem vouchers.",
+   "audience": "German students, teachers and news readers",
+   "features": [
+    "multi-perspective news",
+    "debates",
+    "quizzes",
+    "lesson plans",
+    "school licences",
+    "newsletter"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.buzzard.org/gutschein",
+   "capsule_sections": [
+    "identity",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 352,
+  "card": {
+   "summary": "noticed is an AI-driven relationship and networking tool that maps a user's existing contacts from email and social sources, finds paths to introductions and suggests follow-ups. It is a work tool for professionals and small teams rather than a social network.",
+   "audience": "professionals and small teams doing outreach",
+   "features": [
+    "network mapping",
+    "introduction paths",
+    "daily follow-up suggestions",
+    "contact identity matching",
+    "MCP server"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://asknoticed.com/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 354,
+  "card": {
+   "summary": "Freshr is a UK student app for matching with other students at the same university by halls and interests, joining or creating interest communities, and getting campus updates. Local businesses offer exclusive student deals through it.",
+   "audience": "university students in the UK",
+   "features": [
+    "student matching",
+    "interest communities",
+    "campus updates",
+    "local business deals",
+    "real-identity accounts"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://freshr.uk/",
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 355,
+  "card": {
+   "summary": "Krank is a UK-based platform for construction and heavy equipment, combining a marketplace, auctions and inspection tools. Companies have profiles, private connections, dealer networks and a home feed of listings and suggested connections.",
+   "audience": "equipment dealers, rental houses and fleet operators",
+   "features": [
+    "company profiles",
+    "private connections",
+    "dealer networks",
+    "sales and rental listings",
+    "live and timed auctions",
+    "newsfeed"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://enterprise.krank.com/business-login",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 356,
+  "card": {
+   "summary": "Open Belfry is a project from Brussels for community-run digital spaces built on the Nostr protocol, where communities govern themselves and control their own data. The crawled page is a short concept statement with little detail on the product.",
+   "audience": "self-governing online communities",
+   "features": [
+    "community spaces",
+    "self-governance",
+    "Nostr-based identity"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "groups"
+   ],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 357,
+  "card": {
+   "summary": "Folkaet is a Danish values-driven team-matching tool where people explore their values, personality and team roles and are matched into diverse teams anonymously. Accounts are created with email, Google or Microsoft.",
+   "audience": "people and teams seeking inclusive collaboration",
+   "features": [
+    "values and personality profiles",
+    "anonymous team matching",
+    "communities",
+    "team roles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.folkaet.com/auth/register",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 358,
+  "card": {
+   "summary": "FindMates is a gaming platform where players post and browse listings to find teammates and friends for games such as Dota 2, Rust, Counter-Strike 2 and Minecraft. It also lists game servers by region, mode and player count.",
+   "audience": "gamers looking for teammates",
+   "features": [
+    "player listings",
+    "structured player profiles",
+    "chat",
+    "game directory",
+    "server lists",
+    "filters by role and schedule"
+   ],
+   "languages": [
+    "en",
+    "ko"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://findmates.io/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 361,
+  "card": {
+   "summary": "TeleGuard is a Swiss secure messaging app with encrypted chat, calls to phones and anonymous IDs not tied to a phone number. It has apps for iOS, Android and desktop, plus a business version.",
+   "audience": "privacy-minded messaging users",
+   "features": [
+    "encrypted chat",
+    "calls",
+    "anonymous user IDs",
+    "file sharing",
+    "business accounts"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://web.teleguard.com/download",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 362,
+  "card": {
+   "summary": "dua.com is a dating app for Albanians in Albania, Kosovo, North Macedonia and the diaspora. Users swipe, like and message, with photo-verified profiles, a Fly feature for other cities and paid Boost and Premium options.",
+   "audience": "Albanian-speaking singles worldwide",
+   "features": [
+    "profiles",
+    "swiping",
+    "mutual likes",
+    "messaging",
+    "photo verification",
+    "Fly city feature",
+    "profile boost"
+   ],
+   "languages": [
+    "en",
+    "sq"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.dua.com/download/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 363,
+  "card": {
+   "summary": "The Village pages describe a revenue intelligence tool that helps organisations retain members, with churn-risk dashboards, alerts and renewal tracking. This conflicts with the Rebuild line about a private social app, so it is unclear which product the site now is.",
+   "audience": "membership organisations (per crawled page)",
+   "features": [
+    "retention dashboard",
+    "churn alerts",
+    "renewal tracking"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "unclear",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 364,
+  "card": {
+   "summary": "ValuePair is a free friendship app for adults without swiping. Users state their values, are matched, and a chat opens once both have answered a starter question. It runs as a web app and on Android in English and German and is described as a beta.",
+   "audience": "adults looking for friends in Germany",
+   "features": [
+    "value-based matching",
+    "question-led chats",
+    "chat",
+    "personal filters",
+    "friendship guides"
+   ],
+   "languages": [
+    "en",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": true
+   },
+   "signup_url": "https://valuepair.app/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 365,
+  "card": {
+   "summary": "Bibliofil is a Romanian reading club site where readers keep a personal library, track reading progress, write notes in a journal and follow a monthly book pick and a literary calendar. It has book pages with descriptions.",
+   "audience": "Romanian-speaking readers",
+   "features": [
+    "personal library",
+    "reading journal",
+    "monthly book picks",
+    "literary calendar",
+    "book pages"
+   ],
+   "languages": [
+    "ro"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://clubulcititorilor.ro/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 366,
+  "card": {
+   "summary": "Herizon is a Finnish non-profit and free community that helps international job seekers in Europe with courses, skill mapping, CV tools and mentorship, and lets employers find members through a Talent Matcher. Members come from over 100 countries.",
+   "audience": "international job seekers and employers in Europe",
+   "features": [
+    "member community",
+    "free courses",
+    "mentorship",
+    "talent matching",
+    "video interviews",
+    "CV tools",
+    "programs for women"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://herizon.io/join",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 367,
+  "card": {
+   "summary": "SILVERS is a Copenhagen-based platform where senior hosts open their homes for 2.5-hour dinners with 5-8 guests. Guests browse and book experiences in Denmark and Amsterdam, and groups can request private events.",
+   "audience": "guests of all ages wanting dinners with local seniors",
+   "features": [
+    "host profiles",
+    "bookable dinner experiences",
+    "private event requests",
+    "gift cards",
+    "guest ratings"
+   ],
+   "languages": [
+    "en",
+    "da"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://experiences.thesilvers.dk/en",
+   "capsule_sections": [
+    "identity",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 368,
+  "card": {
+   "summary": "Howbout is a shared calendar app where friends, families, couples, roommates and student groups share availability, make plans and chat. Users can import personal calendars and see who is free.",
+   "audience": "friends, families, roommates and student groups",
+   "features": [
+    "shared calendars",
+    "availability view",
+    "plans",
+    "group chat",
+    "friends and groups",
+    "calendar import"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://howbout.app/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 369,
+  "card": {
+   "summary": "DealogX is an end-to-end encrypted messenger for businesses, NGOs and public bodies that combines messaging and file sharing with work-time and object management. It does not store messages on servers and publishes regular release notes.",
+   "audience": "businesses and organisations needing secure messaging",
+   "features": [
+    "encrypted messaging",
+    "file sharing",
+    "professional networks",
+    "channels",
+    "formatted messages"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": null
+   },
+   "signup_url": "https://dealogx.com/",
+   "capsule_sections": [
+    "identity",
+    "contacts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 370,
+  "card": {
+   "summary": "Outvise is a freelance marketplace for business-tech experts, claiming over 35,000 certified consultants in more than 40 countries. Clients search experts and engage them, and companies can manage their own freelancer pools.",
+   "audience": "companies hiring freelance consultants, and freelancers",
+   "features": [
+    "expert profiles",
+    "freelancer search",
+    "project matching",
+    "freelancer management system",
+    "client login"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.outvise.com/client/Login",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 371,
+  "card": {
+   "summary": "Bsit is a Belgian babysitting app that connects parents with local, rated babysitters. Parents create requests, message sitters, book and pay in the app; sitters have profiles and receive job invitations.",
+   "audience": "parents and babysitters in Belgium, France, Italy and the Netherlands",
+   "features": [
+    "sitter profiles",
+    "babysitting requests",
+    "in-app messaging",
+    "reviews and ratings",
+    "secure payments",
+    "insured bookings"
+   ],
+   "languages": [
+    "fr",
+    "it",
+    "nl",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://bsit.com/en/faq",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 372,
+  "card": {
+   "summary": "SUBS is a German social media app for creators with no ads and a chronological feed of subscribed creators. Creators can sell digital Originals as NFTs on a marketplace described as CO2-negative.",
+   "audience": "creators and their followers",
+   "features": [
+    "subscriptions to creators",
+    "chronological feed",
+    "creator profiles",
+    "NFT marketplace",
+    "community guidelines",
+    "NSFW verification"
+   ],
+   "languages": [
+    "en",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://web.subs.tv/login/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 373,
+  "card": {
+   "summary": "The Rebuild line describes Tribal as a hyper-local civic information space, but the crawled pages belong to other products: TRIBE, an influencer marketing platform, and Tribe Social, a community platform. The pages do not describe the entry itself, so its status is unclear.",
+   "audience": "unknown",
+   "features": [
+    "community modules",
+    "live calls",
+    "direct messaging",
+    "creator marketplace"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "groups"
+   ],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 374,
+  "card": {
+   "summary": "MyARC is a platform for fitness creators to sell workout and meal plans and manage clients. The pages show creator-specific waitlists for early access, so it appears pre-launch.",
+   "audience": "fitness creators and their followers",
+   "features": [
+    "creator programs",
+    "workout plans",
+    "meal plans",
+    "waitlist sign-up",
+    "community support"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://myarc.fitness/",
+   "capsule_sections": [
+    "identity",
+    "feed"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 375,
+  "card": {
+   "summary": "ResearchGate is a Berlin-founded social network for scientists to share publications, track citation metrics, ask questions and collaborate. Researchers have profiles, search papers and join Labs; it has iOS and Android apps.",
+   "audience": "researchers and academics",
+   "features": [
+    "researcher profiles",
+    "publication sharing",
+    "publication search",
+    "Labs",
+    "questions",
+    "citation metrics"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.researchgate.net/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 376,
+  "card": {
+   "summary": "Wizz is a social discovery app for people aged 16 and over, with age verification through facial scans and age-matched discovery. Users create profiles around interests and chat with peers in real time; it is free on iOS and Android.",
+   "audience": "Gen Z users aged 16 and over",
+   "features": [
+    "age-verified profiles",
+    "age-matched discovery",
+    "real-time chat",
+    "interest-based matching",
+    "reporting and moderation"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://wizzapp.com/download",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 377,
+  "card": {
+   "summary": "Nexus Politics is a European civic platform where citizens submit concerns without registering, follow legislation and browse profiles of politicians, parliaments and parties on an interactive map. It also offers participation options and tools for politicians.",
+   "audience": "citizens and politicians in Germany and Europe",
+   "features": [
+    "citizen issue submission",
+    "politician and party profiles",
+    "legislation tracker",
+    "interactive map",
+    "events",
+    "polling"
+   ],
+   "languages": [
+    "de",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://nexuspolitics.org/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 378,
+  "card": {
+   "summary": "UniekDating is a Dutch matchmaking service for adults with mild intellectual disabilities. After an intake with a coach, members get a profile on the site, set preferences and are matched; chat between members is not allowed and events like bowling and lunches are organised.",
+   "audience": "adults with mild intellectual disabilities in the Netherlands",
+   "features": [
+    "coach-led intake",
+    "member profiles",
+    "matching",
+    "dating coaches",
+    "social events",
+    "paid subscriptions"
+   ],
+   "languages": [
+    "nl",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://uniekdating.nl/aanmelden",
+   "capsule_sections": [
+    "identity",
+    "contacts",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 379,
+  "card": {
+   "summary": "BackThen is a private photo and video sharing app for parents to save children's milestones in chronological order and share them with chosen family members. It runs on the web, iOS and Android and also sells personalised products.",
+   "audience": "parents of young children",
+   "features": [
+    "private photo and video sharing",
+    "chronological timeline",
+    "invited family members",
+    "feed",
+    "photo products store"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.backthen.com/app/login?returnUrl=%2Ffeed",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 380,
+  "card": {
+   "summary": "DBA is a Danish marketplace for buying and selling new and used goods, from furniture to cars, with filters, paid ad placement and a store hub for businesses. It is part of Vend and offers secure payment and shipping.",
+   "audience": "buyers and sellers in Denmark",
+   "features": [
+    "classified listings",
+    "search filters",
+    "seller accounts",
+    "business store hub",
+    "secure payment",
+    "paid ad promotion"
+   ],
+   "languages": [
+    "da"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.dba.dk/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 381,
+  "card": {
+   "summary": "Tupalo is a local search and review site where users find places and services by category or city and read reviews and recommendations. Business owners can add listings; it runs country sites in several European languages.",
+   "audience": "people looking for local places, and local businesses",
+   "features": [
+    "place reviews",
+    "local business listings",
+    "category search",
+    "recommendations",
+    "business owner listings"
+   ],
+   "languages": [
+    "en",
+    "da",
+    "pl",
+    "de",
+    "fr",
+    "fi",
+    "sv"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.tupalo.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 383,
+  "card": {
+   "summary": "TalkLife is a global peer support network for wellbeing where members share experiences and support each other, with moderation and safeguarding tools. It is not a crisis service and targets mainly 16-24 year olds, with over 1 million members reported.",
+   "audience": "people seeking peer support for wellbeing, especially ages 16-24",
+   "features": [
+    "peer support posts",
+    "messaging",
+    "community guidelines",
+    "moderation",
+    "safety tools",
+    "wellbeing game"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.talklife.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 384,
+  "card": {
+   "summary": "VIVA Sports runs social sports leagues, open play sessions, tournaments and community events in Prague for locals and expats. People sign up for sessions such as beach volleyball, football, badminton and run clubs and are put into mixed teams.",
+   "audience": "adults in Prague, locals and expats",
+   "features": [
+    "open play sessions",
+    "leagues",
+    "tournaments",
+    "run club",
+    "walk club",
+    "WhatsApp and Strava groups"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.vivasports.cz/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 385,
+  "card": {
+   "summary": "Boblberg is a Danish community platform where users create or join groups called bobler, post activities, and find friends and activity partners. It reports over half a million registered users and has group forums with posts, comments and likes.",
+   "audience": "people in Denmark of all ages seeking community",
+   "features": [
+    "groups (bobler)",
+    "activity posts",
+    "group forums",
+    "comments and likes",
+    "direct messages",
+    "activity listings"
+   ],
+   "languages": [
+    "da",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://boblberg.dk/login",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 386,
+  "card": {
+   "summary": "Our Social Minds is a social media startup building a platform focused on time autonomy, moderation, privacy and customisation, free for users and not selling data. The site offers a beta waitlist and lists job openings.",
+   "audience": "social media users wanting more control over their time",
+   "features": [
+    "content customisation",
+    "time controls",
+    "moderation",
+    "privacy settings"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://oursocialminds.com/waitlist-beta",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 387,
+  "card": {
+   "summary": "nebenan.de is a German neighbourhood network where people sign up with their real names to meet neighbours, ask for help, use a local marketplace, join groups and attend events. It reports over 4 million users and is run by Good Hood GmbH.",
+   "audience": "residents of German neighbourhoods",
+   "features": [
+    "neighbourhood profiles",
+    "neighbourhood help requests",
+    "local marketplace",
+    "groups",
+    "events",
+    "real-name verification"
+   ],
+   "languages": [
+    "de",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://nebenan.de/register",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 389,
+  "card": {
+   "summary": "Wine Owners makes software for the wine and spirits trade, mainly Wine Hub for inventory and sales and Wine Keep, with integrations such as Xero and a LiveTrade trading link. It is business software with no social layer beyond trading.",
+   "audience": "wine merchants, retailers, importers and producers",
+   "features": [
+    "inventory management",
+    "live trade bids",
+    "accounting integrations",
+    "supplier and customer links"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 390,
+  "card": {
+   "summary": "We Don't Have Time is a Swedish climate action media and social platform with a reported 150,000 climate professionals, offering articles, news and member profiles. The crawled profile pages are mostly spam (online pharmacy and betting posts), which suggests weak moderation.",
+   "audience": "people interested in climate action",
+   "features": [
+    "member profiles",
+    "climate news and media",
+    "climate resources",
+    "community"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://app.wedonthavetime.org/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 391,
+  "card": {
+   "summary": "IRC-Galleria is a Finnish social community where users build profiles, share photo albums, blogs, polls and discussions, and see who is online and who has a birthday. It targets young adults.",
+   "audience": "Finnish young adults",
+   "features": [
+    "profiles",
+    "photo albums",
+    "blogs",
+    "polls",
+    "discussion forums",
+    "events",
+    "online users list"
+   ],
+   "languages": [
+    "fi"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://irc-galleria.net/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 393,
+  "card": {
+   "summary": "Star Stable Online is an online horse game in which players ride and care for horses on the island of Jorvik and complete missions. Players have characters and an in-game community, and the company sells subscriptions and in-game currency; it is a game rather than a social network.",
+   "audience": "young players, mainly girls, and their parents",
+   "features": [
+    "online multiplayer world",
+    "player characters",
+    "in-game chat",
+    "community events",
+    "gift shop"
+   ],
+   "languages": [
+    "en",
+    "pt",
+    "nl",
+    "da"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.starstable.com/en/signup",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 394,
+  "card": {
+   "summary": "TRYBZ is a members' club and app for the gay and queer community that focuses on in-person events, community access and member perks. The pages describe weekly events and member-driven programming.",
+   "audience": "gay and queer community",
+   "features": [
+    "members' club",
+    "local events",
+    "member perks",
+    "community access"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 395,
+  "card": {
+   "summary": "Angling iQ is an Icelandic angling app and logbook where fishermen log catches with species, size, bait and location, view statistics and maps, and share public or private logbook links. Fisheries also use it for catch records.",
+   "audience": "recreational anglers and fisheries",
+   "features": [
+    "catch logbook",
+    "public catch pages",
+    "shareable logbook links",
+    "statistics",
+    "map views",
+    "fishing reports blog"
+   ],
+   "languages": [
+    "en",
+    "is"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://anglingiq.com/en",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 396,
+  "card": {
+   "summary": "SpaceHey is an independent retro-style social network with customisable profiles, bulletins, blogs, forums and a friend list, and no tracking or algorithms. It reports over 2 million members and a music section.",
+   "audience": "teens and adults who like customisable profiles",
+   "features": [
+    "customisable profiles",
+    "friend lists",
+    "bulletins",
+    "blogs",
+    "forums",
+    "music section"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://spacehey.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 398,
+  "card": {
+   "summary": "wedium is a European short-video social network that markets itself as bot-free and GDPR compliant, with a revenue share for creators and a Safe Account option for teenagers set up by verified parents. Apps are available for iOS and Android.",
+   "audience": "creators and viewers in Europe, including teenagers 13 and over",
+   "features": [
+    "short videos",
+    "creator revenue share",
+    "bot-free verification",
+    "parent-managed Safe Accounts",
+    "communities",
+    "AI content labels"
+   ],
+   "languages": [
+    "en",
+    "de",
+    "it"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://wedium.social/download-wedium/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 399,
+  "card": {
+   "summary": "Heyoo is a Polish digital business card and contact book that works like a mini website, and also lists events with a calendar where users can publish events. Users have public profiles and log in with email or Apple.",
+   "audience": "professionals who network at events",
+   "features": [
+    "digital business cards",
+    "public profiles",
+    "event listings",
+    "event calendar",
+    "contact book"
+   ],
+   "languages": [
+    "en",
+    "pl"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://heyoo.me/auth/login",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 400,
+  "card": {
+   "summary": "Lemmy is a free, open-source, self-hosted link aggregation and discussion platform that is part of the fediverse. Users join communities, post links, upvote or downvote and comment in threads; it has web, iOS and Android clients and an open API, funded by donations.",
+   "audience": "people who want ad-free, decentralised forums",
+   "features": [
+    "communities",
+    "link posts",
+    "upvotes and downvotes",
+    "threaded comments",
+    "federation between servers",
+    "third-party apps",
+    "moderation tools"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://join-lemmy.org/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 401,
+  "card": {
+   "summary": "Stan.me is an 18+ creator platform where adult creators set their own prices and earn from subscriptions, tips, pay-per-view and a digital shop, with fans connecting directly without algorithms. It requires age verification.",
+   "audience": "adult creators and their fans, aged 18 and over",
+   "features": [
+    "creator profiles",
+    "subscriptions",
+    "tips",
+    "pay-per-view content",
+    "digital shop",
+    "age verification"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://stan.me/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 402,
+  "card": {
+   "summary": "GG (Gadu-Gadu) is a long-running Polish instant messenger for mobile, desktop and browser, with voice messages, a random-chat option and social games. It also offers a community classifieds board, a merchandise shop and a free BotAPI for building chatbots.",
+   "audience": "Polish-speaking messaging users",
+   "features": [
+    "instant messaging",
+    "random chat partner",
+    "voice messages",
+    "community classifieds",
+    "social games",
+    "chatbots"
+   ],
+   "languages": [
+    "pl"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://gadu-gadu.pl/",
+   "capsule_sections": [
+    "identity",
+    "contacts",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 403,
+  "card": {
+   "summary": "PLAYER is an invite-only mobile football networking platform linking players, clubs and agents. Players build profiles with stats, clubs and agents search for talent and post trials or vacancies, and there is a waitlist and mentorship programme.",
+   "audience": "football players, clubs, scouts and agents",
+   "features": [
+    "player profiles with stats",
+    "club profiles",
+    "agent accounts",
+    "opportunities board",
+    "player search",
+    "mentorship programme"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://join.playerapp.co/signup",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ }
+]

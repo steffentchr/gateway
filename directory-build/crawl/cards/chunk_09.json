@@ -1,0 +1,1584 @@
+[
+ {
+  "idx": 523,
+  "card": {
+   "summary": "HeyyThere is a location-based messaging app where users leave messages at real places for friends, who receive them when they come nearby. Accounts need a name and phone number, and invited contacts get temporary accounts.",
+   "audience": "Friends and loved ones who want to send place-based messages",
+   "features": [
+    "location-based messages",
+    "friend invitations",
+    "phone-number accounts"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://heyythere.com/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 525,
+  "card": {
+   "summary": "SONA is an AI matchmaker that users talk to in a 10-15 minute guided call instead of using profiles or swiping. After the call it suggests matches based on the user's stated values and wants.",
+   "audience": "Adults looking for intentional dating matches",
+   "features": [
+    "AI voice matchmaking",
+    "private matches",
+    "no public profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.matchwithsona.com/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 526,
+  "card": {
+   "summary": "Spacehive is a crowdfunding platform for community and civic projects in the UK and Ireland. People start project pages, share them to collect pledges, and councils, companies and foundations can add funds.",
+   "audience": "Community groups and funders of local projects in the UK and Ireland",
+   "features": [
+    "project pages",
+    "crowdfunding pledges",
+    "funds and movements",
+    "project verification",
+    "donations"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.spacehive.com/account/login",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 527,
+  "card": {
+   "summary": "GoStudent is an online tutoring platform where students book personalised lessons with tutors over video, using a whiteboard and notes tools. It also offers an AI language tutor (GoMigo) and an AI assistant for tutors.",
+   "audience": "Students and parents seeking online tutoring, and tutors",
+   "features": [
+    "tutor marketplace",
+    "video lessons",
+    "shared whiteboard",
+    "chat",
+    "AI tutor"
+   ],
+   "languages": [
+    "en",
+    "fr",
+    "pl"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.gostudent.org/login/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 528,
+  "card": {
+   "summary": "Trafa is a geosocial app where users pin a spot on a map and start a discussion thread about it, which nearby people can read and reply to. Users can also save places in public or private lists, and a B2B version supports citizen engagement for cities.",
+   "audience": "People wanting local discussions and place recommendations",
+   "features": [
+    "location-pinned threads",
+    "map discovery",
+    "public and private place lists",
+    "replies and likes",
+    "reputation"
+   ],
+   "languages": [
+    "en",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.trafa.app/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 529,
+  "card": {
+   "summary": "Landfolk is a marketplace for booking curated holiday homes, mainly in Denmark and elsewhere in Europe, with host sign-up for home owners. Users can create accounts to save and share favourites and join the Landfolk community.",
+   "audience": "Holiday-home guests and home owners renting them out",
+   "features": [
+    "holiday home listings",
+    "favourites",
+    "host sign-up",
+    "curated collections",
+    "stories"
+   ],
+   "languages": [
+    "en",
+    "da",
+    "es",
+    "no",
+    "it",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://landfolk.com/de/my",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 530,
+  "card": {
+   "summary": "qeep is a free dating and chat app for meeting people nearby or online, based on shared interests. It has a help centre in several languages and a paid qeep Plus tier plus credits.",
+   "audience": "Singles looking to chat and date, including in Turkey and Europe",
+   "features": [
+    "chat",
+    "nearby discovery",
+    "interest matching",
+    "profiles",
+    "credits and qeep Plus"
+   ],
+   "languages": [
+    "en",
+    "tr",
+    "fr",
+    "de",
+    "pt",
+    "es"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.qeep.net/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 531,
+  "card": {
+   "summary": "SoulMatcher is a dating app that matches people on psychological compatibility, with an application and verification process for profiles. A related site offers a CRM and marketplace for professional matchmakers.",
+   "audience": "People seeking long-term relationships, and professional matchmakers",
+   "features": [
+    "compatibility-based matching",
+    "verified profiles",
+    "compatibility test",
+    "matchmaker marketplace"
+   ],
+   "languages": [
+    "en",
+    "ko",
+    "de",
+    "tr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://soulmatcher.app/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 532,
+  "card": {
+   "summary": "Habbo is a virtual world where users create avatars, chat, decorate rooms and make friends. A restored 2005 version, Habbo Hotel: Origins, runs alongside the main game, and users can buy credits, memberships and collectibles.",
+   "audience": "Gamers and people who like virtual-world socialising",
+   "features": [
+    "avatars",
+    "chat",
+    "personal rooms",
+    "friends",
+    "collectibles",
+    "memberships"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.habbo.com/registration",
+   "capsule_sections": [
+    "identity",
+    "contacts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 533,
+  "card": {
+   "summary": "Anybuddy is an app for booking courts at sports clubs and finding lessons for racket sports such as padel, tennis and squash. Clubs register through a separate back-office, and it operates in several European countries.",
+   "audience": "Racket sports players in France and other European countries",
+   "features": [
+    "court booking",
+    "lessons",
+    "club partners",
+    "tournaments",
+    "matches"
+   ],
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.anybuddyapp.com/en",
+   "capsule_sections": [
+    "identity",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 534,
+  "card": {
+   "summary": "Novoville is a civic engagement platform for local governments to reach citizens, manage their requests and gather input. It is sold to municipalities rather than used as a general social network, though citizens use its apps to report and follow local matters.",
+   "audience": "Local governments and their citizens",
+   "features": [
+    "citizen notifications",
+    "request reporting",
+    "civic participation tools"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 535,
+  "card": {
+   "summary": "Vertical-Life (8a.nu) is a climbing community platform where climbers log ascents, follow news of notable ascents and browse climbing gyms and routes. It has an app and a web presence.",
+   "audience": "Sport climbers and boulderers",
+   "features": [
+    "ascent logging",
+    "climbing news",
+    "gym and route pages",
+    "climber rankings"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.8a.nu/app",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 538,
+  "card": {
+   "summary": "Handyhand is a Danish marketplace where people post local tasks and others offer services or get in touch with local experts. Its app lists thousands of tasks that can be filtered by category, distance and price, and it is run by Pinploy ApS.",
+   "audience": "People in Denmark who need or offer local services",
+   "features": [
+    "task listings",
+    "service offers",
+    "filters by category and distance",
+    "user profiles"
+   ],
+   "languages": [
+    "da"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://handyhand.dk/platform/opgaver",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 539,
+  "card": {
+   "summary": "Kleinanzeigen (formerly eBay Kleinanzeigen) is a German classified-ads marketplace where users post free ads for items and services and contact each other to trade. It has terms of use and an advice section for buyers and sellers.",
+   "audience": "Buyers and sellers of second-hand goods in Germany",
+   "features": [
+    "classified listings",
+    "buyer-seller messaging",
+    "categories",
+    "user accounts"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.kleinanzeigen.de/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 540,
+  "card": {
+   "summary": "Job&Talent is a jobs marketplace that matches job seekers with companies and supplies flexible workers to employers. Job seekers can apply without a resume and companies use a business web app to hire.",
+   "audience": "Job seekers and employers hiring flexible workers",
+   "features": [
+    "job listings",
+    "job applications",
+    "business hiring app"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.jobandtalent.com/job-seekers",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 541,
+  "card": {
+   "summary": "Ghosted is a dating app that only allows real, unedited photos, each tagged with its source. Users sign up through an onboarding flow in the app and browse profiles.",
+   "audience": "Young adults looking for dating without filters",
+   "features": [
+    "photo-verified profiles",
+    "photo source tags",
+    "matching",
+    "chat"
+   ],
+   "languages": [
+    "en",
+    "es",
+    "pl"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://app.ghosted.co/onboarding",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 542,
+  "card": {
+   "summary": "Beebs by Kiabi is a consumer-to-consumer second-hand marketplace for family clothing and items in France and Belgium. Users register with email, Google, Facebook or a Kiabi account to buy and sell online and in store.",
+   "audience": "Families buying and selling second-hand items in France and Belgium",
+   "features": [
+    "second-hand listings",
+    "buyer-seller messaging",
+    "user accounts",
+    "in-store handover"
+   ],
+   "languages": [
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.beebs.app/fr/auth",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 543,
+  "card": {
+   "summary": "rushes is a community and video hosting platform for filmmakers. Members have profiles, upload films, follow and like other filmmakers and organise favourites, with a free plan and paid plans.",
+   "audience": "Filmmakers",
+   "features": [
+    "filmmaker profiles",
+    "video hosting",
+    "following",
+    "likes",
+    "favourites lists"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.rushes.cc/pricing",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 544,
+  "card": {
+   "summary": "Disciple is a platform for organisations to build their own white-labelled community apps for iOS, Android and web. The apps include social feeds and member content, and the company says it was founded in London in 2015.",
+   "audience": "Organisations and creators building branded member communities",
+   "features": [
+    "white-label community apps",
+    "social feeds",
+    "member content",
+    "groups"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.disciple.community/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 545,
+  "card": {
+   "summary": "SkyLike lets users turn their likes into monthly donations to creators. Users log in with existing accounts, set a monthly spending limit and the money is shared among creators whose content they like.",
+   "audience": "Social media users who want to reward creators, and creators",
+   "features": [
+    "like-based donations",
+    "monthly spend limit",
+    "creator pages"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://skylike.social/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 546,
+  "card": {
+   "summary": "Record Club is a social music network where users track, rate and review releases and compile lists. They follow friends and other fans and browse trending albums, artists and labels.",
+   "audience": "Music fans",
+   "features": [
+    "ratings",
+    "reviews",
+    "lists",
+    "following friends",
+    "browse trending releases"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://record.club/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 547,
+  "card": {
+   "summary": "Working-Dog.eu is an online community and database for dog sports, with a database of tens of thousands of dogs searchable by breed. It also lists handlers, championships and videos, with premium features.",
+   "audience": "Working-dog sport handlers and breeders",
+   "features": [
+    "dog database",
+    "handler profiles",
+    "championship results",
+    "videos",
+    "premium membership"
+   ],
+   "languages": [
+    "de",
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 548,
+  "card": {
+   "summary": "CASES is a social network and learning platform for creative and IT professionals, created in Ukraine. Users take courses, build portfolios, blog, find jobs and join the community.",
+   "audience": "Creative and IT professionals",
+   "features": [
+    "courses",
+    "portfolios",
+    "blogs",
+    "job listings",
+    "community"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://cases.media/en",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 549,
+  "card": {
+   "summary": "Soundrop is a social music service where people listen to, vote on and discuss songs with friends. The site shows genre playlists that link to Spotify, YouTube and Deezer.",
+   "audience": "Music listeners",
+   "features": [
+    "shared playlists",
+    "song voting",
+    "genre rooms",
+    "links to streaming services"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://soundrop.fm/",
+   "capsule_sections": [
+    "identity",
+    "feed"
+   ],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 550,
+  "card": {
+   "summary": "Gupi is a Romanian social app for short vertical videos and live streaming, positioned as a TikTok alternative. It runs a wallet and gifts system for creators and is run by a single founder.",
+   "audience": "Romanian speakers at home and abroad",
+   "features": [
+    "short videos",
+    "live streaming",
+    "gifts",
+    "creator wallet"
+   ],
+   "languages": [
+    "en",
+    "ro"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://gupi.app/en",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 551,
+  "card": {
+   "summary": "Rebut is a video-based debate platform where users react to, oppose or support ideas with video replies. People follow topics, discover threads and record rebuttals.",
+   "audience": "People who want to debate openly by video",
+   "features": [
+    "video replies",
+    "rebuttals",
+    "topic following",
+    "threads"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.rebut.co/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 552,
+  "card": {
+   "summary": "Welcome App is a participation app for newcomers in the Netherlands, with local information, activities and a helpdesk in 20 languages. Its Connect function links newcomers with locals.",
+   "audience": "Newcomers and locals in the Netherlands",
+   "features": [
+    "activity discovery",
+    "connect with locals",
+    "helpdesk",
+    "local information"
+   ],
+   "languages": [
+    "nl",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://welcomeapp.nl/en/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 554,
+  "card": {
+   "summary": "Fanzium is a social network for football fans where users create sports content and communicate with other fans. The site has pages for football clubs.",
+   "audience": "Football fans",
+   "features": [
+    "club pages",
+    "user content",
+    "messaging",
+    "fan community"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 555,
+  "card": {
+   "summary": "ARTMO is a social art platform where artists, collectors, galleries and universities create profiles and publish content. It includes a commission-free marketplace, masterclasses and art news.",
+   "audience": "Artists, collectors, galleries and art enthusiasts",
+   "features": [
+    "profiles",
+    "art marketplace",
+    "masterclasses",
+    "art news",
+    "connecting with artists"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://artmo.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 557,
+  "card": {
+   "summary": "Quests is a social app for meeting people offline through communities and activities in real cities. It focuses on live events rather than online profiles.",
+   "audience": "People wanting offline social activities in cities",
+   "features": [
+    "activities",
+    "communities",
+    "real-life meetups"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://quests.inc/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 558,
+  "card": {
+   "summary": "Bonfire is open-source software for building customised community spaces on the open social web (fediverse). Communities can self-host or use cooperative hosting, and museums can use it to let people follow exhibitions and artists.",
+   "audience": "Communities, organisations and museums wanting self-controlled social spaces",
+   "features": [
+    "customisable community spaces",
+    "federated social web",
+    "self-hosting options",
+    "follow collections and artists"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://bonfirenetworks.org/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 559,
+  "card": {
+   "summary": "Balsio is a work chat for teams and collaborators, with a documented REST integrations API for attachments and other data. The pages shown are mostly API documentation.",
+   "audience": "Teams and collaborators at work",
+   "features": [
+    "team chat",
+    "attachments",
+    "integrations API"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "groups"
+   ],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 560,
+  "card": {
+   "summary": "PaulCamper is a peer-to-peer platform for renting campervans, motorhomes and caravans from verified individuals in Germany, Austria and elsewhere in Europe. Users filter vehicles, send booking requests and arrange personal pick-up.",
+   "audience": "Campervan owners and renters in Europe",
+   "features": [
+    "vehicle listings",
+    "booking requests",
+    "owner profiles",
+    "help centre"
+   ],
+   "languages": [
+    "de",
+    "nl",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.paulcamper.de/",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 561,
+  "card": {
+   "summary": "Olvid is a private messaging app that needs no phone number or personal identity data. It supports group chats and fast messaging with emojis.",
+   "audience": "People wanting private messaging",
+   "features": [
+    "private messaging",
+    "group chats",
+    "no personal data required"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.olvid.io/en/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 563,
+  "card": {
+   "summary": "Enjoy.ly is an event listing site covering concerts, cinemas, clubs and local activities, with pages by town in the UK and elsewhere. Users browse what is on near them.",
+   "audience": "People looking for local events and things to do",
+   "features": [
+    "event listings",
+    "local area pages",
+    "categories"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 564,
+  "card": {
+   "summary": "BeReal is a photo-sharing app that notifies users once a day to share an unfiltered front-and-back photo within a two-minute window. They share with friends they choose.",
+   "audience": "Friends sharing everyday moments",
+   "features": [
+    "daily photo prompt",
+    "dual-camera photos",
+    "friends sharing",
+    "accounts by phone or email"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://bereal.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 565,
+  "card": {
+   "summary": "Motion Society (MoSo) is an execution partner for digital creators and IP owners, helping them reach global distribution channels. It is a business service rather than a community.",
+   "audience": "Digital creators and rights owners",
+   "features": [
+    "creator services",
+    "distribution support"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.motionsociety.com/",
+   "capsule_sections": [],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 566,
+  "card": {
+   "summary": "Rated People is a UK service that connects homeowners with local tradespeople. Tradespeople have profile pages with reviews and service details.",
+   "audience": "UK homeowners and tradespeople",
+   "features": [
+    "tradesperson profiles",
+    "reviews",
+    "job requests",
+    "local search"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.ratedpeople.com/",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 567,
+  "card": {
+   "summary": "Puebli is a mobile app for small towns in Spain, offered through town councils. It covers announcements, events, markets, jobs and local services so residents can connect.",
+   "audience": "Residents of small Spanish towns and their councils",
+   "features": [
+    "town announcements",
+    "events",
+    "local markets",
+    "job listings",
+    "local business listings"
+   ],
+   "languages": [
+    "es"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.puebli.es/",
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "events",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 568,
+  "card": {
+   "summary": "Waveful is a platform where creators and fans connect through content, challenges and communities called Islands. It includes a shop and creator payments.",
+   "audience": "Creators and fans",
+   "features": [
+    "challenges",
+    "communities (Islands)",
+    "user profiles",
+    "shop",
+    "creator payments"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://waveful.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 569,
+  "card": {
+   "summary": "Foap connects brands with a network of creators who supply photos and videos. Creators sign in with email or Facebook to sell content and take on brand assignments.",
+   "audience": "Creators selling photos and videos, and brands",
+   "features": [
+    "content marketplace",
+    "brand assignments",
+    "creator accounts"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.foap.com/signin",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 571,
+  "card": {
+   "summary": "PanPals is a social app for home cooks to post meals, track cooking goals and join gamified challenges.",
+   "audience": "Home cooks",
+   "features": [
+    "meal posts",
+    "cooking goals",
+    "challenges",
+    "community feed"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.panpals.cc/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 572,
+  "card": {
+   "summary": "SCUFF is a platform for nightlife venues offering ticketing, dynamic pricing and guest experience tools, with a 0% fee model. A related page is a student portal, so the pages mix different products.",
+   "audience": "Nightlife venues and event-goers in Spain",
+   "features": [
+    "ticketing",
+    "venue tools",
+    "events"
+   ],
+   "languages": [
+    "en",
+    "es"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "events"
+   ],
+   "status": "unclear",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 573,
+  "card": {
+   "summary": "Egora is a platform for citizens and elected representatives to collaborate on ideas and decisions between elections. It is being piloted in La Hulpe, Belgium.",
+   "audience": "Citizens and local representatives in Europe",
+   "features": [
+    "citizen proposals",
+    "decision follow-up",
+    "municipal pilot"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.egoraeurope.eu/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 574,
+  "card": {
+   "summary": "Socii.dk is a Danish social network owned by its users through the association Foreningen Sociial. It focuses on local news and activities and says it avoids harmful algorithms.",
+   "audience": "Social media users in Denmark",
+   "features": [
+    "feed",
+    "local news",
+    "member ownership",
+    "voting members"
+   ],
+   "languages": [
+    "da",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://socii.dk/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 575,
+  "card": {
+   "summary": "Ekipa.me is a platform where groups of friends meet other groups at local venues such as cafes and clubs. Users sign up as users, business owners or agencies.",
+   "audience": "Young people wanting to meet new friends through friends",
+   "features": [
+    "group meetups",
+    "venue partners",
+    "interest selection"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://ekipa.me/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 577,
+  "card": {
+   "summary": "Filmarket Hub is a marketplace matching film and series projects in development with industry companies. Its blog, FilmLab, covers screenwriting and filmmaking.",
+   "audience": "Screenwriters, producers and film companies",
+   "features": [
+    "project marketplace",
+    "talent matching",
+    "film blog"
+   ],
+   "languages": [
+    "es"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 578,
+  "card": {
+   "summary": "Lybra is a video debate network where users record a video, others challenge with video replies, and the crowd votes on a winner. It has a waitlist for early access.",
+   "audience": "Gen Z users who want to debate",
+   "features": [
+    "video challenges",
+    "crowd voting",
+    "video replies",
+    "waitlist access codes"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://lybra.social/waitlist",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 579,
+  "card": {
+   "summary": "Consul Democracy is open-source software for citizen participation by governments, used for proposals, debates and voting. It is free to use and modify, and is adding AI features.",
+   "audience": "Governments and citizens",
+   "features": [
+    "citizen proposals",
+    "debates",
+    "voting",
+    "open-source software"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://consuldemocracy.org/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 580,
+  "card": {
+   "summary": "Brezzels is a creator platform where creators publish exclusive content and fans subscribe. Payments run through PayPal and cards.",
+   "audience": "Creators and their paying fans in Europe",
+   "features": [
+    "creator profiles",
+    "subscriptions",
+    "exclusive content",
+    "payments"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.brezzels.com/en",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 581,
+  "card": {
+   "summary": "Vivapets is a pet shop, services and advice site with a member community for animal owners. Registration requires users to be at least 14.",
+   "audience": "Pet owners",
+   "features": [
+    "member accounts",
+    "curated shop",
+    "advice",
+    "services"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 582,
+  "card": {
+   "summary": "PitchScout is a free social platform for non-league football with a directory of players, coaches and clubs. Players and clubs use it to find each other.",
+   "audience": "Non-league football players, coaches and clubs in the UK",
+   "features": [
+    "player profiles",
+    "club profiles",
+    "coach profiles",
+    "directory search"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://pitchscout.co.uk/directory/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 583,
+  "card": {
+   "summary": "Lovoo is a dating app for flirting and chatting with people nearby, launched in 2011. It has a premium subscription.",
+   "audience": "Singles looking to date",
+   "features": [
+    "profiles",
+    "chat",
+    "nearby discovery",
+    "premium subscription"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://app.lovoo.com/get-started",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 584,
+  "card": {
+   "summary": "Gror is an anonymous social app for adults in Denmark that shows who nearby has the most in common with them to find like-minded friends. It runs a blog about topics such as book clubs.",
+   "audience": "Adults in Denmark seeking friends",
+   "features": [
+    "anonymous profiles",
+    "interest matching",
+    "friend finding",
+    "blog"
+   ],
+   "languages": [
+    "en",
+    "da"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://gror.community/en",
+   "capsule_sections": [
+    "identity",
+    "contacts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ }
+]

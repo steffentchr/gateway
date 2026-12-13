@@ -1,0 +1,1590 @@
+[
+ {
+  "idx": 461,
+  "card": {
+   "summary": "Raya Culture is a Portuguese app for nights out that started as a way to discover people at events and later added event ticket sales. The site now says it is moving toward a broader experiences and lifestyle platform, with a new phase coming soon.",
+   "audience": "people going to events and parties in Portugal",
+   "features": [
+    "event discovery",
+    "people discovery at events",
+    "ticket sales in app",
+    "real-time event offers",
+    "user profiles"
+   ],
+   "languages": [
+    "en",
+    "pt"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 462,
+  "card": {
+   "summary": "Landjord is a Danish membership club that gives members access to small nature campsites, each bookable exclusively for a group of up to eight people. It also runs a landowner association and recruits volunteer scouts and site keepers who coordinate in an online group.",
+   "audience": "nature campers in Denmark",
+   "features": [
+    "membership",
+    "campsite booking",
+    "volunteer scouts and site keepers",
+    "member association",
+    "campsite reviews"
+   ],
+   "languages": [
+    "en",
+    "da"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.landjord.com/en",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 463,
+  "card": {
+   "summary": "Wiith is a Danish community for people living with bipolar disorder and their relatives. Members read articles and video interviews by people with bipolar and join small weekly online support groups held over video calls.",
+   "audience": "people with bipolar disorder and their loved ones in Denmark",
+   "features": [
+    "member articles and video interviews",
+    "online support groups",
+    "support membership",
+    "shared personal stories"
+   ],
+   "languages": [
+    "da"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.wiith.dk/",
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 464,
+  "card": {
+   "summary": "GolfLinks is a UK golf networking community and club management platform. Members find playing partners, join social golf events at partner venues and network with other golfers and professionals.",
+   "audience": "golfers and business professionals in the UK",
+   "features": [
+    "playing partner search",
+    "event hubs at golf venues",
+    "business networking",
+    "member profiles",
+    "partner and sponsor programme"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://golflinks.club/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 465,
+  "card": {
+   "summary": "naoo is a Swiss social media app built around channels on topics such as sports, photography, food and travel. Users create a profile, follow others, post and earn loyalty points. The company is listed on the Dusseldorf stock exchange.",
+   "audience": "social media users in Switzerland and Europe",
+   "features": [
+    "user profiles",
+    "topic channels",
+    "following",
+    "posts",
+    "loyalty points"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://en.naoo.com/getstarted",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 466,
+  "card": {
+   "summary": "Wykop is a Polish social news and community site where users submit links, posts and comments and follow topic tags. Users log in with Google, Facebook or Apple.",
+   "audience": "Polish-speaking internet users",
+   "features": [
+    "link submissions",
+    "tag pages",
+    "comments",
+    "user posts",
+    "social login"
+   ],
+   "languages": [
+    "pl"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://wykop.pl/logowanie",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 467,
+  "card": {
+   "summary": "WE aid describes itself as non-profit-as-a-service for volunteering and donations. The crawled pages cover only WE venture, a funded programme in Germany for people testing project ideas, with online sessions and in-person events in Berlin. No social network features are shown.",
+   "audience": "social entrepreneurs and volunteering initiatives in Germany",
+   "features": [
+    "venture programme",
+    "online sessions",
+    "in-person events in Berlin"
+   ],
+   "languages": [
+    "de",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "events"
+   ],
+   "status": "unclear",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 468,
+  "card": {
+   "summary": "holi was a German app for groups and initiatives to find collaborators, with Spaces and curated Insights in a feed. The site says the app was discontinued on 30 September 2026, user data was deleted and the source code was released as open source.",
+   "audience": "people in engaged groups and initiatives in Germany",
+   "features": [
+    "Spaces for groups",
+    "curated Insights feed",
+    "onboarding help for admins"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "groups"
+   ],
+   "status": "closed",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 469,
+  "card": {
+   "summary": "CHERRISH is a matchmaking membership club in which men can join only by invitation from women. Women can act as wingwomen who recommend single men they know.",
+   "audience": "ambitious single women and invited men in Germany",
+   "features": [
+    "invitation-only membership",
+    "wingwoman referrals",
+    "curated matchmaking",
+    "member profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 470,
+  "card": {
+   "summary": "Kult is a Portuguese social network for rating and recommending movies, series and videos. Members review titles, follow trending people and content, and build galleries. Sign-in is with Google or Apple.",
+   "audience": "film, series and video fans in Portugal",
+   "features": [
+    "ratings and reviews",
+    "galleries",
+    "search and trending content",
+    "following people"
+   ],
+   "languages": [
+    "pt"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://kult.pt/auth",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 471,
+  "card": {
+   "summary": "4programmers.net is a Polish programming community with forums, microblogs, user profiles with reputation points and a job board. It reports over 120,000 members.",
+   "audience": "Polish software developers",
+   "features": [
+    "forums",
+    "microblogs",
+    "user profiles",
+    "reputation points",
+    "private messages",
+    "job board"
+   ],
+   "languages": [
+    "pl"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://4programmers.net/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 472,
+  "card": {
+   "summary": "Highpass is a Danish event discovery site listing concerts, parties, exhibitions and talks in Copenhagen with dates, venues and descriptions. It positions itself as privacy-friendly. The pages show listings, not user interaction.",
+   "audience": "event-goers in Copenhagen",
+   "features": [
+    "event listings",
+    "city calendar",
+    "category browsing"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "events"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 473,
+  "card": {
+   "summary": "Jaakko.com is a Finnish platform where home owners and buyers connect directly on a map, including homes not publicly listed, without agents or commission. Buyers post what they are looking for and sellers list quietly.",
+   "audience": "home buyers and sellers in Finland",
+   "features": [
+    "property map",
+    "buyer wishes",
+    "listings",
+    "direct buyer-seller contact"
+   ],
+   "languages": [
+    "fi",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.jaakko.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 474,
+  "card": {
+   "summary": "The only page crawled for Nested is the generic LinkedIn About page, so nothing on the platform itself could be verified. The Rebuild line describes an intentional dating platform that moves people from phones to real-world meetings.",
+   "audience": "singles looking for in-person dating",
+   "features": [
+    "dating"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 477,
+  "card": {
+   "summary": "Jodel is a hyperlocal community app where people share short posts and updates with others nearby, such as events, tips and alerts. It is run by Jodel Venture GmbH in Berlin and has a paid Jodel Plus version.",
+   "audience": "young people and students in local areas, mainly in Europe",
+   "features": [
+    "location-based posts",
+    "local feed",
+    "comments",
+    "community moderation",
+    "ads for businesses"
+   ],
+   "languages": [
+    "en",
+    "de",
+    "fi",
+    "nn",
+    "fr",
+    "ar"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://jodel.com/en/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 478,
+  "card": {
+   "summary": "Social Vibes is a Danish app that uses maps, schedules, quests and a shared feed to get people out meeting each other in real life. Events, cities and companies run it through an organiser tool, and users win prizes.",
+   "audience": "people wanting real-life social activities, and event and city organisers",
+   "features": [
+    "maps",
+    "activity schedules",
+    "quests",
+    "shared feed",
+    "prizes",
+    "organiser tool"
+   ],
+   "languages": [
+    "en",
+    "sv"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://socialvibes.io/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "events",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 479,
+  "card": {
+   "summary": "Golfshake is a UK golf community with handicap and score tracking, course ratings and reviews, and golf news. Visitors create a free account to log in.",
+   "audience": "golfers in the UK",
+   "features": [
+    "handicap tracking",
+    "score tracking",
+    "course reviews",
+    "member accounts",
+    "golf news"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.golfshake.com/login/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 480,
+  "card": {
+   "summary": "Piaille is a public French-language Mastodon server open to anyone. Users post, follow accounts and read a federated timeline.",
+   "audience": "French-speaking people on the fediverse",
+   "features": [
+    "Mastodon profiles",
+    "microblog posts",
+    "follow system",
+    "federated timeline"
+   ],
+   "languages": [
+    "fr",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://piaille.fr/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 481,
+  "card": {
+   "summary": "Familio is a Danish family messenger that gathers family emails, texts and calls in one shared inbox and helps families coordinate schedules, school invitations, carpools and shared meals.",
+   "audience": "families with children",
+   "features": [
+    "shared family inbox",
+    "schedule coordination",
+    "carpool coordination",
+    "group messaging"
+   ],
+   "languages": [
+    "en",
+    "da"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://familiohq.com/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 482,
+  "card": {
+   "summary": "The only page crawled under this domain is an unrelated casino article, so Mush could not be verified. The Rebuild line describes an online platform for mothers to meet other mothers with children of the same age.",
+   "audience": "mothers of young children in the UK",
+   "features": [
+    "mother matching"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "unclear",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 484,
+  "card": {
+   "summary": "Vois is an Italian podcast creator company that produces and promotes podcasts and builds media businesses around creators. The site lists its shows and offers production and advertising services to brands. It is not a user social network.",
+   "audience": "podcast listeners and brands in Italy",
+   "features": [
+    "podcast catalogue",
+    "creator shows"
+   ],
+   "languages": [
+    "it"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 485,
+  "card": {
+   "summary": "Albicla is a Polish social media site for discussion, presented as having less moderation than large global platforms. Posts can be embedded and the site uses cookies for login and statistics.",
+   "audience": "Polish-speaking social media users",
+   "features": [
+    "posts",
+    "embedded posts",
+    "user accounts",
+    "discussion"
+   ],
+   "languages": [
+    "pl"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://albicla.com/login",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 486,
+  "card": {
+   "summary": "Slowly is a penpal app where users exchange letters that take time to arrive, with collectible stamps. It claims millions of users in 180+ countries and has an ideas board and a store.",
+   "audience": "people wanting penpals and language or cultural exchange",
+   "features": [
+    "letter exchange",
+    "penpal matching",
+    "stamps",
+    "user stories",
+    "ideas board"
+   ],
+   "languages": [
+    "en",
+    "it"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://slowly.app/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 487,
+  "card": {
+   "summary": "CYKOM is a community platform for running and cycling. It lets brands and clubs set up communities, events and RSVPs, and users track activities in an app available on both app stores.",
+   "audience": "runners and cyclists, and brands running communities",
+   "features": [
+    "communities",
+    "event RSVPs",
+    "activity tracking",
+    "safety notices",
+    "member management"
+   ],
+   "languages": [
+    "en",
+    "da"
+   ],
+   "apps": {
+    "web": true,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://cykom.com/redirect-app/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 489,
+  "card": {
+   "summary": "Nexus Mods is a site for hosting and downloading game mods, with author uploads, endorsements, forums and a mod manager called Vortex. It lists hundreds of thousands of mods across thousands of games.",
+   "audience": "PC gamers and mod authors",
+   "features": [
+    "mod uploads",
+    "endorsements",
+    "forums",
+    "mod pages",
+    "user profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.nexusmods.com/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 491,
+  "card": {
+   "summary": "Sleeve is a Danish direct-to-fan platform for independent musicians, who get a site for music, posts, newsletters, livestreams and memberships. Fans sign in with email.",
+   "audience": "independent musicians and their fans",
+   "features": [
+    "artist pages",
+    "posts",
+    "newsletters",
+    "livestreams",
+    "fan memberships"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://app.sleeve.fm/sign-in",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 492,
+  "card": {
+   "summary": "Heynabo is a Danish neighbour-community app for residential communities, supporting shared dining, shared resources and group activities. It reports over 16,000 users and offers setup help and a three-month bootcamp for communities.",
+   "audience": "residents of housing communities in Denmark",
+   "features": [
+    "residential groups",
+    "shared dining",
+    "resource sharing",
+    "invitations to residents",
+    "community setup service"
+   ],
+   "languages": [
+    "da"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.heynabo.com/",
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 493,
+  "card": {
+   "summary": "The only page crawled is Study with MILLIE, a career and study guidance resource with mentorship for students. The Rebuild line calls Millie a global community for international school students, which the pages do not clearly show.",
+   "audience": "international school students",
+   "features": [
+    "mentorship",
+    "career guidance"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [],
+   "status": "unclear",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 494,
+  "card": {
+   "summary": "LESPEEDDATING.com organises in-person and online speed dating events and dinner dates across France, Switzerland, Belgium and Luxembourg, split by age group and orientation. People register for the events.",
+   "audience": "single adults in France and neighbouring countries",
+   "features": [
+    "speed dating events",
+    "dinner dating",
+    "age-group events",
+    "LGBTQ+ events",
+    "online events"
+   ],
+   "languages": [
+    "fr",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.lespeeddating.com/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 495,
+  "card": {
+   "summary": "Inlägg is a Swedish social network where every user verifies identity with eID, with no anonymous accounts, ads or tracking. It is funded by its users.",
+   "audience": "Swedish social media users who want verified identities",
+   "features": [
+    "eID-verified profiles",
+    "posts",
+    "user-funded model",
+    "fair use policy"
+   ],
+   "languages": [
+    "sv"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://xn--inlgg-ira.se/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 496,
+  "card": {
+   "summary": "TravelStaytion is a holiday rental marketplace with a large collection of vetted properties from professional managers. Owners can list properties and join an owners programme. Interaction is booking-focused rather than social.",
+   "audience": "holiday renters and property owners",
+   "features": [
+    "property listings",
+    "owner programme",
+    "vetted properties"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.travelstaytion.com/",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 497,
+  "card": {
+   "summary": "Flashes is an iOS photo and video app for Bluesky and Eurosky. Users post up to 20 photos or 1-minute videos, customise profile tabs and engage with others on the network. It is made by Birdsong Apps GmbH.",
+   "audience": "Bluesky users who share photos and videos",
+   "features": [
+    "photo posts",
+    "short video posts",
+    "custom profile tabs",
+    "Bluesky accounts"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": null
+   },
+   "signup_url": "https://www.flashes.blue/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 498,
+  "card": {
+   "summary": "Doctolib Connect is a secure messaging app for healthcare professionals with chats, case sharing and teleconsultations. It reports over a million verified users in Europe.",
+   "audience": "healthcare professionals in Europe",
+   "features": [
+    "secure messaging",
+    "group chats",
+    "case sharing",
+    "teleconsultation",
+    "verified professional profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://connect.doctolib.com/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 499,
+  "card": {
+   "summary": "Moumint is a German platform where fans support sports teams and content creators by buying digital packs, collecting digital artworks in personal galleries and trading them. It has leaderboards and seasonal challenges.",
+   "audience": "fans of sports teams and content creators",
+   "features": [
+    "digital collectibles",
+    "personal galleries",
+    "trading",
+    "leaderboards",
+    "seasonal challenges",
+    "creator collections"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://moumint.com/",
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 500,
+  "card": {
+   "summary": "Club Cooee is a 3D social network where users build avatars, chat and meet in user-created rooms and virtual music clubs. It is run by cooee GmbH in Kaiserslautern.",
+   "audience": "casual users who like 3D chat and avatars",
+   "features": [
+    "3D avatars",
+    "user-created rooms",
+    "chat",
+    "virtual parties"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.clubcooee.com/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 502,
+  "card": {
+   "summary": "DatePALOP, also called MeetPALOP, is a networking app combining dating, friendship and professional networking for people from Portuguese-speaking African countries and their diasporas. It launched in January 2024 on Android and iOS.",
+   "audience": "people from PALOP countries and their diasporas",
+   "features": [
+    "dating",
+    "friendship matching",
+    "professional networking",
+    "community"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": true,
+    "android": true
+   },
+   "signup_url": "https://www.datepalop.com/downloads",
+   "capsule_sections": [
+    "identity",
+    "contacts",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 503,
+  "card": {
+   "summary": "World of Mouth is a curated restaurant discovery app with recommendations from hundreds of chefs, food writers and other experts across thousands of destinations. It also has a podcast.",
+   "audience": "food lovers and travellers",
+   "features": [
+    "expert recommendations",
+    "destination guides",
+    "saved places",
+    "podcast"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.worldofmouth.app/",
+   "capsule_sections": [
+    "identity",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 504,
+  "card": {
+   "summary": "Evendo is a travel guide and booking app with city guides, maps and experience and hotel bookings. Users register with name and email. The pages show little user-to-user interaction.",
+   "audience": "travellers",
+   "features": [
+    "city guides",
+    "live maps",
+    "experience booking",
+    "hotel booking"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": true
+   },
+   "signup_url": "https://evendo.com/registration",
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 506,
+  "card": {
+   "summary": "Smitten is an Icelandic dating app that uses games on profiles, such as Guessary and Wavy, to start conversations. The site also has a merchandise shop.",
+   "audience": "singles looking for dating",
+   "features": [
+    "profile games",
+    "matching",
+    "chat icebreakers",
+    "dating events"
+   ],
+   "languages": [
+    "en",
+    "nb"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://smitten.co/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 507,
+  "card": {
+   "summary": "Sparkable is a nonprofit social media platform that uses a bridging-based ranking to surface posts that bring divided groups together. It has profiles, hashtags and trending topics, and the team holds meetups.",
+   "audience": "people wanting less polarised social media",
+   "features": [
+    "public profiles",
+    "hashtags",
+    "trending topics",
+    "bridging-based ranking",
+    "posts"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://sparkable.cc/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "beta",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 508,
+  "card": {
+   "summary": "Allegro Gadane is the community forum of the Polish marketplace Allegro, where buyers and sellers ask questions and exchange experiences about purchases, sales, shipping and accounts, with moderators.",
+   "audience": "Allegro buyers and sellers in Poland",
+   "features": [
+    "discussion forums",
+    "threads",
+    "moderated support",
+    "seller boards"
+   ],
+   "languages": [
+    "pl"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://spolecznosc.allegro.pl/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 509,
+  "card": {
+   "summary": "Rise Art is a UK online art marketplace where artists show and sell work, and collectors buy, rent or commission art. The pages show a help centre with a community section, but little user interaction.",
+   "audience": "art collectors and professional artists",
+   "features": [
+    "artist portfolios",
+    "art sales",
+    "art rental",
+    "commissions",
+    "exhibitions"
+   ],
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 510,
+  "card": {
+   "summary": "athme is a Danish multisport app for finding and joining local games in a city, which launched in Copenhagen in 2024. City communities also run through WhatsApp.",
+   "audience": "people who want to play sports in their city",
+   "features": [
+    "game listings",
+    "game sign-up",
+    "city communities",
+    "host and venue tools"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.athmeapp.eu/",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 511,
+  "card": {
+   "summary": "Plick is a Swedish community and marketplace for second-hand fashion where users list items and follow other sellers, with profiles and listings.",
+   "audience": "second-hand fashion buyers and sellers in Sweden",
+   "features": [
+    "marketplace listings",
+    "public profiles",
+    "following",
+    "tags"
+   ],
+   "languages": [
+    "sv"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://plick.se/",
+   "capsule_sections": [
+    "identity",
+    "posts",
+    "feed",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 512,
+  "card": {
+   "summary": "Fate is a UK dating app that matches people through voice and short questions instead of swiping. It also runs in-person speed dating events in London.",
+   "audience": "singles in the UK",
+   "features": [
+    "AI-based matching",
+    "voice onboarding",
+    "speed dating events",
+    "profiles"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://fatedating.com/",
+   "capsule_sections": [
+    "identity",
+    "contacts",
+    "events"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 513,
+  "card": {
+   "summary": "The Dinner Club connects hosts and guests for home-cooked dinners with new people in Dutch cities. Hosts create dinners and guests request a seat with a short introduction.",
+   "audience": "people in Dutch cities who want to meet strangers over dinner",
+   "features": [
+    "dinner events",
+    "host and guest roles",
+    "seat requests",
+    "city communities"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://thedinnerclub.eu/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "groups"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 514,
+  "card": {
+   "summary": "Outvise is a freelance marketplace matching companies with business and tech experts, and also offers a freelance management system and an AI agent for freelancers. It is a hiring marketplace more than a social network.",
+   "audience": "companies hiring and freelance business tech experts",
+   "features": [
+    "freelancer profiles",
+    "project matching",
+    "freelance management system",
+    "AI agent for freelancers"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.outvise.com/",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 515,
+  "card": {
+   "summary": "Freedome is an Italian marketplace for booking outdoor activities and experiences, with gift cards and listings by providers. The pages show booking and support content, not social features.",
+   "audience": "outdoor activity customers in Italy",
+   "features": [
+    "activity listings",
+    "bookings",
+    "gift cards",
+    "provider listings"
+   ],
+   "languages": [
+    "it",
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 516,
+  "card": {
+   "summary": "Oameni is a Romanian app for finding local events and meetups, joining the communities behind them and keeping tickets, groups and contacts in one place.",
+   "audience": "people looking for local events in Romania",
+   "features": [
+    "event discovery",
+    "communities",
+    "tickets",
+    "groups",
+    "contacts"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": null,
+    "ios": null,
+    "android": true
+   },
+   "signup_url": "https://play.google.com/store/apps/details?id=org.oameni.app",
+   "capsule_sections": [
+    "identity",
+    "groups",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 517,
+  "card": {
+   "summary": "ShareACamper, now Yescapa, is a peer-to-peer rental platform where owners rent out motorhomes and caravans to travellers across Europe. It has a help centre, a blog and booking inquiries.",
+   "audience": "motorhome owners and renters in Europe",
+   "features": [
+    "vehicle listings",
+    "rental requests",
+    "owner and renter profiles",
+    "reviews",
+    "blog"
+   ],
+   "languages": [
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.yescapa.de/",
+   "capsule_sections": [
+    "identity",
+    "posts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 518,
+  "card": {
+   "summary": "Flatio is a Czech housing platform for medium and long-term rentals aimed at digital nomads, with verified listings, badges and a stay protection plan. It is mostly a rental marketplace.",
+   "audience": "digital nomads and long-stay tenants",
+   "features": [
+    "rental listings",
+    "verification badges",
+    "stay protection",
+    "host profiles"
+   ],
+   "languages": [
+    "en",
+    "ru"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": null,
+   "capsule_sections": [
+    "identity"
+   ],
+   "status": "active",
+   "is_social": false
+  }
+ },
+ {
+  "idx": 519,
+  "card": {
+   "summary": "Nova is a professional network for talented people selected on merit. It runs the Nova Connect member network and the Nova 111 list of young professionals and students.",
+   "audience": "ambitious professionals and students",
+   "features": [
+    "member network",
+    "Nova 111 list",
+    "professional profiles",
+    "merit-based selection"
+   ],
+   "languages": [
+    "en"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://app.novatalent.com/login",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 520,
+  "card": {
+   "summary": "OpenPortability, via GPS.social, helps users of closed networks such as X rebuild their community on open networks by finding followers and connections across platforms. It comes from a research project by the Institut des Systemes Complexes Paris Ile de France.",
+   "audience": "users moving from closed to open social networks",
+   "features": [
+    "follower discovery",
+    "cross-network connections",
+    "community visualisation",
+    "data portability"
+   ],
+   "languages": [
+    "en",
+    "fr",
+    "de"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://gps.social/en/landing",
+   "capsule_sections": [
+    "identity",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ },
+ {
+  "idx": 521,
+  "card": {
+   "summary": "e-Matching is a Dutch dating site for higher-educated singles seeking long-term relationships. It reviews profiles by hand, hosts speed dating events and publishes a dating podcast.",
+   "audience": "highly educated singles in the Netherlands",
+   "features": [
+    "hand-reviewed profiles",
+    "membership",
+    "speed dating events",
+    "dating podcast"
+   ],
+   "languages": [
+    "nl"
+   ],
+   "apps": {
+    "web": true,
+    "ios": null,
+    "android": null
+   },
+   "signup_url": "https://www.e-matching.nl/",
+   "capsule_sections": [
+    "identity",
+    "events",
+    "contacts"
+   ],
+   "status": "active",
+   "is_social": true
+  }
+ }
+]
