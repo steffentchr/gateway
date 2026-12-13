@@ -8,6 +8,8 @@ import { layout } from './layout.ts';
 import { connectPage, platformPage } from './pages/connect.ts';
 import { capsulePage, connectionsPage } from './pages/connections.ts';
 import { mcpPage } from './pages/mcp.ts';
+import { moodEditPage, moodsPage } from './pages/moods.ts';
+import { parseWindowLines } from '../moods.ts';
 import { signInPage } from './pages/sign-in.ts';
 
 export interface WebOptions {
@@ -93,6 +95,40 @@ export function webRoutes(core: Core, options: WebOptions) {
     await core.connections.disconnect(account.id, platformId);
     if (req.body.delete_capsule === '1') await core.capsules.delete(account.id, platformId);
     res.redirect(303, '/connections');
+  }));
+
+  router.get('/moods', page('Moods', async (_req, _res, account) => moodsPage(core, account)));
+
+  router.post('/moods', page('Moods', async (req, res, account) => {
+    const { name, prompt } = req.body;
+    await core.moods.create(account.id, { name: String(name ?? ''), prompt: String(prompt ?? ''), windows: parseWindowLines(String(req.body.windows ?? '')) });
+    res.redirect(303, '/moods');
+  }));
+
+  router.post('/moods/time-zone', page('Moods', async (req, res, account) => {
+    await core.moods.setTimeZone(account.id, String(req.body.time_zone ?? '').trim());
+    res.redirect(303, '/moods');
+  }));
+
+  router.get('/moods/:id', page('Mood', async (req, _res, account) => moodEditPage(core, account, Number(req.params.id))));
+
+  router.post('/moods/:id', page('Mood', async (req, res, account) => {
+    await core.moods.update(account.id, Number(req.params.id), {
+      name: String(req.body.name ?? ''),
+      prompt: String(req.body.prompt ?? ''),
+      windows: parseWindowLines(String(req.body.windows ?? '')),
+    });
+    res.redirect(303, '/moods');
+  }));
+
+  router.post('/moods/:id/current', page('Moods', async (req, res, account) => {
+    await core.moods.setCurrent(account.id, Number(req.params.id));
+    res.redirect(303, localPath(req.body.back, '/moods'));
+  }));
+
+  router.post('/moods/:id/delete', page('Moods', async (req, res, account) => {
+    await core.moods.delete(account.id, Number(req.params.id));
+    res.redirect(303, '/moods');
   }));
 
   router.get('/mcp', page('MCP', async (req, _res, account) => mcpPage(core, account, req)));

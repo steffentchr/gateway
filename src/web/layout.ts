@@ -1,6 +1,7 @@
 import { html, type Html } from './html.ts';
 
 const NAV = [
+  ['/moods', 'Moods'],
   ['/connect', 'Connect'],
   ['/connections', 'Connections'],
   ['/mcp', 'MCP'],

@@ -39,3 +39,10 @@ test('connections', async () => {
   expect(res.status).toBe(200);
   expect(res.html).toMatch(/Connections/);
 });
+
+test('moods', async () => {
+  const res = await browser.get('/moods');
+  expect(res.html).toMatch(/What(&#39;|')s going on/);
+  const id = res.html.match(/data-mood="(\d+)"/)![1];
+  expect((await browser.get(`/moods/${id}`)).html).toMatch(/name="prompt"/);
+});

@@ -5,6 +5,7 @@ import { z, type ZodRawShape } from 'zod';
 import { capsuleJsonSchema, type Capsule } from '../capsules.ts';
 import type { Core } from '../core.ts';
 import { GatewayError } from '../errors.ts';
+import { DAYS } from '../moods.ts';
 import { presentConnection, presentPlatform, presentPlatformCard } from '../present.ts';
 
 type Handler<S extends ZodRawShape> = (args: z.infer<z.ZodObject<S>>) => Promise<unknown>;
@@ -97,6 +98,38 @@ export function buildMcpServer(core: Core, accountId: number) {
 
   addTool(server, 'delete_capsule', "Delete the user's capsule for a platform.", { platform_id: z.string() }, async (a) => {
     await core.capsules.delete(accountId, a.platform_id);
+  });
+
+  const windows = z
+    .array(z.object({ days: z.array(z.enum(DAYS)), start: z.string().describe('HH:MM'), end: z.string().describe('HH:MM, after start') }))
+    .optional()
+    .describe("Recurring time slots, in the user's time zone, when this mood becomes current by itself. Windows of different moods can't overlap.");
+
+  addTool(server, 'list_moods', "The user's moods.", {}, async () => ({ moods: await core.moods.list(accountId) }));
+
+  addTool(server, 'get_current_mood', 'The mood the user is in now, since when, and their time zone.', {}, async () => {
+    const { since, timeZone, ...mood } = await core.moods.current(accountId);
+    return { ...mood, since: since.toISOString(), time_zone: timeZone };
+  });
+
+  addTool(server, 'set_current_mood', 'Switch the current mood. A manual switch holds until the next mood window starts.', { mood_id: z.number().int() }, async (a) => {
+    await core.moods.setCurrent(accountId, a.mood_id);
+  });
+
+  addTool(server, 'create_mood', 'Create a mood: a name and a plain-language prompt describing what to show.', { name: z.string(), prompt: z.string(), windows }, async (a) =>
+    core.moods.create(accountId, a),
+  );
+
+  addTool(server, 'update_mood', "Change a mood's name, prompt or windows.", { mood_id: z.number().int(), name: z.string().optional(), prompt: z.string().optional(), windows }, async (a) =>
+    (await core.moods.update(accountId, a.mood_id, a)).mood,
+  );
+
+  addTool(server, 'delete_mood', "Delete a mood. The last mood can't be deleted.", { mood_id: z.number().int() }, async (a) => {
+    await core.moods.delete(accountId, a.mood_id);
+  });
+
+  addTool(server, 'set_time_zone', 'Set the IANA time zone mood windows use, e.g. Europe/Copenhagen.', { time_zone: z.string() }, async (a) => {
+    await core.moods.setTimeZone(accountId, a.time_zone);
   });
 
   return server;

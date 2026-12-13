@@ -25,15 +25,14 @@ export class Accounts {
     const hash = this.users.get(name);
     if (!hash || !verifyPassword(password, hash)) return null;
 
-    const [existing] = await this.sql<Account[]>`select id, username, time_zone from accounts where username = ${name}`;
-    if (existing) return { account: existing, isNew: false };
-
-    const [account] = await this.sql<Account[]>`
+    // xmax = 0 only for a freshly inserted row, so two first sign-ins at once create the account once.
+    const [row] = await this.sql`
       insert into accounts (username) values (${name})
       on conflict (username) do update set username = excluded.username
-      returning id, username, time_zone`;
-    await this.onCreated(account);
-    return { account, isNew: true };
+      returning id, username, time_zone, (xmax = 0) as inserted`;
+    const account: Account = { id: row.id, username: row.username, timeZone: row.timeZone };
+    if (row.inserted) await this.onCreated(account);
+    return { account, isNew: row.inserted };
   }
 
   // A user taken off the list loses access, even with a valid session or token.

@@ -12,13 +12,14 @@ export interface GatewayOptions {
   sessionSecret: string;
   secureCookies?: boolean;
   directoryPath?: URL | string;
+  now?: () => Date;
 }
 
 export async function createGateway(options: GatewayOptions) {
   const sql = connect(options.databaseUrl);
   await migrate(sql);
   await seedDirectory(sql, options.directoryPath);
-  const core = createCore(sql, { users: options.users });
+  const core = createCore(sql, { users: options.users, now: options.now });
 
   const app = express();
   app.set('trust proxy', true);
@@ -29,10 +30,20 @@ export async function createGateway(options: GatewayOptions) {
   app.use(cookieParser());
   app.use(webRoutes(core, { sessionSecret: options.sessionSecret, secureCookies: options.secureCookies ?? false }));
 
+  let timer: NodeJS.Timeout | undefined;
+  const scheduler = {
+    tick: () => core.moods.applyWindows(),
+    start(intervalMs = 60_000) {
+      timer = setInterval(() => scheduler.tick().catch((err) => console.error('mood windows', err)), intervalMs);
+    },
+  };
+
   return {
     app,
     core,
+    scheduler,
     async close() {
+      clearInterval(timer);
       await sql.end();
     },
   };
