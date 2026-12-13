@@ -1,0 +1,3 @@
+# The LLM makes every discovery and ranking judgement
+
+Which posts become signals, how they are grouped into digests, which people, groups and platforms are recommended, and which contacts on different platforms are the same human are all decided by the LLM, never by scoring code. Moods are free-text prompts ("on my morning commute…", "shopping for vintage watches"), and no fixed ranking function can serve an open-ended prompt. Code is limited to building the prompt, keeping it within budget, checking that every reference points at something real (or is marked unverified), and storing the results. Adding a ranking or matching heuristic in code goes against this decision; change the prompt instead.
