@@ -1,0 +1,43 @@
+{
+  "name": "gateway",
+  "version": "0.1.0",
+  "description": "Gateway: capsules, moods, signals and recommendations",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "hash-password": "node scripts/hash-password.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/steffentchr/gateway.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/steffentchr/gateway/issues"
+  },
+  "homepage": "https://github.com/steffentchr/gateway#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "openai": "^7.74.0",
+    "postgres": "^4.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}

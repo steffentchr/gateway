@@ -1,0 +1,99 @@
+import express, { type NextFunction, type Request, type Response, Router } from 'express';
+import type { Account } from '../auth/accounts.ts';
+import { SESSION_COOKIE, readSession, signSession } from '../auth/sessions.ts';
+import type { Core } from '../core.ts';
+import { GatewayError, NotFoundError } from '../errors.ts';
+import { html, type Html } from './html.ts';
+import { layout } from './layout.ts';
+import { connectPage, platformPage } from './pages/connect.ts';
+import { mcpPage } from './pages/mcp.ts';
+import { signInPage } from './pages/sign-in.ts';
+
+export interface WebOptions {
+  sessionSecret: string;
+  secureCookies: boolean;
+}
+
+// Only same-site paths, so a crafted form can't bounce the user elsewhere.
+function localPath(value: unknown, fallback: string) {
+  const path = String(value ?? '');
+  return path.startsWith('/') && !path.startsWith('//') ? path : fallback;
+}
+
+type Page = (req: Request, res: Response, account: Account) => Promise<Html | void>;
+
+export function webRoutes(core: Core, options: WebOptions) {
+  const router = Router();
+  router.use(express.urlencoded({ extended: false }));
+
+  const send = (res: Response, title: string, body: Html, status = 200) =>
+    res.status(status).type('html').send(layout(title, body, { signedIn: true }).value);
+
+  // Wraps a signed-in page: resolves the account and turns GatewayErrors into a readable page.
+  const page = (title: string, handler: Page) => async (req: Request, res: Response, next: NextFunction) => {
+    const accountId = readSession(req.cookies?.[SESSION_COOKIE], options.sessionSecret);
+    const account = accountId ? await core.accounts.find(accountId) : null;
+    if (!account) return res.redirect(303, '/sign-in');
+    try {
+      const body = await handler(req, res, account);
+      if (body && !res.headersSent) send(res, title, body);
+    } catch (err) {
+      if (!(err instanceof GatewayError)) return next(err);
+      send(res, title, html`<p class="error">${err.message}</p>`, err instanceof NotFoundError ? 404 : 400);
+    }
+  };
+
+  router.get('/', (_req, res) => res.redirect(303, '/connect'));
+
+  router.get('/sign-in', (_req, res) => {
+    res.type('html').send(layout('Sign in', signInPage()).value);
+  });
+
+  router.post('/sign-in', async (req, res) => {
+    const result = await core.accounts.signIn(String(req.body.username ?? ''), String(req.body.password ?? ''));
+    if (!result) {
+      res.status(401).type('html').send(layout('Sign in', signInPage('Wrong username or password.')).value);
+      return;
+    }
+    res.cookie(SESSION_COOKIE, signSession(result.account.id, options.sessionSecret), {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: options.secureCookies,
+      maxAge: 1000 * 60 * 60 * 24 * 30,
+    });
+    res.redirect(303, '/connect');
+  });
+
+  router.post('/sign-out', (_req, res) => {
+    res.clearCookie(SESSION_COOKIE);
+    res.redirect(303, '/sign-in');
+  });
+
+  router.get('/connect', page('Connect', (req, _res, account) => connectPage(core, account, req.query as Record<string, string>)));
+
+  router.get('/platforms/:id', page('Platform', async (req, _res, account) => platformPage(core, account, String(req.params.id))));
+
+  router.post('/connect/:id', page('Connect', async (req, res, account) => {
+    await core.connections.connect(account.id, String(req.params.id));
+    res.redirect(303, localPath(req.body.back, '/connect'));
+  }));
+
+  router.post('/connect/:id/disconnect', page('Connect', async (req, res, account) => {
+    await core.connections.disconnect(account.id, String(req.params.id));
+    res.redirect(303, localPath(req.body.back, '/connect'));
+  }));
+
+  router.get('/mcp', page('MCP', async (req, _res, account) => mcpPage(core, account, req)));
+
+  router.post('/mcp/tokens', page('MCP', async (req, _res, account) => {
+    const { token } = await core.tokens.create(account.id, String(req.body.name ?? '').trim());
+    return mcpPage(core, account, req, token);
+  }));
+
+  router.post('/mcp/tokens/:id/revoke', page('MCP', async (req, res, account) => {
+    await core.tokens.revoke(account.id, Number(req.params.id));
+    res.redirect(303, '/mcp');
+  }));
+
+  return router;
+}
