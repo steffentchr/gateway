@@ -19,6 +19,9 @@ On start, Gateway migrates the database and loads the Directory from `data/direc
 | `DATABASE_URL` | PostgreSQL connection string |
 | `GATEWAY_USERS` | Comma-separated `username:scrypt$salt$key` entries; `npm run hash-password -- <user> <password>` prints one |
 | `SESSION_SECRET` | Signs session cookies |
+| `INFERCOM_API_KEY` | Infercom key for generation and the core profile; without it, runs fail with a clear error |
+| `INFERCOM_MODEL` | Defaults to `gpt-oss-120b` |
+| `GENERATION_TOKEN_BUDGET` | Prompt budget per run, default 30000 |
 | `PORT` | Defaults to 3000 |
 
 ## Deploy
@@ -33,4 +36,5 @@ Tests run against a real PostgreSQL server and create a throwaway database per t
 docker run -d --name gateway-pg -e POSTGRES_USER=gateway -e POSTGRES_PASSWORD=gateway -e POSTGRES_DB=gateway -p 55432:5432 postgres:17
 npm test            # or TEST_DATABASE_URL=postgres://… npm test
 npm run typecheck
+INFERCOM_API_KEY=… npm run check:infercom   # one real generation, not part of npm test
 ```

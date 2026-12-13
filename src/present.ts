@@ -33,5 +33,6 @@ export function presentResults(r: Results) {
     running: r.running,
     last_error: r.lastError,
     signals: r.signals,
+    recommendations: r.recommendations,
   };
 }

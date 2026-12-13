@@ -52,3 +52,9 @@ test('now', async () => {
   expect(res.status).toBe(200);
   expect(res.html).toMatch(/data-empty="no-capsules"/);
 });
+
+test('me', async () => {
+  const res = await browser.get('/me');
+  expect(res.status).toBe(200);
+  expect(res.html).toMatch(/name="edits"/);
+});

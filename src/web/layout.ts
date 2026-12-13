@@ -5,6 +5,7 @@ const NAV = [
   ['/moods', 'Moods'],
   ['/connect', 'Connect'],
   ['/connections', 'Connections'],
+  ['/me', 'Me'],
   ['/mcp', 'MCP'],
 ] as const;
 

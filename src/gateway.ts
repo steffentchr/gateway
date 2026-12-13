@@ -16,6 +16,7 @@ export interface GatewayOptions {
   now?: () => Date;
   llm?: Llm;
   budgetTokens?: number;
+  profileDebounceMs?: number;
 }
 
 export async function createGateway(options: GatewayOptions) {
@@ -27,6 +28,7 @@ export async function createGateway(options: GatewayOptions) {
     now: options.now,
     llm: options.llm ?? new UnconfiguredLlm(),
     budgetTokens: options.budgetTokens,
+    profileDebounceMs: options.profileDebounceMs,
   });
 
   const app = express();
@@ -52,6 +54,7 @@ export async function createGateway(options: GatewayOptions) {
     scheduler,
     async close() {
       clearInterval(timer);
+      await core.profiles.idle();
       await core.generation.idle();
       await sql.end();
     },

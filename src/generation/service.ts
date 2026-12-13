@@ -1,8 +1,11 @@
 import type { Capsules } from '../capsules.ts';
+import type { Connections } from '../connections.ts';
+import type { Directory, Platform } from '../directory.ts';
+import type { CoreProfiles } from '../profiles.ts';
 import type { Sql } from '../db/db.ts';
 import { GatewayError } from '../errors.ts';
 import type { Mood, Moods } from '../moods.ts';
-import { generate, ref, type Signal } from './engine.ts';
+import { generate, ref, type PlatformBrief, type Recommendation, type Signal } from './engine.ts';
 import type { Llm } from './llm.ts';
 
 export interface PostRef {
@@ -17,6 +20,19 @@ export interface Results {
   running: boolean;
   lastError: string | null;
   signals: Signal[];
+  recommendations: Recommendation[];
+}
+
+function brief(p: Platform): PlatformBrief {
+  return { id: p.id, name: p.name, url: p.url, country: p.country, categories: p.categories, audience: p.card?.audience ?? '' };
+}
+
+// Person refs look like "bluesky:person:abc"; a pair is stored in sorted order.
+function mismatchPair(a: string, b: string): [string, string] {
+  if (!/^[^:]+:person:.+/.test(a) || !/^[^:]+:person:.+/.test(b) || a === b) {
+    throw new GatewayError('Give two different person ids, like "bluesky:person:abc"');
+  }
+  return a < b ? [a, b] : [b, a];
 }
 
 export class Generation {
@@ -24,12 +40,28 @@ export class Generation {
   private readonly llm: Llm;
   private readonly capsules: Capsules;
   private readonly moods: Moods;
+  private readonly directory: Directory;
+  private readonly connections: Connections;
+  private readonly profiles: CoreProfiles;
   private readonly now: () => Date;
   private readonly budgetTokens: number;
   // One run at a time per mood; a new request waits for the one in flight.
   private readonly runs = new Map<number, Promise<void>>();
 
-  constructor(deps: { sql: Sql; llm: Llm; capsules: Capsules; moods: Moods; now: () => Date; budgetTokens: number }) {
+  constructor(deps: {
+    sql: Sql;
+    llm: Llm;
+    capsules: Capsules;
+    moods: Moods;
+    directory: Directory;
+    connections: Connections;
+    profiles: CoreProfiles;
+    now: () => Date;
+    budgetTokens: number;
+  }) {
+    this.directory = deps.directory;
+    this.connections = deps.connections;
+    this.profiles = deps.profiles;
     this.sql = deps.sql;
     this.llm = deps.llm;
     this.capsules = deps.capsules;
@@ -71,13 +103,18 @@ export class Generation {
   async results(accountId: number, moodId?: number): Promise<Results> {
     const mood = moodId === undefined ? await this.moods.current(accountId) : await this.moods.get(accountId, moodId);
     const [ok] = await this.sql`
-      select signals, capsules_as_of, finished_at from result_sets where mood_id = ${mood.id} and status = 'ok' order by id desc limit 1`;
+      select signals, recommendations, capsules_as_of, finished_at from result_sets where mood_id = ${mood.id} and status = 'ok' order by id desc limit 1`;
     const [latest] = await this.sql`select status, error from result_sets where mood_id = ${mood.id} order by id desc limit 1`;
     const [account] = await this.sql`select capsules_changed_at from accounts where id = ${accountId}`;
     const done = await this.done(accountId);
     const signals = ((ok?.signals ?? []) as Signal[])
       .map((s) => ({ ...s, posts: s.posts.filter((p) => !done.has(ref(p.platform_id, p.native_id))) }))
       .filter((s) => s.posts.length);
+    const dismissed = await this.dismissed(mood.id);
+    const mismatched = new Set((await this.mismatches(accountId)).map(([a, b]) => `${a}|${b}`));
+    const recommendations = ((ok?.recommendations ?? []) as Recommendation[]).filter(
+      (r) => !dismissed.has(r.id) && !(r.ref && r.matched_from && mismatched.has(mismatchPair(r.ref, r.matched_from.ref).join('|'))),
+    );
     return {
       mood: { id: mood.id, name: mood.name, prompt: mood.prompt, windows: mood.windows },
       generatedAt: ok?.finishedAt ?? null,
@@ -85,7 +122,26 @@ export class Generation {
       running: this.runs.has(mood.id),
       lastError: latest?.status === 'failed' ? latest.error : null,
       signals,
+      recommendations,
     };
+  }
+
+  async dismiss(accountId: number, recommendationId: string, moodId?: number) {
+    const mood = moodId === undefined ? await this.moods.current(accountId) : await this.moods.get(accountId, moodId);
+    await this.sql`insert into dismissals (mood_id, recommendation_id) values (${mood.id}, ${recommendationId}) on conflict do nothing`;
+  }
+
+  async flagMismatch(accountId: number, a: string, b: string) {
+    const [first, second] = mismatchPair(a, b);
+    await this.sql`insert into mismatches (account_id, person_a, person_b) values (${accountId}, ${first}, ${second}) on conflict do nothing`;
+  }
+
+  private async dismissed(moodId: number) {
+    return new Set((await this.sql`select recommendation_id from dismissals where mood_id = ${moodId}`).map((r) => r.recommendationId as string));
+  }
+
+  private async mismatches(accountId: number): Promise<[string, string][]> {
+    return (await this.sql`select person_a, person_b from mismatches where account_id = ${accountId}`).map((r) => [r.personA, r.personB]);
   }
 
   async markDone(accountId: number, posts: PostRef[]) {
@@ -112,13 +168,27 @@ export class Generation {
     if (!capsules.length) return;
 
     try {
+      const connected = new Set((await this.connections.list(accountId)).map((c) => c.platformId));
+      const { platforms: all } = await this.directory.list({ includeHidden: true, limit: 10_000 });
+      const profile = await this.profiles.get(accountId);
       const result = await generate(
-        { mood, capsules, done: await this.done(accountId), budgetTokens: this.budgetTokens },
+        {
+          mood,
+          capsules,
+          done: await this.done(accountId),
+          budgetTokens: this.budgetTokens,
+          platforms: all.filter((p) => !p.hidden && !connected.has(p.id)).map(brief),
+          allPlatforms: all.map(brief),
+          coreProfile: profile.generated || profile.edits ? profile : null,
+          dismissed: await this.dismissed(moodId),
+          mismatches: await this.mismatches(accountId),
+        },
         this.llm,
       );
       await this.sql`
-        insert into result_sets (account_id, mood_id, status, signals, capsules_as_of, started_at)
-        values (${accountId}, ${moodId}, 'ok', ${this.sql.json(result.signals as any)}, ${account.capsulesChangedAt}, ${startedAt})`;
+        insert into result_sets (account_id, mood_id, status, signals, recommendations, capsules_as_of, started_at)
+        values (${accountId}, ${moodId}, 'ok', ${this.sql.json(result.signals as any)}, ${this.sql.json(result.recommendations as any)},
+          ${account.capsulesChangedAt}, ${startedAt})`;
     } catch (err) {
       const message = err instanceof GatewayError ? err.message : `Generation failed: ${(err as Error).message}`;
       if (!(err instanceof GatewayError)) console.error('generation', err);

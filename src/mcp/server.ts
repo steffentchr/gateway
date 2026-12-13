@@ -135,7 +135,7 @@ export function buildMcpServer(core: Core, accountId: number) {
   addTool(
     server,
     'get_results',
-    "Signals for a mood (the current mood by default): what's worth the user's attention, each linking to its posts. Also says when they were generated and whether capsules changed since.",
+    "Signals and recommendations for a mood (the current mood by default). Signals are what's worth the user's attention, each linking to its posts; recommendations are people, groups and platforms to connect to or join. Also says when they were generated and whether capsules changed since.",
     { mood_id: z.number().int().optional() },
     async (a) => presentResults(await core.generation.results(accountId, a.mood_id)),
   );
@@ -160,6 +160,35 @@ export function buildMcpServer(core: Core, accountId: number) {
       await core.generation.markDone(accountId, a.posts);
     },
   );
+
+  addTool(
+    server,
+    'dismiss',
+    'Hide a recommendation in one mood (the current mood by default). Other moods still show it.',
+    { recommendation_id: z.string(), mood_id: z.number().int().optional() },
+    async (a) => {
+      await core.generation.dismiss(accountId, a.recommendation_id, a.mood_id);
+    },
+  );
+
+  addTool(
+    server,
+    'flag_mismatch',
+    'Say two people Gateway matched across platforms are not the same human. Holds in every mood.',
+    { person_a: z.string().describe('A person id, like "bluesky:person:abc"'), person_b: z.string() },
+    async (a) => {
+      await core.generation.flagMismatch(accountId, a.person_a, a.person_b);
+    },
+  );
+
+  addTool(server, 'get_core_profile', "Who the user is across platforms: the LLM's text from their capsules, plus the user's own edits, which win where they disagree.", {}, async () => {
+    const p = await core.profiles.get(accountId);
+    return { generated: p.generated, edits: p.edits, generated_at: p.generatedAt?.toISOString() ?? null };
+  });
+
+  addTool(server, 'edit_core_profile', "Replace the user's own edits to their core profile. They are kept through every refresh.", { edits: z.string() }, async (a) => {
+    await core.profiles.edit(accountId, a.edits);
+  });
 
   return server;
 }

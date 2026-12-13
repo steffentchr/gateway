@@ -9,6 +9,7 @@ import { connectPage, platformPage } from './pages/connect.ts';
 import { capsulePage, connectionsPage } from './pages/connections.ts';
 import { mcpPage } from './pages/mcp.ts';
 import { nowPage } from './pages/now.ts';
+import { mePage } from './pages/me.ts';
 import { moodEditPage, moodsPage } from './pages/moods.ts';
 import { parseWindowLines } from '../moods.ts';
 import { signInPage } from './pages/sign-in.ts';
@@ -91,6 +92,23 @@ export function webRoutes(core: Core, options: WebOptions) {
       });
     await core.generation.markDone(account.id, posts);
     res.redirect(303, '/now');
+  }));
+
+  router.post('/now/dismiss', page('Now', async (req, res, account) => {
+    await core.generation.dismiss(account.id, String(req.body.recommendation_id ?? ''));
+    res.redirect(303, '/now');
+  }));
+
+  router.post('/now/mismatch', page('Now', async (req, res, account) => {
+    await core.generation.flagMismatch(account.id, String(req.body.person_a ?? ''), String(req.body.person_b ?? ''));
+    res.redirect(303, '/now');
+  }));
+
+  router.get('/me', page('Core profile', async (_req, _res, account) => mePage(core, account)));
+
+  router.post('/me', page('Core profile', async (req, res, account) => {
+    await core.profiles.edit(account.id, String(req.body.edits ?? ''));
+    res.redirect(303, '/me');
   }));
 
   router.get('/connect', page('Connect', (req, _res, account) => connectPage(core, account, req.query as Record<string, string>)));
