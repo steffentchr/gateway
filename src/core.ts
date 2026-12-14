@@ -9,6 +9,7 @@ import { Moods } from './moods.ts';
 import type { Llm } from './generation/llm.ts';
 import { Generation } from './generation/service.ts';
 import { CoreProfiles } from './core-profiles.ts';
+import { People } from './people/people.ts';
 
 export interface CoreOptions {
   mailer: Mailer;
@@ -28,20 +29,23 @@ export function createCore(sql: Sql, options: CoreOptions) {
     await moods.createDefault(account.id);
   });
   let coreProfiles: CoreProfiles;
+  let people: People;
   // What feeds the moods changed: a capsule was written or deleted, or a platform connected or disconnected.
   const capsulesChanged = async (accountId: number) => {
     await sql`update accounts set capsules_changed_at = clock_timestamp() where id = ${accountId}`;
     coreProfiles.schedule(accountId);
+    people.schedule(accountId);
   };
   const connections = new Connections(sql, directory, capsulesChanged);
   const capsules = new Capsules(sql, directory, connections, capsulesChanged);
   coreProfiles = new CoreProfiles({ sql, llm: options.llm, capsules, debounceMs: options.profileDebounceMs ?? 5_000 });
+  people = new People({ sql, llm: options.llm, capsules, debounceMs: options.profileDebounceMs ?? 5_000 });
   const generation = new Generation({
-    sql, llm: options.llm, capsules, moods, directory, connections, coreProfiles, now, budgetTokens: options.budgetTokens ?? 30_000,
+    sql, llm: options.llm, capsules, moods, directory, connections, coreProfiles, people, now, budgetTokens: options.budgetTokens ?? 30_000,
   });
   moods.onSaved(async (accountId, moodId) => void generation.trigger(accountId, moodId));
   moods.onBecameCurrent((accountId, moodId) => generation.whenBecameCurrent(accountId, moodId));
-  return { sql, now, accounts, directory, connections, tokens, capsules, moods, coreProfiles, generation };
+  return { sql, now, accounts, directory, connections, tokens, capsules, moods, coreProfiles, people, generation };
 }
 
 export type Core = ReturnType<typeof createCore>;

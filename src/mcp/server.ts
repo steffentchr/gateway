@@ -6,7 +6,7 @@ import { capsuleJsonSchema, type Capsule } from '../capsules.ts';
 import type { Core } from '../core.ts';
 import { GatewayError } from '../errors.ts';
 import { DAYS } from '../moods.ts';
-import { presentConnection, presentMood, presentPlatform, presentPlatformCard, presentResults } from '../present.ts';
+import { presentConnection, presentMood, presentPerson, presentPlatform, presentPlatformCard, presentResults } from '../present.ts';
 
 type Handler<S extends ZodRawShape> = (args: z.infer<z.ZodObject<S>>) => Promise<unknown>;
 
@@ -189,11 +189,60 @@ export function buildMcpServer(core: Core, accountId: number) {
 
   addTool(
     server,
-    'flag_mismatch',
-    'Say two people Gateway matched across platforms are not the same human. Holds in every mood.',
-    { person_a: z.string().describe('A person id, like "bluesky:person:abc"'), person_b: z.string() },
+    'not_the_same_person',
+    'Say two contacts or authors Gateway took to be one human are not (a split). Holds in every mood and through later groupings.',
+    { ref_a: z.string().describe('A contact id, like "bluesky:person:abc"'), ref_b: z.string() },
     async (a) => {
-      await core.generation.flagMismatch(accountId, a.person_a, a.person_b);
+      await core.people.notSamePerson(accountId, a.ref_a, a.ref_b);
+    },
+  );
+
+  addTool(server, 'list_people', "The user's people: one per human, grouping their contacts across platforms.", {}, async () => {
+    const people = await core.people.list(accountId);
+    return { people: people.map(presentPerson), contacts: people.flatMap((p) => p.contacts).filter((c) => c.kind === 'contact').length };
+  });
+
+  addTool(server, 'get_person', 'One person with their contacts.', { person_id: z.number().int() }, async (a) =>
+    presentPerson(await core.people.get(accountId, a.person_id)),
+  );
+
+  addTool(
+    server,
+    'update_person',
+    "Set a person's note, whether they're a close friend, and whether the user never misses them (every post they make reaches the feed, in every mood).",
+    { person_id: z.number().int(), note: z.string().optional(), close_friend: z.boolean().optional(), never_miss: z.boolean().optional() },
+    async (a) => {
+      await core.people.update(accountId, a.person_id, { note: a.note, closeFriend: a.close_friend, neverMiss: a.never_miss });
+    },
+  );
+
+  addTool(
+    server,
+    'merge_people',
+    'Say two people are one human (a merge). The first keeps its note and flags. Holds through later groupings.',
+    { person_id: z.number().int(), other_person_id: z.number().int() },
+    async (a) => {
+      await core.people.merge(accountId, a.person_id, a.other_person_id);
+    },
+  );
+
+  addTool(
+    server,
+    'split_contact',
+    "Say a contact doesn't belong to a person (a split); it becomes a person of its own. Holds through later groupings.",
+    { person_id: z.number().int(), contact_ref: z.string() },
+    async (a) => {
+      await core.people.split(accountId, a.person_id, a.contact_ref);
+    },
+  );
+
+  addTool(
+    server,
+    'never_miss_author',
+    "Never miss someone seen in the feed. If they aren't one of the user's people yet, they become one.",
+    { ref: z.string().describe('The author id from a signal post, like "bluesky:person:abc"'), name: z.string(), profile_url: z.string().optional() },
+    async (a) => {
+      await core.people.neverMissAuthor(accountId, { ref: a.ref, name: a.name, platformId: a.ref.split(':')[0], profileUrl: a.profile_url });
     },
   );
 

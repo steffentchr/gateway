@@ -55,6 +55,7 @@ export async function createGateway(options: GatewayOptions) {
     scheduler,
     async close() {
       clearInterval(timer);
+      await core.people.idle();
       await core.coreProfiles.idle();
       await core.generation.idle();
       await sql.end();

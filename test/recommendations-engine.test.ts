@@ -33,7 +33,7 @@ function input(overrides: Partial<GenerationInput> = {}): GenerationInput {
     allPlatforms: [...platforms, { id: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com', country: null, categories: [], audience: '' }, { id: 'facebook', name: 'Facebook', url: 'https://www.facebook.com', country: null, categories: [], audience: '' }],
     coreProfile: null,
     dismissed: new Set(),
-    mismatches: [],
+    splits: [],
     ...overrides,
   };
 }
@@ -73,7 +73,7 @@ describe('person recommendations', () => {
 
   test('a mismatched pair is dropped, in either order', async () => {
     const llm = reply({ kind: 'person', target: 'bluesky:person:did-anna', matched_from: 'linkedin:person:u-anna', reason: 'r' });
-    const { recommendations } = await generate(input({ mismatches: [['bluesky:person:did-anna', 'linkedin:person:u-anna']] }), llm);
+    const { recommendations } = await generate(input({ splits: [['bluesky:person:did-anna', 'linkedin:person:u-anna']] }), llm);
     expect(recommendations).toEqual([]);
     expect(llm.lastPrompt).toMatch(/not the same person/i);
   });

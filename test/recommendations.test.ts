@@ -21,6 +21,7 @@ beforeEach(() => {
 const annaLinkedIn = { native_id: 'u-anna', display_name: 'Anna Berg', profile_url: 'https://www.linkedin.com/in/annab' };
 const annaBsky = { native_id: 'did-anna', display_name: 'Anna B', profile_url: 'https://bsky.app/profile/annab' };
 const settle = async () => {
+  await t.gateway.core.people.idle();
   await t.gateway.core.coreProfiles.idle();
   await t.gateway.core.generation.idle();
 };
@@ -62,7 +63,7 @@ describe('recommendations', () => {
     const other = await mcp.call('create_mood', { name: 'Other', prompt: 'other' });
     await settle();
 
-    await mcp.call('flag_mismatch', { person_a: 'bluesky:person:did-anna', person_b: 'linkedin:person:u-anna' });
+    await mcp.call('not_the_same_person', { ref_a: 'bluesky:person:did-anna', ref_b: 'linkedin:person:u-anna' });
     expect((await mcp.call('get_results')).recommendations).toEqual([]);
     expect((await mcp.call('get_results', { mood_id: other.id })).recommendations).toEqual([]);
     expect((await mcp.call('refresh', { wait: true })).recommendations).toEqual([]);

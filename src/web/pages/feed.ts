@@ -4,6 +4,7 @@ import type { Signal } from '../../generation/engine.ts';
 import { localTime } from '../../moods.ts';
 import { html } from '../html.ts';
 import type { PageResult } from '../page.ts';
+import type { Person } from '../../people/people.ts';
 import { recommendationCard } from './explore.ts';
 
 const DAY_NAMES: Record<string, string> = { sat: 'Saturday', sun: 'Sunday' };
@@ -25,7 +26,18 @@ export function greeting(at: Date, timeZone: string, name?: string) {
 
 const TYPE_LABEL: Record<string, string> = { needs_help: 'needs help' };
 
-function signalCard(s: Signal, platformNames: Map<string, string>, compact: boolean) {
+function neverMissButton(s: Signal, byRef: Map<string, Person>) {
+  const author = s.posts.find((p) => p.author_ref);
+  if (!author?.author_ref) return '';
+  const person = byRef.get(author.author_ref);
+  if (person?.neverMiss) return '';
+  const name = person?.displayName ?? author.author;
+  return html`<form class="inline" method="post" action="/people/never-miss">
+  <input type="hidden" name="ref" value="${author.author_ref}"><input type="hidden" name="name" value="${name}">
+  <button class="btn-sm">Never miss ${name}</button></form>`;
+}
+
+function signalCard(s: Signal, platformNames: Map<string, string>, compact: boolean, byRef: Map<string, Person>) {
   const first = s.posts[0];
   return html`
 <div class="card${compact ? ' compact' : ''}" data-signal data-type="${s.type ?? 'post'}">
@@ -37,19 +49,36 @@ function signalCard(s: Signal, platformNames: Map<string, string>, compact: bool
     (p) => html`<div class="small"><a href="${p.url}" rel="noopener">${platformNames.get(p.platform_id) ?? p.platform_id}</a> · ${p.author}${p.text ? html`: ${p.text.slice(0, 200)}` : ''}</div>`,
   )}
   <details><summary>Why this?</summary><p class="small">${s.reason}</p></details>
-  <form method="post" action="/now/done" style="margin-top:8px">
-    ${s.posts.map((p) => html`<input type="hidden" name="posts" value="${p.platform_id}:${p.native_id}">`)}<button class="btn-sm">Done</button>
-  </form>
+  <div class="row" style="margin-top:8px">
+    <form class="inline" method="post" action="/now/done">
+      ${s.posts.map((p) => html`<input type="hidden" name="posts" value="${p.platform_id}:${p.native_id}">`)}<button class="btn-sm">Done</button>
+    </form>
+    ${neverMissButton(s, byRef)}
+  </div>
 </div>`;
 }
 
+// People first: the LLM's order is kept within each person, people in order of their first signal.
+function peopleFirst(signals: Signal[], byRef: Map<string, Person>): [string, Signal[]][] {
+  const groups = new Map<string, Signal[]>();
+  const rest: Signal[] = [];
+  for (const s of signals) {
+    const person = s.posts.map((p) => (p.author_ref ? byRef.get(p.author_ref) : undefined)).find(Boolean);
+    if (person) groups.set(person.displayName, [...(groups.get(person.displayName) ?? []), s]);
+    else rest.push(s);
+  }
+  return [...groups, ...(rest.length ? ([['Everything else', rest]] as [string, Signal[]][]) : [])];
+}
+
 export async function feedPage(core: Core, account: Account): Promise<PageResult> {
-  const [results, moods, summaries, capsules] = await Promise.all([
+  const [results, moods, summaries, capsules, people] = await Promise.all([
     core.generation.results(account.id),
     core.moods.list(account.id),
     core.capsules.summaries(account.id),
     core.capsules.all(account.id),
+    core.people.list(account.id),
   ]);
+  const byRef = new Map(people.flatMap((p) => p.contacts.map((c) => [c.ref, p] as const)));
   const name = capsules.find((c) => c.identity)?.identity?.display_name.split(' ')[0];
   const compact = account.layout === 'compact';
   const platformIds = [
@@ -87,7 +116,11 @@ ${summaries.length === 0
     ? html`<div class="card" data-empty="no-capsules"><p>No capsules yet. Create an MCP token in your <a href="/account">account</a> and have a Claude session push your data from the platforms you use.</p></div>`
     : results.signals.length === 0 && results.recommendations.length === 0
       ? html`<p class="muted">Nothing to show for this mood${results.generatedAt ? '' : ' yet'}.</p>`
-      : results.signals.map((s) => signalCard(s, platformNames, compact))}
+      : account.layout === 'people'
+        ? peopleFirst(results.signals, byRef).map(
+            ([name, signals]) => html`<div data-person-group="${name}"><div class="eyebrow">${name}</div>${signals.map((s) => signalCard(s, platformNames, false, byRef))}</div>`,
+          )
+        : results.signals.map((s) => signalCard(s, platformNames, compact, byRef))}
 ${results.recommendations.length
     ? html`<div class="eyebrow ai">Suggested by your agent · AI</div>${results.recommendations.map((r) => recommendationCard(r, platformNames, '/feed'))}`
     : ''}

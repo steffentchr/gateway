@@ -2,6 +2,7 @@ import type { Capsules } from '../capsules.ts';
 import type { Connections } from '../connections.ts';
 import type { Directory, Platform } from '../directory.ts';
 import type { CoreProfiles } from '../core-profiles.ts';
+import type { People } from '../people/people.ts';
 import type { Sql } from '../db/db.ts';
 import { GatewayError } from '../errors.ts';
 import type { Mood, Moods } from '../moods.ts';
@@ -29,14 +30,6 @@ function brief(p: Platform): PlatformBrief {
   return { id: p.id, name: p.name, url: p.url, country: p.country, categories: p.categories, audience: p.card?.audience ?? '' };
 }
 
-// Person refs look like "bluesky:person:abc"; a pair is stored in sorted order.
-function mismatchPair(a: string, b: string): [string, string] {
-  if (!/^[^:]+:person:.+/.test(a) || !/^[^:]+:person:.+/.test(b) || a === b) {
-    throw new GatewayError('Give two different person ids, like "bluesky:person:abc"');
-  }
-  return a < b ? [a, b] : [b, a];
-}
-
 export class Generation {
   private readonly sql: Sql;
   private readonly llm: Llm;
@@ -45,6 +38,7 @@ export class Generation {
   private readonly directory: Directory;
   private readonly connections: Connections;
   private readonly coreProfiles: CoreProfiles;
+  private readonly people: People;
   private readonly now: () => Date;
   private readonly budgetTokens: number;
   // One run at a time per mood; a new request waits for the one in flight.
@@ -58,12 +52,14 @@ export class Generation {
     directory: Directory;
     connections: Connections;
     coreProfiles: CoreProfiles;
+    people: People;
     now: () => Date;
     budgetTokens: number;
   }) {
     this.directory = deps.directory;
     this.connections = deps.connections;
     this.coreProfiles = deps.coreProfiles;
+    this.people = deps.people;
     this.sql = deps.sql;
     this.llm = deps.llm;
     this.capsules = deps.capsules;
@@ -112,10 +108,11 @@ export class Generation {
       .map((s) => ({ ...s, posts: s.posts.filter((p) => !done.has(ref(p.platform_id, p.native_id))) }))
       .filter((s) => s.posts.length);
     const dismissed = await this.dismissed(mood.id);
-    const mismatched = new Set((await this.mismatches(accountId)).map(([a, b]) => `${a}|${b}`));
-    const recommendations = ((ok?.recommendations ?? []) as Recommendation[]).filter(
-      (r) => !dismissed.has(r.id) && !(r.ref && r.matched_from && mismatched.has(mismatchPair(r.ref, r.matched_from.ref).join('|'))),
-    );
+    const keptApart = new Set((await this.people.splits(accountId)).flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
+    const personByRef = new Map((await this.people.list(accountId)).flatMap((p) => p.contacts.map((c) => [c.ref, p.id] as const)));
+    const recommendations = ((ok?.recommendations ?? []) as Recommendation[])
+      .filter((r) => !dismissed.has(r.id) && !(r.ref && r.matched_from && keptApart.has(`${r.ref}|${r.matched_from.ref}`)))
+      .map((r) => (r.ref && personByRef.has(r.ref) ? { ...r, person_id: personByRef.get(r.ref) } : r));
     return {
       mood: { id: mood.id, name: mood.name, prompt: mood.prompt, windows: mood.windows, prioritiseCloseFriends: mood.prioritiseCloseFriends },
       summary: ok?.summary ?? null,
@@ -138,17 +135,8 @@ export class Generation {
     await this.sql`insert into dismissals (mood_id, recommendation_id) values (${mood.id}, ${recommendationId}) on conflict do nothing`;
   }
 
-  async flagMismatch(accountId: number, a: string, b: string) {
-    const [first, second] = mismatchPair(a, b);
-    await this.sql`insert into mismatches (account_id, person_a, person_b) values (${accountId}, ${first}, ${second}) on conflict do nothing`;
-  }
-
   private async dismissed(moodId: number) {
     return new Set((await this.sql`select recommendation_id from dismissals where mood_id = ${moodId}`).map((r) => r.recommendationId as string));
-  }
-
-  private async mismatches(accountId: number): Promise<[string, string][]> {
-    return (await this.sql`select person_a, person_b from mismatches where account_id = ${accountId}`).map((r) => [r.personA, r.personB]);
   }
 
   async markDone(accountId: number, posts: PostRef[]) {
@@ -188,8 +176,10 @@ export class Generation {
           allPlatforms: all.map(brief),
           coreProfile: coreProfile.generated || coreProfile.edits ? coreProfile : null,
           dismissed: await this.dismissed(moodId),
-          mismatches: await this.mismatches(accountId),
+          splits: await this.people.splits(accountId),
           prioritiseCloseFriends: mood.prioritiseCloseFriends,
+          ...(await this.people.rules(accountId)),
+          now: startedAt,
         },
         this.llm,
       );

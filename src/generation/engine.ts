@@ -26,10 +26,22 @@ export interface GenerationInput {
   coreProfile?: { generated: string; edits: string } | null;
   // Ids of recommendations dismissed in this mood.
   dismissed?: Set<string>;
-  // Pairs of person refs the user said are not the same human.
-  mismatches?: [string, string][];
+  // Splits: pairs of person refs the user said are not the same human.
+  splits?: [string, string][];
   prioritiseCloseFriends?: boolean;
+  // People by name with the contact refs that are them.
+  closeFriends?: PersonRefs[];
+  neverMiss?: PersonRefs[];
+  now?: Date;
 }
+
+export interface PersonRefs {
+  name: string;
+  refs: string[];
+}
+
+// How far back "never miss" reaches; capsules hold whole histories.
+const NEVER_MISS_DAYS = 14;
 
 export const SIGNAL_TYPES = ['post', 'event', 'article', 'activity', 'listing', 'conversation', 'needs_help'] as const;
 export type SignalType = (typeof SIGNAL_TYPES)[number];
@@ -39,6 +51,7 @@ export interface SignalPost {
   native_id: string;
   url: string;
   author: string;
+  author_ref?: string;
   created_at: string;
   text?: string;
 }
@@ -65,6 +78,8 @@ export interface Recommendation {
   // A person the user is already connected to on that platform: someone to reach out to, not to follow.
   already_connected?: boolean;
   ref?: string;
+  // Set when the recommended contact belongs to one of the user's people.
+  person_id?: number;
 }
 
 export interface GenerationResult {
@@ -211,8 +226,11 @@ export function buildPrompt(input: GenerationInput) {
       const sections = (['posts', 'feed', 'groups', 'events', 'contacts'] as const).map((s) => sectionStatus(c, s)).join(', ');
       return `- ${c.platform}${who}: ${sections}`;
     }),
+    ...(input.closeFriends?.length
+      ? ['', 'Close friends (people the user is closest to):', ...input.closeFriends.map((p) => `- ${p.name}: ${p.refs.join(', ')}`)]
+      : []),
     ...(input.prioritiseCloseFriends ? ['', 'This mood puts close friends first: show what they share before anything else.'] : []),
-    ...(input.mismatches?.length ? ['', 'Not the same person (never match these):', ...input.mismatches.map(([a, b]) => `- ${a} and ${b}`)] : []),
+    ...(input.splits?.length ? ['', 'Not the same person (never match these):', ...input.splits.map(([a, b]) => `- ${a} and ${b}`)] : []),
   ].join('\n');
 
   const budget = { chars: input.budgetTokens * CHARS_PER_TOKEN - header.length };
@@ -291,6 +309,7 @@ function toSignalPost(c: Candidate): SignalPost {
     native_id: c.post.native_id,
     url: c.post.url,
     author: c.mine ? 'you' : c.post.author.display_name,
+    ...(c.mine ? {} : { author_ref: personRef(c.platform, c.post.author.native_id) }),
     created_at: c.post.created_at,
     text: c.post.text?.slice(0, TEXT_LIMIT),
   };
@@ -316,7 +335,7 @@ function signalsFrom(reply: Reply, candidates: Map<string, Candidate>): Signal[]
 function recommendationsFrom(reply: Reply, input: GenerationInput, people: Map<string, KnownPerson>): Recommendation[] {
   const offered = new Map((input.platforms ?? []).map((p) => [p.id, p]));
   const everyPlatform = new Map((input.allPlatforms ?? input.platforms ?? []).map((p) => [p.id, p]));
-  const mismatched = new Set((input.mismatches ?? []).flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
+  const keptApart = new Set((input.splits ?? []).flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
   const out = new Map<string, Recommendation>();
 
   for (const r of reply.recommendations) {
@@ -331,7 +350,7 @@ function recommendationsFrom(reply: Reply, input: GenerationInput, people: Map<s
       let matched: Recommendation['matched_from'];
       if (r.matched_from) {
         const from = people.get(r.matched_from);
-        if (!from || !from.contact || from.platform === target.platform || target.contact || mismatched.has(`${r.target}|${r.matched_from}`)) continue;
+        if (!from || !from.contact || from.platform === target.platform || target.contact || keptApart.has(`${r.target}|${r.matched_from}`)) continue;
         matched = { ref: r.matched_from, platform_id: from.platform, name: from.person.display_name, url: from.person.profile_url ?? null };
       }
       rec = {
@@ -354,10 +373,35 @@ function recommendationsFrom(reply: Reply, input: GenerationInput, people: Map<s
   return [...out.values()];
 }
 
+// A rule, not a judgement (ADR 0002): recent posts by never-missed people that the LLM left out
+// are added as their own signals.
+function neverMissed(input: GenerationInput, reply: Reply): Signal[] {
+  if (!input.neverMiss?.length) return [];
+  const shown = new Set(reply.signals.flatMap((s) => s.posts));
+  const since = new Date((input.now ?? new Date()).getTime() - NEVER_MISS_DAYS * 86_400_000).toISOString();
+  const byRef = new Map(input.neverMiss.flatMap((p) => p.refs.map((r) => [r, p.name] as const)));
+  const added: Signal[] = [];
+  for (const c of input.capsules) {
+    for (const post of c.feed ?? []) {
+      const id = ref(c.platform, post.native_id);
+      const name = byRef.get(personRef(c.platform, post.author.native_id));
+      if (!name || shown.has(id) || input.done.has(id) || post.created_at < since) continue;
+      added.push({
+        kind: 'post',
+        type: 'post',
+        title: post.text ? post.text.replace(/\s+/g, ' ').slice(0, 80) : `${name} posted`,
+        reason: `You never miss ${name}`,
+        posts: [toSignalPost({ ref: id, platform: c.platform, post, mine: false })],
+      });
+    }
+  }
+  return added.sort((a, b) => b.posts[0].created_at.localeCompare(a.posts[0].created_at));
+}
+
 export async function generate(input: GenerationInput, llm: Llm): Promise<GenerationResult> {
   const { prompt, candidates, people } = buildPrompt(input);
   const reply = await ask(llm, prompt);
-  const signals = signalsFrom(reply, candidates);
+  const signals = [...signalsFrom(reply, candidates), ...neverMissed(input, reply)];
   const summary = reply.summary?.trim() || signals.find((s) => s.kind === 'digest' && s.summary)?.summary || null;
   return { summary, signals, recommendations: recommendationsFrom(reply, input, people) };
 }

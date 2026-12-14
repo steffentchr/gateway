@@ -14,7 +14,7 @@ import { directoryPage, explorePage, platformPage } from './pages/explore.ts';
 import { feedPage } from './pages/feed.ts';
 import { controlsPage } from './pages/controls.ts';
 import { moodEditPage } from './pages/moods.ts';
-import { peoplePage } from './pages/people.ts';
+import { peoplePage, personPage } from './pages/people.ts';
 import { doneStep, mcpStep, platformsStep, worldStep, zeroPage } from './pages/start.ts';
 import { codePage, emailPage, welcomePage } from './pages/welcome.ts';
 
@@ -138,7 +138,36 @@ export function webRoutes(core: Core, options: WebOptions) {
   // The four tabs.
 
   router.get('/feed', page(async (_req, _res, account) => feedPage(core, account)));
-  router.get('/people', page(async () => peoplePage()));
+  router.get('/people', page(async (_req, _res, account) => peoplePage(core, account)));
+  router.get('/people/:id', page(async (req, _res, account) => personPage(core, account, Number(req.params.id))));
+
+  router.post('/people/never-miss', page(async (req, res, account) => {
+    const ref = String(req.body.ref ?? '');
+    await core.people.neverMissAuthor(account.id, { ref, name: String(req.body.name ?? ''), platformId: ref.split(':')[0] });
+    res.redirect(303, localPath(req.body.back, '/feed'));
+  }));
+
+  router.post('/people/:id', page(async (req, res, account) => {
+    const id = Number(req.params.id);
+    await core.people.update(account.id, id, {
+      note: String(req.body.note ?? ''),
+      closeFriend: req.body.close_friend === '1',
+      neverMiss: req.body.never_miss === '1',
+    });
+    res.redirect(303, `/people/${id}`);
+  }));
+
+  router.post('/people/:id/split', page(async (req, res, account) => {
+    const id = Number(req.params.id);
+    await core.people.split(account.id, id, String(req.body.contact_ref ?? ''));
+    res.redirect(303, `/people/${id}`);
+  }));
+
+  router.post('/people/:id/merge', page(async (req, res, account) => {
+    const id = Number(req.params.id);
+    await core.people.merge(account.id, id, Number(req.body.other_person_id));
+    res.redirect(303, `/people/${id}`);
+  }));
   router.get('/explore', page(async (req, _res, account) => explorePage(core, account, req.query as Record<string, string>)));
   router.get('/explore/directory', page(async (req, _res, account) => directoryPage(core, account, req.query as Record<string, string>)));
   router.get('/agent', page(async () => agentPage()));
@@ -167,7 +196,7 @@ export function webRoutes(core: Core, options: WebOptions) {
   }));
 
   router.post('/now/mismatch', page(async (req, res, account) => {
-    await core.generation.flagMismatch(account.id, String(req.body.person_a ?? ''), String(req.body.person_b ?? ''));
+    await core.people.notSamePerson(account.id, String(req.body.person_a ?? ''), String(req.body.person_b ?? ''));
     res.redirect(303, localPath(req.body.back, '/feed'));
   }));
 
