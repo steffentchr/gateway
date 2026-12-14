@@ -1,0 +1,16 @@
+bluesky searchActors                 200 {"actors":[{"did":"did:plc:t4x2ruk2qmob2b2cx55h4v7r","handle":"annabower.bsky.social","displayName":
+bluesky getFollows                   200 {"follows":[{"did":"did:plc:iepjjgerecl5mc352dtw6km6","handle":"multipail.bsky.social","displayName"
+mastodon search mastodon.social      200 {"accounts":[{"id":"803934","username":"anna","acct":"anna@friend.camp","display_name":"Anna e só",
+mastodon search piaille.fr           200 {"accounts":[{"id":"109310679555267882","username":"anna","acct":"anna@friend.camp","display_name":"
+mastodon search reseauculture.fr     200 {"accounts":[{"id":"117287277645424323","username":"Anna","acct":"Anna@mastodon.art","display_name":
+mastodon search toot.wales           200 {"accounts":[{"id":"26176","username":"anna","acct":"anna@friend.camp","display_name":"Anna e só","
+mastodon search newsmast.social      200 {"accounts":[{"id":"112424736451169880","username":"rivertravel","acct":"rivertravel@flipboard.com",
+mastodon search skylike.social       401 {"error":"Unauthorized: token not supplied"}
+mastodon lookup                      200 {"id":"1","username":"Gargron","acct":"Gargron","display_name":"Eugen Rochko","locked":false,"bot":f
+webfinger friend.camp                200 {"subject":"acct:anna@friend.camp","aliases":["https://friend.camp/@anna","https://friend.camp/users
+lemmy.world users                    200 {"type_":"Users","comments":[],"posts":[],"communities":[],"users":[{"person":{"id":2892951,"name":"
+peertube.tv channels                 200 {"total":7,"data":[{"url":"https://tube.tchncs.de/video-channels/anna_elbe","name":"anna_elbe","host
+codeberg users                       200 {"data":[{"id":95749,"login":"0rellanna","login_name":"","source_id":0,"full_name":"","email":"0rell
+matrix user directory                401 {"errcode":"M_MISSING_TOKEN","error":"Missing access token"}
+mobilizon searchPersons              200 {"data":{"searchPersons":null},"errors":[{"code":"unauthenticated","message":"Vous devez être conne
+nostr.band profiles                  000 

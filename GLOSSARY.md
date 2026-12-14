@@ -114,6 +114,10 @@ _Avoid_: Favourite, inner circle, best friend
 A person whose every post reaches the user's feed, in every mood.
 _Avoid_: Follow, pin, subscribe
 
+**Sighting**:
+A public profile on an open network that Gateway believes is one of the user's people, where the user isn't connected to them. It belongs to a person but isn't a contact. Confirming it is a merge and "Not them" is a split, so once the user connects to them there, the new contact joins the right person.
+_Avoid_: Candidate identity, match, lead, suggestion
+
 **Merge**:
 The user's statement that two people are one human. Kept, and wins over later groupings by the LLM.
 _Avoid_: Link, match, combine

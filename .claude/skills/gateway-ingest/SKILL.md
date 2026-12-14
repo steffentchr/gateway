@@ -20,9 +20,11 @@ Turn one source (a platform download or a browsing session) into one platform's 
 
 ## Mapping rules
 
+**Which platform.** A fediverse or AT Protocol account belongs to its server's own Directory platform when there is one (Piaille, Tŵt, Newsmast, ReseauCulture.fr, W Social), otherwise to `mastodon` or `bluesky`.
+
 **Single source per run.** Each run handles one platform and one source; a second source for the same platform is its own run, and merge brings them together.
 
-**native_id.** The platform's own stable id: a post or activity id taken from the permalink or the data (`urn:li:activity:…`, a tweet id, a Facebook post id), a member or account id for people, a group or event id. Use the same id whichever source the item came from, so a post seen in a download and again while browsing merges into one item. When the data has no id at all, use `h_` plus the first 16 hex characters of the SHA-256 of `platform|section|created_at|first 200 characters of text`, which stays the same between runs.
+**native_id.** The platform's own stable id: a post or activity id taken from the permalink or the data (`urn:li:activity:…`, a tweet id, a Facebook post id), a member or account id for people, a group or event id. On open networks, people's ids are the ones Gateway's discovery uses, so a sighting confirmed earlier merges with the contact: the DID on Bluesky and the AT Protocol (`did:plc:…`, never the handle, which can change), the account address in lowercase on the fediverse (`user@server`), `user@instance` on Lemmy, the username on Codeberg. Use the same id whichever source the item came from, so a post seen in a download and again while browsing merges into one item. When the data has no id at all, use `h_` plus the first 16 hex characters of the SHA-256 of `platform|section|created_at|first 200 characters of text`, which stays the same between runs.
 
 **Permalinks.** Every post needs a `url`. Feed posts carry their real permalink; a feed post you can't find a permalink for is set aside. An own post without one gets a **fallback link**: the most specific page available (the photo or media page, else the user's profile URL) and `extensions.url_is_fallback: true`.
 

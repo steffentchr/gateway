@@ -45,3 +45,16 @@ Each subagent was told:
 - Tribal and Desenma have no URL in Rebuild.
 - MYCY and Nested list a LinkedIn company page as their URL, so their only crawled page is LinkedIn's About page.
 - Rebuild was due to open-source its directory around 15 December 2026. Once that's out, step 1 can start from the official export instead of the scraped page.
+
+## Discovery survey
+
+Which Directory platforms let anyone search people without a login (see issue #12 and `docs/adr/0003-discovery-uses-only-open-search.md`).
+
+| Path | What it is |
+| --- | --- |
+| `discovery/sweep.sh` | Probes every Directory host for its fediverse software (`/.well-known/nodeinfo`) and for Discourse or Forgejo user search: `discovery/sweep.sh ../data/directory.json out.tsv` |
+| `discovery/probe-host.sh` | The per-host probe the sweep runs |
+| `discovery/endpoints.sh` | Calls each open people-search endpoint without a login and prints status and the start of the reply |
+| `discovery/2026-12-14-hosts.tsv`, `discovery/2026-12-14-endpoints.txt` | Results from the first survey |
+
+Rerun both when the Directory is rebuilt, to see which platforms gained or lost open search. Every request is read-only and identifies itself in its User-Agent; the sweep makes at most four requests per host.
