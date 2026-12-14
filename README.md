@@ -8,16 +8,17 @@ Needs Node 24+ and PostgreSQL.
 
 ```sh
 npm install
-export DATABASE_URL=postgres://… SESSION_SECRET=… GATEWAY_USERS="$(npm run -s hash-password -- steffen 'a password')"
+export DATABASE_URL=postgres://… SESSION_SECRET=…
 npm start
 ```
 
-On start, Gateway migrates the database and loads the Directory from `data/directory.json`.
+On start, Gateway migrates the database and loads the Directory from `data/directory.json`. Anyone can sign up with an email address and a 6-digit code.
 
 | Variable | |
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL connection string |
-| `GATEWAY_USERS` | Comma-separated `username:scrypt$salt$key` entries; `npm run hash-password -- <user> <password>` prints one |
+| `RESEND_API_KEY` | Resend key for sending sign-in codes; without it, codes are printed to the server log |
+| `MAIL_FROM` | Sender address on a domain verified in Resend, e.g. `Gateway <login@example.com>`; required with `RESEND_API_KEY` |
 | `SESSION_SECRET` | Signs session cookies |
 | `INFERCOM_API_KEY` | Infercom key for generation and the core profile; without it, runs fail with a clear error |
 | `INFERCOM_MODEL` | Defaults to `gpt-oss-120b` |

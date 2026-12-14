@@ -11,7 +11,7 @@ const llm = new FakeLlm((req: LlmRequest) =>
 
 let t: TestGateway;
 beforeAll(async () => {
-  t = await startGateway({ usernames: ['steffen', 'anna', 'bo', 'cy'], llm, profileDebounceMs: 50 });
+  t = await startGateway({ llm, profileDebounceMs: 50 });
 });
 afterAll(() => t.close());
 beforeEach(() => {
@@ -106,7 +106,7 @@ describe('screens', () => {
     ];
     await mcp.call('refresh', { wait: true });
 
-    const now = await browser.get('/now');
+    const now = await browser.get('/feed');
     expect(now.html).toMatch(/data-recommendation="person:bluesky:person:did-anna"/);
     expect(now.html).toMatch(/href="https:\/\/www\.facebook\.com\/search\/top\?q=Watch%20Collectors%20DK"/);
     expect(now.html).toMatch(/unverified/);
@@ -115,10 +115,10 @@ describe('screens', () => {
     await browser.post('/now/dismiss', { recommendation_id: 'unverified:group:facebook:watch collectors dk' });
     await browser.post('/now/mismatch', { person_a: 'bluesky:person:did-anna', person_b: 'linkedin:person:u-anna' });
     await browser.post('/now/dismiss', { recommendation_id: 'person:linkedin:person:u-anna' });
-    expect((await browser.get('/now')).html).not.toMatch(/data-recommendation=/);
+    expect((await browser.get('/feed')).html).not.toMatch(/data-recommendation=/);
 
-    expect((await browser.get('/me')).html).toMatch(/collects watches|video software/);
-    await browser.post('/me', { edits: 'Prefers football' });
+    expect((await browser.get('/account')).html).toMatch(/collects watches|video software/);
+    await browser.post('/account/profile', { edits: 'Prefers football' });
     expect((await mcp.call('get_core_profile')).edits).toBe('Prefers football');
     await mcp.close();
   });

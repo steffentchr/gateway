@@ -5,7 +5,7 @@ import { signedInMcp, startGateway, type TestGateway } from './harness.ts';
 const llm = new FakeLlm();
 let t: TestGateway;
 beforeAll(async () => {
-  t = await startGateway({ usernames: ['steffen', 'anna', 'bo', 'cy', 'di', 'ed', 'fi'], llm });
+  t = await startGateway({ llm });
 });
 afterAll(() => t.close());
 beforeEach(() => llm.reply({ signals: [] }));
@@ -113,18 +113,18 @@ describe('done', () => {
 describe('now screen', () => {
   test('shows the current mood with signals, deep links and reasons, and marks done', async () => {
     const { browser, mcp } = await signedInMcp(t, 'steffen');
-    expect((await browser.get('/now')).html).toMatch(/data-empty="no-capsules"/);
+    expect((await browser.get('/feed')).html).toMatch(/data-empty="no-capsules"/);
 
     await mcp.call('push_capsule', { platform_id: 'bluesky', capsule: { feed: [post('p1')] } });
     llm.reply({ signals: [signal('p1')] });
     await browser.post('/now/refresh');
     await settle();
 
-    const page = await browser.get('/now');
+    const page = await browser.get('/feed');
     expect(page.html).toMatch(/href="https:\/\/bsky\.app\/p\/p1"/);
     expect(page.html).toMatch(/fits/);
     await browser.post('/now/done', { posts: 'bluesky:p1' });
-    expect((await browser.get('/now')).html).not.toMatch(/bsky\.app\/p\/p1/);
+    expect((await browser.get('/feed')).html).not.toMatch(/bsky\.app\/p\/p1/);
     await mcp.close();
   });
 });

@@ -7,7 +7,7 @@ const clock = () => now;
 
 let t: TestGateway;
 beforeAll(async () => {
-  t = await startGateway({ usernames: ['steffen', 'anna', 'bo', 'cy', 'di', 'ed'], now: clock });
+  t = await startGateway({ now: clock });
 });
 afterAll(() => t.close());
 

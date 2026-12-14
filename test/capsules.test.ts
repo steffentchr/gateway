@@ -3,7 +3,7 @@ import { signedInMcp, startGateway, type TestGateway } from './harness.ts';
 
 let t: TestGateway;
 beforeAll(async () => {
-  t = await startGateway({ usernames: ['steffen', 'anna', 'bo', 'cy', 'di', 'ed', 'fi'] });
+  t = await startGateway();
 });
 afterAll(() => t.close());
 
@@ -146,9 +146,9 @@ describe('connections screen', () => {
     await mcp.call('connect_platform', { platform_id: 'oase' });
     await mcp.call('push_capsule', { platform_id: 'bluesky', capsule: { feed: [post('p1', 'hello from bluesky')] } });
 
-    const page = await browser.get('/connections');
-    expect(page.html).toMatch(/data-connection="bluesky"[^>]*data-has-capsule="true"/);
-    expect(page.html).toMatch(/data-connection="oase"[^>]*data-has-capsule="false"/);
+    const page = await browser.get('/explore');
+    expect(page.html).toMatch(/data-platform="bluesky"[^>]*data-has-capsule="true"/);
+    expect(page.html).toMatch(/data-platform="oase"[^>]*data-has-capsule="false"/);
     expect((await browser.get('/connections/bluesky/capsule')).html).toMatch(/hello from bluesky/);
 
     await browser.post('/connections/bluesky/capsule/delete');

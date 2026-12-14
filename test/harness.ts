@@ -5,29 +5,43 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { ADMIN_URL } from './global-setup.ts';
 import { createGateway, type GatewayOptions } from '../src/gateway.ts';
-import { hashPassword } from '../src/auth/passwords.ts';
+import type { Mail, Mailer } from '../src/auth/mail.ts';
 
-export const PASSWORD = 'correct horse battery staple';
+// Keeps every email so tests can read the codes Gateway sends.
+export class FakeMailer implements Mailer {
+  sent: Mail[] = [];
+  async send(mail: Mail) {
+    this.sent.push(mail);
+  }
+  codeFor(email: string) {
+    const mail = this.sent.filter((m) => m.to === email).at(-1);
+    const code = mail?.text.match(/\b(\d{6})\b/)?.[1];
+    if (!code) throw new Error(`no code sent to ${email}`);
+    return code;
+  }
+}
+
+export const emailFor = (name: string) => (name.includes('@') ? name : `${name}@example.com`);
 
 export interface TestGateway {
   baseUrl: string;
   gateway: Awaited<ReturnType<typeof createGateway>>;
+  mailer: FakeMailer;
   close(): Promise<void>;
 }
 
 // Each call gets its own empty database, so test files can run in parallel.
-export async function startGateway(options: Partial<GatewayOptions> & { usernames?: string[] } = {}): Promise<TestGateway> {
+export async function startGateway(options: Partial<GatewayOptions> = {}): Promise<TestGateway> {
   const dbName = `test_${randomBytes(6).toString('hex')}`;
   const admin = postgres(ADMIN_URL, { max: 1, onnotice: () => {} });
   await admin.unsafe(`create database ${dbName}`);
   const url = new URL(ADMIN_URL);
   url.pathname = `/${dbName}`;
 
-  const usernames = options.usernames ?? ['steffen'];
-  const users = usernames.map((u) => `${u}:${hashPassword(PASSWORD)}`).join(',');
+  const mailer = new FakeMailer();
   const gateway = await createGateway({
     databaseUrl: url.toString(),
-    users,
+    mailer,
     sessionSecret: 'test-secret',
     ...options,
   });
@@ -38,6 +52,7 @@ export async function startGateway(options: Partial<GatewayOptions> & { username
   return {
     baseUrl: `http://127.0.0.1:${port}`,
     gateway,
+    mailer,
     async close() {
       await new Promise<void>((resolve) => server.close(() => resolve()));
       await gateway.close();
@@ -77,10 +92,14 @@ export class Browser {
   }
 }
 
-export async function signIn(baseUrl: string, username = 'steffen', password = PASSWORD) {
-  const browser = new Browser(baseUrl);
-  const res = await browser.post('/sign-in', { username, password });
+// Signs in through the email and code screens. New accounts skip onboarding unless asked to keep it.
+export async function signIn(t: TestGateway, name = 'steffen', options: { onboard?: boolean } = {}) {
+  const email = emailFor(name);
+  const browser = new Browser(t.baseUrl);
+  await browser.post('/sign-in/email', { email });
+  const res = await browser.post('/sign-in/code', { email, code: t.mailer.codeFor(email) });
   if (res.status !== 303) throw new Error(`sign-in failed: ${res.status}`);
+  if (res.location === '/start' && !options.onboard) await browser.post('/start/skip');
   return browser;
 }
 
@@ -114,8 +133,8 @@ export async function connectMcp(baseUrl: string, token: string) {
   };
 }
 
-export async function signedInMcp(t: TestGateway, username = 'steffen') {
-  const browser = await signIn(t.baseUrl, username);
+export async function signedInMcp(t: TestGateway, name = 'steffen') {
+  const browser = await signIn(t, name);
   const token = await createToken(browser);
   return { browser, mcp: await connectMcp(t.baseUrl, token) };
 }

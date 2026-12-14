@@ -1,43 +1,20 @@
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
-import { Browser, PASSWORD, connectMcp, createToken, signIn, signedInMcp, startGateway, type TestGateway } from './harness.ts';
+import { connectMcp, createToken, signIn, signedInMcp, startGateway, type TestGateway } from './harness.ts';
 
 let t: TestGateway;
 beforeAll(async () => {
-  t = await startGateway({ usernames: ['steffen', 'anna'] });
+  t = await startGateway();
 });
 afterAll(() => t.close());
 
-describe('sign-in', () => {
-  test('a listed user signs in and lands on the connect screen the first time', async () => {
-    const browser = new Browser(t.baseUrl);
-    const res = await browser.post('/sign-in', { username: 'steffen', password: PASSWORD });
-    expect(res.status).toBe(303);
-    expect(res.location).toBe('/connect');
-    expect((await browser.get('/connect')).status).toBe(200);
-  });
-
-  test('a wrong password or an unlisted user is refused', async () => {
-    const browser = new Browser(t.baseUrl);
-    expect((await browser.post('/sign-in', { username: 'steffen', password: 'nope' })).status).toBe(401);
-    expect((await browser.post('/sign-in', { username: 'mallory', password: PASSWORD })).status).toBe(401);
-    expect((await browser.get('/connect')).location).toBe('/sign-in');
-  });
-
-  test('signing out ends the session', async () => {
-    const browser = await signIn(t.baseUrl);
-    await browser.post('/sign-out');
-    expect((await browser.get('/connect')).location).toBe('/sign-in');
-  });
-});
-
 describe('MCP tokens', () => {
   test('a revoked token is refused', async () => {
-    const browser = await signIn(t.baseUrl);
+    const browser = await signIn(t);
     const token = await createToken(browser, 'laptop');
     const mcp = await connectMcp(t.baseUrl, token);
     await mcp.close();
 
-    const page = await browser.get('/mcp');
+    const page = await browser.get('/account');
     const id = page.html.match(/data-token-id="(\d+)"[^>]*data-token-name="laptop"/)?.[1];
     await browser.post(`/mcp/tokens/${id}/revoke`);
     await expect(connectMcp(t.baseUrl, token)).rejects.toThrow();
@@ -95,7 +72,7 @@ describe('connections', () => {
     const { browser, mcp } = await signedInMcp(t, 'anna');
     await mcp.call('connect_platform', { platform_id: 'oase' });
     expect((await mcp.call('list_connections')).connections.map((c: any) => c.platform_id)).toEqual(['oase']);
-    expect((await browser.get('/connect?query=oase')).html).toMatch(/data-platform="oase"[^>]*data-connected="true"/);
+    expect((await browser.get('/explore/directory?query=oase')).html).toMatch(/data-platform="oase"[^>]*data-connected="true"/);
 
     await browser.post('/connect/oase/disconnect');
     expect((await mcp.call('list_connections')).connections).toEqual([]);

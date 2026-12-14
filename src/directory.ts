@@ -79,6 +79,8 @@ export interface PlatformQuery {
   tier?: 'global' | 'european';
   country?: string;
   category?: string;
+  // Any of these categories.
+  categories?: string[];
   includeHidden?: boolean;
   limit?: number;
   offset?: number;
@@ -99,7 +101,8 @@ export class Directory {
       ${q.query ? sql`and name ilike ${'%' + q.query + '%'}` : sql``}
       ${q.tier ? sql`and tier = ${q.tier}` : sql``}
       ${q.country ? sql`and country = ${q.country}` : sql``}
-      ${q.category ? sql`and ${q.category} = any(categories)` : sql``}`;
+      ${q.category ? sql`and ${q.category} = any(categories)` : sql``}
+      ${q.categories?.length ? sql`and categories && ${q.categories}::text[]` : sql``}`;
     const [{ total }] = await sql`select count(*)::int as total from platforms ${where}`;
     const platforms = await sql<Platform[]>`
       select id, name, url, country, categories, tier, directory_description, card, hidden

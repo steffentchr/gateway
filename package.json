@@ -9,7 +9,6 @@
     "start": "node src/main.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "hash-password": "node scripts/hash-password.ts",
     "check:infercom": "node scripts/check-infercom.ts"
   },
   "repository": {

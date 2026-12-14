@@ -1,5 +1,6 @@
 import type { Sql } from './db/db.ts';
 import { Accounts, type Account } from './auth/accounts.ts';
+import type { Mailer } from './auth/mail.ts';
 import { Capsules } from './capsules.ts';
 import { Connections } from './connections.ts';
 import { Directory } from './directory.ts';
@@ -10,7 +11,7 @@ import { Generation } from './generation/service.ts';
 import { CoreProfiles } from './core-profiles.ts';
 
 export interface CoreOptions {
-  users: string;
+  mailer: Mailer;
   now?: () => Date;
   llm: Llm;
   budgetTokens?: number;
@@ -23,7 +24,7 @@ export function createCore(sql: Sql, options: CoreOptions) {
   const tokens = new McpTokens(sql);
   const now = options.now ?? (() => new Date());
   const moods = new Moods(sql, now);
-  const accounts = new Accounts(sql, options.users, async (account: Account) => {
+  const accounts = new Accounts(sql, options.mailer, now, async (account: Account) => {
     await moods.createDefault(account.id);
   });
   let coreProfiles: CoreProfiles;
