@@ -6,7 +6,7 @@ import { capsuleJsonSchema, type Capsule } from '../capsules.ts';
 import type { Core } from '../core.ts';
 import { GatewayError } from '../errors.ts';
 import { DAYS } from '../moods.ts';
-import { presentConnection, presentMood, presentPerson, presentPlatform, presentPlatformCard, presentResults } from '../present.ts';
+import { presentConnection, presentMood, presentNudge, presentPerson, presentPlatform, presentPlatformCard, presentResults } from '../present.ts';
 
 type Handler<S extends ZodRawShape> = (args: z.infer<z.ZodObject<S>>) => Promise<unknown>;
 
@@ -245,6 +245,44 @@ export function buildMcpServer(core: Core, accountId: number) {
       await core.people.neverMissAuthor(accountId, { ref: a.ref, name: a.name, platformId: a.ref.split(':')[0], profileUrl: a.profile_url });
     },
   );
+
+  addTool(server, 'list_nudges', "Open nudges: things the agent prepared for the user to do themselves, with a draft and a link. Gateway never sends anything.", {}, async () => ({
+    nudges: (await core.agent.openNudges(accountId)).map(presentNudge),
+  }));
+
+  addTool(server, 'mark_nudge_done', 'The user did it.', { nudge_id: z.number().int() }, async (a) => {
+    await core.agent.markDone(accountId, a.nudge_id);
+  });
+
+  addTool(server, 'put_off_nudge', 'Not now: the nudge goes away, and the same one is not proposed again for 7 days.', { nudge_id: z.number().int() }, async (a) => {
+    await core.agent.putOff(accountId, a.nudge_id);
+  });
+
+  addTool(
+    server,
+    'nudge_from_signal',
+    "Let the agent handle a signal: it drafts a nudge for the signal's posts.",
+    { posts: z.array(z.object({ platform_id: z.string(), native_id: z.string() })).min(1) },
+    async (a) => {
+      await core.agent.handle(accountId, a.posts);
+    },
+  );
+
+  addTool(server, 'list_wishes', "The user's wishes. Active ones shape every mood; proposed ones are the agent's ideas, waiting for a tick.", {}, async () => ({
+    wishes: (await core.agent.wishes(accountId)).map((w) => ({ id: w.id, text: w.text, platform_id: w.platformId, active: w.active, proposed: w.proposed })),
+  }));
+
+  addTool(server, 'add_wish', 'Add a wish in the user\'s words; it is active at once.', { text: z.string() }, async (a) => {
+    await core.agent.addWish(accountId, a.text);
+  });
+
+  addTool(server, 'set_wish', 'Tick or untick a wish.', { wish_id: z.number().int(), active: z.boolean() }, async (a) => {
+    await core.agent.setWish(accountId, a.wish_id, a.active);
+  });
+
+  addTool(server, 'remove_wish', 'Remove a wish.', { wish_id: z.number().int() }, async (a) => {
+    await core.agent.removeWish(accountId, a.wish_id);
+  });
 
   addTool(server, 'get_core_profile', "Who the user is across platforms: the LLM's text from their capsules, plus the user's own edits, which win where they disagree.", {}, async () => {
     const coreProfile = await core.coreProfiles.get(accountId);

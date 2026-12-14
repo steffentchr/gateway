@@ -29,17 +29,29 @@ function localPath(value: unknown, fallback: string) {
   return path.startsWith('/') && !path.startsWith('//') ? path : fallback;
 }
 
+// Post refs from a form, "platform:native_id", one field per post.
+function postRefs(value: unknown) {
+  return [value ?? []]
+    .flat()
+    .map(String)
+    .filter((r) => r.includes(':'))
+    .map((r) => {
+      const at = r.indexOf(':');
+      return { platform_id: r.slice(0, at), native_id: r.slice(at + 1) };
+    });
+}
+
 type Handler = (req: Request, res: Response, account: Account) => Promise<PageResult | void>;
 
 export function webRoutes(core: Core, options: WebOptions) {
   const router = Router();
   router.use(express.urlencoded({ extended: false }));
 
-  const render = (res: Response, page: PageResult, signedIn: boolean, status = 200) =>
+  const render = (res: Response, page: PageResult, signedIn: boolean, status = 200, agentBadge = 0) =>
     res
       .status(status)
       .type('html')
-      .send(layout(page.title, page.body, { signedIn, tab: page.tab, foot: page.foot, back: page.back }).value);
+      .send(layout(page.title, page.body, { signedIn, tab: page.tab, foot: page.foot, back: page.back, agentBadge }).value);
 
   const errorPage = (message: string): PageResult => ({ title: 'Error', body: html`<p class="error">${message}</p>`, back: '/feed' });
 
@@ -53,7 +65,7 @@ export function webRoutes(core: Core, options: WebOptions) {
     if (!account) return res.redirect(303, '/');
     try {
       const result = await handler(req, res, account);
-      if (result && !res.headersSent) render(res, result, true);
+      if (result && !res.headersSent) render(res, result, true, 200, await core.agent.newCount(account.id));
     } catch (err) {
       if (!(err instanceof GatewayError)) return next(err);
       render(res, errorPage(err.message), true, err instanceof NotFoundError ? 404 : 400);
@@ -170,7 +182,37 @@ export function webRoutes(core: Core, options: WebOptions) {
   }));
   router.get('/explore', page(async (req, _res, account) => explorePage(core, account, req.query as Record<string, string>)));
   router.get('/explore/directory', page(async (req, _res, account) => directoryPage(core, account, req.query as Record<string, string>)));
-  router.get('/agent', page(async () => agentPage()));
+  router.get('/agent', page(async (_req, _res, account) => agentPage(core, account)));
+
+  router.post('/agent/handle', page(async (req, res, account) => {
+    await core.agent.handle(account.id, postRefs(req.body.posts));
+    res.redirect(303, '/agent');
+  }));
+
+  router.post('/agent/nudges/:id/done', page(async (req, res, account) => {
+    await core.agent.markDone(account.id, Number(req.params.id));
+    res.redirect(303, '/agent');
+  }));
+
+  router.post('/agent/nudges/:id/put-off', page(async (req, res, account) => {
+    await core.agent.putOff(account.id, Number(req.params.id));
+    res.redirect(303, '/agent');
+  }));
+
+  router.post('/agent/wishes', page(async (req, res, account) => {
+    await core.agent.addWish(account.id, String(req.body.text ?? ''));
+    res.redirect(303, '/agent');
+  }));
+
+  router.post('/agent/wishes/:id', page(async (req, res, account) => {
+    await core.agent.setWish(account.id, Number(req.params.id), req.body.active === '1');
+    res.redirect(303, '/agent');
+  }));
+
+  router.post('/agent/wishes/:id/remove', page(async (req, res, account) => {
+    await core.agent.removeWish(account.id, Number(req.params.id));
+    res.redirect(303, '/agent');
+  }));
 
   router.post('/now/refresh', page(async (req, res, account) => {
     await core.generation.refresh(account.id);
@@ -178,15 +220,7 @@ export function webRoutes(core: Core, options: WebOptions) {
   }));
 
   router.post('/now/done', page(async (req, res, account) => {
-    const posts = [req.body.posts ?? []]
-      .flat()
-      .map(String)
-      .filter((r) => r.includes(':'))
-      .map((r) => {
-        const at = r.indexOf(':');
-        return { platform_id: r.slice(0, at), native_id: r.slice(at + 1) };
-      });
-    await core.generation.markDone(account.id, posts);
+    await core.generation.markDone(account.id, postRefs(req.body.posts));
     res.redirect(303, localPath(req.body.back, '/feed'));
   }));
 

@@ -1,3 +1,4 @@
+import type { StoredNudge } from './agent.ts';
 import type { Connection } from './connections.ts';
 import type { Platform } from './directory.ts';
 import type { Results } from './generation/service.ts';
@@ -57,5 +58,19 @@ export function presentPerson(p: Person) {
     close_friend: p.closeFriend,
     never_miss: p.neverMiss,
     contacts: p.contacts.map((c) => ({ ref: c.ref, kind: c.kind, name: c.name, platform_id: c.platformId, profile_url: c.profileUrl })),
+  };
+}
+
+export function presentNudge(n: StoredNudge) {
+  return {
+    id: n.id,
+    title: n.title,
+    draft: n.draft,
+    reason: n.reason,
+    link: n.link,
+    people: n.people,
+    mood: n.mood,
+    new: n.status === 'new',
+    created_at: n.createdAt.toISOString(),
   };
 }

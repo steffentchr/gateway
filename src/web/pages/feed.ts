@@ -54,6 +54,9 @@ function signalCard(s: Signal, platformNames: Map<string, string>, compact: bool
       ${s.posts.map((p) => html`<input type="hidden" name="posts" value="${p.platform_id}:${p.native_id}">`)}<button class="btn-sm">Done</button>
     </form>
     ${neverMissButton(s, byRef)}
+    <form class="inline" method="post" action="/agent/handle">
+      ${s.posts.map((p) => html`<input type="hidden" name="posts" value="${p.platform_id}:${p.native_id}">`)}<button class="btn-sm">Let my agent handle this</button>
+    </form>
   </div>
 </div>`;
 }

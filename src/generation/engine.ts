@@ -33,6 +33,31 @@ export interface GenerationInput {
   closeFriends?: PersonRefs[];
   neverMiss?: PersonRefs[];
   now?: Date;
+  // Active wishes, in the user's words.
+  wishes?: string[];
+  openNudgeTitles?: string[];
+  // Fingerprints and titles of nudges the user put off recently; they aren't proposed again.
+  putOffNudges?: Set<string>;
+  putOffTitles?: string[];
+}
+
+export interface Nudge {
+  fingerprint: string;
+  title: string;
+  draft: string;
+  reason: string;
+  link: string | null;
+  people: { ref: string; name: string }[];
+}
+
+export interface WishProposal {
+  text: string;
+  platform_id: string | null;
+}
+
+// Two proposals of the same nudge have the same title and people.
+export function nudgeFingerprint(title: string, people: string[]) {
+  return `${title.trim().toLowerCase().replace(/\s+/g, ' ')}|${[...people].sort().join(',')}`;
 }
 
 export interface PersonRefs {
@@ -85,6 +110,8 @@ export interface Recommendation {
 export interface GenerationResult {
   summary: string | null;
   signals: Signal[];
+  nudges: Nudge[];
+  wishes: WishProposal[];
   recommendations: Recommendation[];
 }
 
@@ -112,6 +139,18 @@ const replySchema = z.object({
       }),
     )
     .default([]),
+  nudges: z
+    .array(
+      z.object({
+        title: z.string(),
+        draft: z.string(),
+        reason: z.string().default(''),
+        people: z.array(z.string()).default([]),
+        post: z.string().optional(),
+      }),
+    )
+    .default([]),
+  wishes: z.array(z.object({ text: z.string(), platform_id: z.string().optional() })).default([]),
 });
 
 type Reply = z.infer<typeof replySchema>;
@@ -124,7 +163,9 @@ Reply with one JSON object and nothing else:
  "signals": [{"kind": "post" | "digest", "type": "post" | "event" | "article" | "activity" | "listing" | "conversation" | "needs_help", "title": string, "summary"?: string, "reason": string, "posts": [string]}],
  "recommendations": [{"kind": "person" | "group" | "platform", "reason": string,
    "target"?: string, "matched_from"?: string, "platform_id"?: string,
-   "unverified"?: {"platform_id": string, "name": string}}]}
+   "unverified"?: {"platform_id": string, "name": string}}],
+ "nudges": [{"title": string, "draft": string, "reason": string, "people": [string], "post"?: string}],
+ "wishes": [{"text": string, "platform_id"?: string}]}
 
 Summary: two or three plain sentences on what is going on in the user's social world for this mood, like a friend catching them up.
 
@@ -138,7 +179,11 @@ Recommendations: people, groups and platforms the user should connect to or join
 - A platform: "platform_id" from the list of platforms the user hasn't connected.
 - A group, or a person who is not in the capsules: leave out "target" and give "unverified" with a platform id from the Directory and their name. Never recommend a group the user is already in. Use this sparingly and only when you are fairly sure they exist.
 
-For both: "reason" is one short sentence on why this mood should show it. Order by how much it matters to this mood and leave out what doesn't fit. Empty lists are fine.`;
+Nudges: things the user could do themselves, prepared for them, such as "Invite Anna to lunch" or "Tell Julia you'll walk Luna". Give a short title, a ready-to-send draft message in the user's voice and language, the ids of the people involved, and the post it answers if there is one. Gateway never sends anything; the user does. Propose only a few, only when worth it, and never one that is already open or was put off.
+
+Wishes: things the user might want in their social life that their capsules suggest, such as "A language partner to practise Spanish in person, weekly", each with a Directory platform id that could help. Propose at most two, and none the user already has.
+
+For signals and recommendations: "reason" is one short sentence on why this mood should show it. Order by how much it matters to this mood and leave out what doesn't fit. Empty lists are fine.`;
 
 export const ref = (platformId: string, nativeId: string) => `${platformId}:${nativeId}`;
 const personRef = (platformId: string, nativeId: string) => `${platformId}:person:${nativeId}`;
@@ -230,6 +275,9 @@ export function buildPrompt(input: GenerationInput) {
       ? ['', 'Close friends (people the user is closest to):', ...input.closeFriends.map((p) => `- ${p.name}: ${p.refs.join(', ')}`)]
       : []),
     ...(input.prioritiseCloseFriends ? ['', 'This mood puts close friends first: show what they share before anything else.'] : []),
+    ...(input.wishes?.length ? ['', 'Wishes the user has (keep them in mind):', ...input.wishes.map((w) => `- ${w}`)] : []),
+    ...(input.openNudgeTitles?.length ? ['', 'Nudges already open:', ...input.openNudgeTitles.map((n) => `- ${n}`)] : []),
+    ...(input.putOffTitles?.length ? ['', 'Nudges the user put off recently (never propose again):', ...input.putOffTitles.map((n) => `- ${n}`)] : []),
     ...(input.splits?.length ? ['', 'Not the same person (never match these):', ...input.splits.map(([a, b]) => `- ${a} and ${b}`)] : []),
   ].join('\n');
 
@@ -398,10 +446,47 @@ function neverMissed(input: GenerationInput, reply: Reply): Signal[] {
   return added.sort((a, b) => b.posts[0].created_at.localeCompare(a.posts[0].created_at));
 }
 
+function nudgesFrom(reply: Reply, input: GenerationInput, people: Map<string, KnownPerson>, candidates: Map<string, Candidate>): Nudge[] {
+  const out = new Map<string, Nudge>();
+  for (const n of reply.nudges) {
+    const title = n.title.trim();
+    const draft = n.draft.trim();
+    if (!title || !draft) continue;
+    const known = [...new Set(n.people)].filter((r) => people.has(r));
+    const fingerprint = nudgeFingerprint(title, known);
+    if (input.putOffNudges?.has(fingerprint) || out.has(fingerprint)) continue;
+    const post = n.post ? candidates.get(n.post) : undefined;
+    const link = post?.post.url ?? known.map((r) => people.get(r)!.person.profile_url).find(Boolean) ?? null;
+    out.set(fingerprint, {
+      fingerprint,
+      title,
+      draft,
+      reason: n.reason.trim(),
+      link,
+      people: known.map((r) => ({ ref: r, name: people.get(r)!.person.display_name })),
+    });
+  }
+  return [...out.values()];
+}
+
+function wishesFrom(reply: Reply, input: GenerationInput): WishProposal[] {
+  const platforms = new Set((input.allPlatforms ?? input.platforms ?? []).map((p) => p.id));
+  const existing = new Set((input.wishes ?? []).map((w) => w.trim().toLowerCase()));
+  return reply.wishes
+    .map((w) => ({ text: w.text.trim(), platform_id: w.platform_id && platforms.has(w.platform_id) ? w.platform_id : null }))
+    .filter((w) => w.text && !existing.has(w.text.toLowerCase()));
+}
+
 export async function generate(input: GenerationInput, llm: Llm): Promise<GenerationResult> {
   const { prompt, candidates, people } = buildPrompt(input);
   const reply = await ask(llm, prompt);
   const signals = [...signalsFrom(reply, candidates), ...neverMissed(input, reply)];
   const summary = reply.summary?.trim() || signals.find((s) => s.kind === 'digest' && s.summary)?.summary || null;
-  return { summary, signals, recommendations: recommendationsFrom(reply, input, people) };
+  return {
+    summary,
+    signals,
+    recommendations: recommendationsFrom(reply, input, people),
+    nudges: nudgesFrom(reply, input, people, candidates),
+    wishes: wishesFrom(reply, input),
+  };
 }

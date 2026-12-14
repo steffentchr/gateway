@@ -10,6 +10,7 @@ import type { Llm } from './generation/llm.ts';
 import { Generation } from './generation/service.ts';
 import { CoreProfiles } from './core-profiles.ts';
 import { People } from './people/people.ts';
+import { Agent } from './agent.ts';
 
 export interface CoreOptions {
   mailer: Mailer;
@@ -40,12 +41,13 @@ export function createCore(sql: Sql, options: CoreOptions) {
   const capsules = new Capsules(sql, directory, connections, capsulesChanged);
   coreProfiles = new CoreProfiles({ sql, llm: options.llm, capsules, debounceMs: options.profileDebounceMs ?? 5_000 });
   people = new People({ sql, llm: options.llm, capsules, debounceMs: options.profileDebounceMs ?? 5_000 });
+  const agent = new Agent({ sql, llm: options.llm, capsules, now });
   const generation = new Generation({
-    sql, llm: options.llm, capsules, moods, directory, connections, coreProfiles, people, now, budgetTokens: options.budgetTokens ?? 30_000,
+    sql, llm: options.llm, capsules, moods, directory, connections, coreProfiles, people, agent, now, budgetTokens: options.budgetTokens ?? 30_000,
   });
   moods.onSaved(async (accountId, moodId) => void generation.trigger(accountId, moodId));
   moods.onBecameCurrent((accountId, moodId) => generation.whenBecameCurrent(accountId, moodId));
-  return { sql, now, accounts, directory, connections, tokens, capsules, moods, coreProfiles, people, generation };
+  return { sql, now, accounts, directory, connections, tokens, capsules, moods, coreProfiles, people, agent, generation };
 }
 
 export type Core = ReturnType<typeof createCore>;

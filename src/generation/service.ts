@@ -2,6 +2,7 @@ import type { Capsules } from '../capsules.ts';
 import type { Connections } from '../connections.ts';
 import type { Directory, Platform } from '../directory.ts';
 import type { CoreProfiles } from '../core-profiles.ts';
+import type { Agent } from '../agent.ts';
 import type { People } from '../people/people.ts';
 import type { Sql } from '../db/db.ts';
 import { GatewayError } from '../errors.ts';
@@ -39,6 +40,7 @@ export class Generation {
   private readonly connections: Connections;
   private readonly coreProfiles: CoreProfiles;
   private readonly people: People;
+  private readonly agent: Agent;
   private readonly now: () => Date;
   private readonly budgetTokens: number;
   // One run at a time per mood; a new request waits for the one in flight.
@@ -53,6 +55,7 @@ export class Generation {
     connections: Connections;
     coreProfiles: CoreProfiles;
     people: People;
+    agent: Agent;
     now: () => Date;
     budgetTokens: number;
   }) {
@@ -60,6 +63,7 @@ export class Generation {
     this.connections = deps.connections;
     this.coreProfiles = deps.coreProfiles;
     this.people = deps.people;
+    this.agent = deps.agent;
     this.sql = deps.sql;
     this.llm = deps.llm;
     this.capsules = deps.capsules;
@@ -179,6 +183,7 @@ export class Generation {
           splits: await this.people.splits(accountId),
           prioritiseCloseFriends: mood.prioritiseCloseFriends,
           ...(await this.people.rules(accountId)),
+          ...(await this.agent.forGeneration(accountId)),
           now: startedAt,
         },
         this.llm,
@@ -187,6 +192,7 @@ export class Generation {
         insert into result_sets (account_id, mood_id, status, summary, signals, recommendations, capsules_as_of, started_at)
         values (${accountId}, ${moodId}, 'ok', ${result.summary}, ${this.sql.json(result.signals as any)}, ${this.sql.json(result.recommendations as any)},
           ${account.capsulesChangedAt}, ${startedAt})`;
+      await this.agent.storeFromRun(accountId, moodId, result.nudges, result.wishes);
     } catch (err) {
       const message = err instanceof GatewayError ? err.message : `Generation failed: ${(err as Error).message}`;
       if (!(err instanceof GatewayError)) console.error('generation', err);
