@@ -37,5 +37,6 @@ export async function capsulePage(core: Core, account: Account, platformId: stri
 <h1>${platform.name} capsule</h1>
 <p class="muted">Pushed ${capsule.pushed_at} · ${counts}</p>
 ${capsule.identity ? html`<p><strong>${capsule.identity.display_name}</strong> (${capsule.identity.username})</p>` : ''}
+<form method="post" action="/connections/${platform.id}/capsule/delete"><button>Delete capsule</button></form>
 <pre>${JSON.stringify(capsule, null, 2)}</pre>`;
 }

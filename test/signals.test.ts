@@ -128,3 +128,21 @@ describe('now screen', () => {
     await mcp.close();
   });
 });
+
+describe('connections and staleness', () => {
+  test('connecting or disconnecting a platform marks results stale', async () => {
+    const { mcp } = await signedInMcp(t, 'anna');
+    await mcp.call('push_capsule', { platform_id: 'bluesky', capsule: { feed: [post('s1')] } });
+    await mcp.call('refresh', { wait: true });
+    expect((await mcp.call('get_results')).stale).toBe(false);
+
+    await mcp.call('disconnect_platform', { platform_id: 'bluesky' });
+    expect((await mcp.call('get_results')).stale).toBe(true);
+
+    await mcp.call('connect_platform', { platform_id: 'bluesky' });
+    await mcp.call('refresh', { wait: true });
+    await mcp.call('connect_platform', { platform_id: 'oase' });
+    expect((await mcp.call('get_results')).stale).toBe(true);
+    await mcp.close();
+  });
+});

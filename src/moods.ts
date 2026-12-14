@@ -40,7 +40,8 @@ export function isValidTimeZone(tz: string) {
   }
 }
 
-// The wall-clock day and time in a time zone, as "YYYY-MM-DD", "HH:MM" and a weekday.
+// Windows are wall-clock times, so they are compared as local date and time strings;
+// that holds across daylight saving changes without any offset arithmetic.
 export function localTime(at: Date, timeZone: string) {
   const parts = Object.fromEntries(
     new Intl.DateTimeFormat('en-GB', {
@@ -107,16 +108,16 @@ export class Moods {
     return mood;
   }
 
-  async update(accountId: number, moodId: number, input: { name?: string; prompt?: string; windows?: unknown }): Promise<{ mood: Mood; promptChanged: boolean }> {
+  async update(accountId: number, moodId: number, input: { name?: string; prompt?: string; windows?: unknown }): Promise<Mood> {
     const existing = await this.get(accountId, moodId);
     const fields = this.validate({ name: input.name ?? existing.name, prompt: input.prompt ?? existing.prompt });
     const windows = input.windows === undefined ? existing.windows : await this.validateWindows(accountId, moodId, input.windows);
     const [mood] = await this.sql<Mood[]>`
       update moods set name = ${fields.name}, prompt = ${fields.prompt}, windows = ${this.sql.json(windows as any)}
       where id = ${moodId} returning id, name, prompt, windows`;
-    const promptChanged = fields.name !== existing.name || fields.prompt !== existing.prompt;
-    if (promptChanged) for (const listener of this.saved) await listener(accountId, mood.id);
-    return { mood, promptChanged };
+    const nameOrPromptChanged = fields.name !== existing.name || fields.prompt !== existing.prompt;
+    if (nameOrPromptChanged) for (const listener of this.saved) await listener(accountId, mood.id);
+    return mood;
   }
 
   async delete(accountId: number, moodId: number) {

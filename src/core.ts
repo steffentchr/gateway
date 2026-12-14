@@ -7,7 +7,7 @@ import { McpTokens } from './mcp/tokens.ts';
 import { Moods } from './moods.ts';
 import type { Llm } from './generation/llm.ts';
 import { Generation } from './generation/service.ts';
-import { CoreProfiles } from './profiles.ts';
+import { CoreProfiles } from './core-profiles.ts';
 
 export interface CoreOptions {
   users: string;
@@ -20,25 +20,27 @@ export interface CoreOptions {
 // Everything the web UI and the MCP tools share. Neither front door holds logic the other lacks.
 export function createCore(sql: Sql, options: CoreOptions) {
   const directory = new Directory(sql);
-  const connections = new Connections(sql, directory);
   const tokens = new McpTokens(sql);
   const now = options.now ?? (() => new Date());
   const moods = new Moods(sql, now);
   const accounts = new Accounts(sql, options.users, async (account: Account) => {
     await moods.createDefault(account.id);
   });
-  let profiles: CoreProfiles;
-  const capsules = new Capsules(sql, directory, connections, async (accountId) => {
+  let coreProfiles: CoreProfiles;
+  // What feeds the moods changed: a capsule was written or deleted, or a platform connected or disconnected.
+  const capsulesChanged = async (accountId: number) => {
     await sql`update accounts set capsules_changed_at = clock_timestamp() where id = ${accountId}`;
-    profiles.schedule(accountId);
-  });
-  profiles = new CoreProfiles({ sql, llm: options.llm, capsules, debounceMs: options.profileDebounceMs ?? 5_000 });
+    coreProfiles.schedule(accountId);
+  };
+  const connections = new Connections(sql, directory, capsulesChanged);
+  const capsules = new Capsules(sql, directory, connections, capsulesChanged);
+  coreProfiles = new CoreProfiles({ sql, llm: options.llm, capsules, debounceMs: options.profileDebounceMs ?? 5_000 });
   const generation = new Generation({
-    sql, llm: options.llm, capsules, moods, directory, connections, profiles, now, budgetTokens: options.budgetTokens ?? 30_000,
+    sql, llm: options.llm, capsules, moods, directory, connections, coreProfiles, now, budgetTokens: options.budgetTokens ?? 30_000,
   });
   moods.onSaved(async (accountId, moodId) => void generation.trigger(accountId, moodId));
   moods.onBecameCurrent((accountId, moodId) => generation.whenBecameCurrent(accountId, moodId));
-  return { sql, now, accounts, directory, connections, tokens, capsules, moods, profiles, generation };
+  return { sql, now, accounts, directory, connections, tokens, capsules, moods, coreProfiles, generation };
 }
 
 export type Core = ReturnType<typeof createCore>;

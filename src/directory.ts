@@ -2,8 +2,6 @@ import { readFile } from 'node:fs/promises';
 import type { Sql } from './db/db.ts';
 import { NotFoundError } from './errors.ts';
 
-export const CAPSULE_SECTIONS = ['identity', 'posts', 'feed', 'groups', 'events', 'contacts'] as const;
-
 export interface PlatformCard {
   summary: string;
   audience: string;

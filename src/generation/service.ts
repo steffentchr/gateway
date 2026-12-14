@@ -1,7 +1,7 @@
 import type { Capsules } from '../capsules.ts';
 import type { Connections } from '../connections.ts';
 import type { Directory, Platform } from '../directory.ts';
-import type { CoreProfiles } from '../profiles.ts';
+import type { CoreProfiles } from '../core-profiles.ts';
 import type { Sql } from '../db/db.ts';
 import { GatewayError } from '../errors.ts';
 import type { Mood, Moods } from '../moods.ts';
@@ -42,7 +42,7 @@ export class Generation {
   private readonly moods: Moods;
   private readonly directory: Directory;
   private readonly connections: Connections;
-  private readonly profiles: CoreProfiles;
+  private readonly coreProfiles: CoreProfiles;
   private readonly now: () => Date;
   private readonly budgetTokens: number;
   // One run at a time per mood; a new request waits for the one in flight.
@@ -55,13 +55,13 @@ export class Generation {
     moods: Moods;
     directory: Directory;
     connections: Connections;
-    profiles: CoreProfiles;
+    coreProfiles: CoreProfiles;
     now: () => Date;
     budgetTokens: number;
   }) {
     this.directory = deps.directory;
     this.connections = deps.connections;
-    this.profiles = deps.profiles;
+    this.coreProfiles = deps.coreProfiles;
     this.sql = deps.sql;
     this.llm = deps.llm;
     this.capsules = deps.capsules;
@@ -70,7 +70,6 @@ export class Generation {
     this.budgetTokens = deps.budgetTokens;
   }
 
-  // Starts a run in the background and returns a promise for it.
   trigger(accountId: number, moodId: number): Promise<void> {
     const previous = this.runs.get(moodId) ?? Promise.resolve();
     const run = previous.then(() => this.run(accountId, moodId));
@@ -170,7 +169,7 @@ export class Generation {
     try {
       const connected = new Set((await this.connections.list(accountId)).map((c) => c.platformId));
       const { platforms: all } = await this.directory.list({ includeHidden: true, limit: 10_000 });
-      const profile = await this.profiles.get(accountId);
+      const coreProfile = await this.coreProfiles.get(accountId);
       const result = await generate(
         {
           mood,
@@ -179,7 +178,7 @@ export class Generation {
           budgetTokens: this.budgetTokens,
           platforms: all.filter((p) => !p.hidden && !connected.has(p.id)).map(brief),
           allPlatforms: all.map(brief),
-          coreProfile: profile.generated || profile.edits ? profile : null,
+          coreProfile: coreProfile.generated || coreProfile.edits ? coreProfile : null,
           dismissed: await this.dismissed(moodId),
           mismatches: await this.mismatches(accountId),
         },

@@ -22,7 +22,12 @@ export function presentPlatformCard(p: Platform) {
 }
 
 export function presentConnection(c: Connection) {
-  return { platform_id: c.platformId, connected_at: c.connectedAt.toISOString() };
+  return {
+    platform_id: c.platformId,
+    connected_at: c.connectedAt.toISOString(),
+    has_capsule: c.pushedAt !== null,
+    pushed_at: c.pushedAt?.toISOString() ?? null,
+  };
 }
 
 export function presentResults(r: Results) {

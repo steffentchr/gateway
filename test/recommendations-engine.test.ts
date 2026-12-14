@@ -80,12 +80,19 @@ describe('person recommendations', () => {
 });
 
 describe('group recommendations', () => {
-  test('a group seen in the feed is recommended with a link to a post from it; groups the user is in are dropped', async () => {
+  test('groups from the capsules are never recommended: the ones listed are groups the user is in, and feed-only ids have no name', async () => {
     const { recommendations } = await generate(input(), reply(
       { kind: 'group', target: 'bluesky:group:g-watch', reason: 'Watch talk' },
       { kind: 'group', target: 'linkedin:group:g-mine', reason: 'already in it' },
     ));
-    expect(recommendations.map((r) => [r.platform_id, r.url])).toEqual([['bluesky', 'https://bsky.app/p/b2']]);
+    expect(recommendations).toEqual([]);
+  });
+});
+
+describe('contacts', () => {
+  test('a contact can be recommended to reach out to, flagged as already connected', async () => {
+    const { recommendations } = await generate(input(), reply({ kind: 'person', target: 'linkedin:person:u-anna', reason: 'Catch up' }));
+    expect(recommendations).toMatchObject([{ kind: 'person', name: 'Anna Berg', already_connected: true }]);
   });
 });
 

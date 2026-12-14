@@ -28,6 +28,7 @@ function recommendationCard(r: Recommendation, platformNames: Map<string, string
     ${r.url ? html`<a href="${r.url}" rel="noopener"><strong>${r.name}</strong></a>` : html`<strong>${r.name}</strong>`}
     ${r.kind === 'platform' ? '' : html`<span class="muted">on ${where}</span>`}
     ${r.verified ? '' : html`<span class="tag" title="From the model's own knowledge; the link is a search">unverified</span>`}
+    ${r.already_connected ? html`<span class="tag" title="You're connected already; this is someone to reach out to">already connected</span>` : ''}
     <span class="row" style="margin-left:auto">
       ${r.ref && r.matched_from
         ? html`<form class="inline" method="post" action="/now/mismatch"><input type="hidden" name="person_a" value="${r.ref}"><input type="hidden" name="person_b" value="${r.matched_from.ref}"><button>Not the same person</button></form>`

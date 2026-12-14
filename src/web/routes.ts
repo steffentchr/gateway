@@ -34,7 +34,6 @@ export function webRoutes(core: Core, options: WebOptions) {
   const send = (res: Response, title: string, body: Html, status = 200) =>
     res.status(status).type('html').send(layout(title, body, { signedIn: true }).value);
 
-  // Wraps a signed-in page: resolves the account and turns GatewayErrors into a readable page.
   const page = (title: string, handler: Page) => async (req: Request, res: Response, next: NextFunction) => {
     const accountId = readSession(req.cookies?.[SESSION_COOKIE], options.sessionSecret);
     const account = accountId ? await core.accounts.find(accountId) : null;
@@ -107,7 +106,7 @@ export function webRoutes(core: Core, options: WebOptions) {
   router.get('/me', page('Core profile', async (_req, _res, account) => mePage(core, account)));
 
   router.post('/me', page('Core profile', async (req, res, account) => {
-    await core.profiles.edit(account.id, String(req.body.edits ?? ''));
+    await core.coreProfiles.edit(account.id, String(req.body.edits ?? ''));
     res.redirect(303, '/me');
   }));
 
@@ -128,6 +127,11 @@ export function webRoutes(core: Core, options: WebOptions) {
   router.get('/connections', page('Connections', async (_req, _res, account) => connectionsPage(core, account)));
 
   router.get('/connections/:id/capsule', page('Capsule', async (req, _res, account) => capsulePage(core, account, String(req.params.id))));
+
+  router.post('/connections/:id/capsule/delete', page('Connections', async (req, res, account) => {
+    await core.capsules.delete(account.id, String(req.params.id));
+    res.redirect(303, '/connections');
+  }));
 
   router.post('/connections/:id/disconnect', page('Connections', async (req, res, account) => {
     const platformId = String(req.params.id);

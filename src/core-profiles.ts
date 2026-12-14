@@ -15,7 +15,7 @@ Reply with one JSON object and nothing else: {"profile": string}`;
 
 const CHAR_BUDGET = 24_000;
 
-// The LLM rewrites the profile after capsules change. Pushes come in bursts, so a
+// The LLM rewrites the core profile after capsules change. Pushes come in bursts, so a
 // refresh waits for the burst to settle and runs once.
 export class CoreProfiles {
   private readonly sql: Sql;
@@ -48,7 +48,7 @@ export class CoreProfiles {
     this.pending.set(accountId, setTimeout(() => this.start(accountId), this.debounceMs));
   }
 
-  // Runs anything still waiting for its burst to settle, then waits for every refresh.
+  // Lets shutdown and tests flush pending refreshes instead of waiting out the debounce.
   async idle() {
     for (const accountId of [...this.pending.keys()]) this.start(accountId);
     while (this.running.size) await Promise.allSettled([...this.running]);

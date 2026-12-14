@@ -121,7 +121,7 @@ export function buildMcpServer(core: Core, accountId: number) {
   );
 
   addTool(server, 'update_mood', "Change a mood's name, prompt or windows.", { mood_id: z.number().int(), name: z.string().optional(), prompt: z.string().optional(), windows }, async (a) =>
-    (await core.moods.update(accountId, a.mood_id, a)).mood,
+    core.moods.update(accountId, a.mood_id, a),
   );
 
   addTool(server, 'delete_mood', "Delete a mood. The last mood can't be deleted.", { mood_id: z.number().int() }, async (a) => {
@@ -164,7 +164,7 @@ export function buildMcpServer(core: Core, accountId: number) {
   addTool(
     server,
     'dismiss',
-    'Hide a recommendation in one mood (the current mood by default). Other moods still show it.',
+    'Dismiss a recommendation in one mood (the current mood by default). Other moods still show it.',
     { recommendation_id: z.string(), mood_id: z.number().int().optional() },
     async (a) => {
       await core.generation.dismiss(accountId, a.recommendation_id, a.mood_id);
@@ -182,12 +182,12 @@ export function buildMcpServer(core: Core, accountId: number) {
   );
 
   addTool(server, 'get_core_profile', "Who the user is across platforms: the LLM's text from their capsules, plus the user's own edits, which win where they disagree.", {}, async () => {
-    const p = await core.profiles.get(accountId);
-    return { generated: p.generated, edits: p.edits, generated_at: p.generatedAt?.toISOString() ?? null };
+    const coreProfile = await core.coreProfiles.get(accountId);
+    return { generated: coreProfile.generated, edits: coreProfile.edits, generated_at: coreProfile.generatedAt?.toISOString() ?? null };
   });
 
   addTool(server, 'edit_core_profile', "Replace the user's own edits to their core profile. They are kept through every refresh.", { edits: z.string() }, async (a) => {
-    await core.profiles.edit(accountId, a.edits);
+    await core.coreProfiles.edit(accountId, a.edits);
   });
 
   return server;

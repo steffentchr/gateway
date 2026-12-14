@@ -57,6 +57,8 @@ export interface Recommendation {
   reason: string;
   // For a person matched across platforms: the contact the match came from.
   matched_from?: { ref: string; platform_id: string; name: string; url: string | null };
+  // A person the user is already connected to on that platform: someone to reach out to, not to follow.
+  already_connected?: boolean;
   ref?: string;
 }
 
@@ -106,15 +108,15 @@ Signals:
 
 Recommendations: people, groups and platforms the user should connect to or join.
 - A person from the capsules: "target" is their id, like "bluesky:person:abc". If they are the same human as a contact on another platform, set "matched_from" to that contact's id; this is how people the user follows on one platform get recommended on another.
-- A group seen in the capsules: "target" is its id, like "facebook:group:123". Never recommend a group the user is already in.
 - A platform: "platform_id" from the list of platforms the user hasn't connected.
-- A person or group you know of that is not in the capsules: leave out "target" and give "unverified" with a platform id from the Directory and their name. Use this sparingly and only when you are fairly sure they exist.
+- A group, or a person who is not in the capsules: leave out "target" and give "unverified" with a platform id from the Directory and their name. Never recommend a group the user is already in. Use this sparingly and only when you are fairly sure they exist.
 
 For both: "reason" is one short sentence on why this mood should show it. Order by how much it matters to this mood and leave out what doesn't fit. Empty lists are fine.`;
 
 export const ref = (platformId: string, nativeId: string) => `${platformId}:${nativeId}`;
 const personRef = (platformId: string, nativeId: string) => `${platformId}:person:${nativeId}`;
 const groupRef = (platformId: string, nativeId: string) => `${platformId}:group:${nativeId}`;
+const eventRef = (platformId: string, nativeId: string) => `${platformId}:event:${nativeId}`;
 
 const CHARS_PER_TOKEN = 4;
 const TEXT_LIMIT = 500;
@@ -132,30 +134,17 @@ interface KnownPerson {
   contact: boolean;
 }
 
-interface KnownGroup {
-  platform: string;
-  name: string;
-  url: string | null;
-  mine: boolean;
-}
-
-// Everything in the capsules a recommendation can point at.
-function collect(capsules: Capsule[]) {
+// The people in the capsules a person recommendation can point at: contacts and feed authors.
+function collectPeople(capsules: Capsule[]) {
   const people = new Map<string, KnownPerson>();
-  const groups = new Map<string, KnownGroup>();
   for (const c of capsules) {
-    for (const g of c.groups ?? []) groups.set(groupRef(c.platform, g.native_id), { platform: c.platform, name: g.name, url: g.url ?? null, mine: true });
     for (const p of c.contacts ?? []) people.set(personRef(c.platform, p.native_id), { platform: c.platform, person: p, contact: true });
     for (const post of c.feed ?? []) {
       const key = personRef(c.platform, post.author.native_id);
       if (!people.has(key)) people.set(key, { platform: c.platform, person: post.author, contact: false });
-      if (post.group_native_id) {
-        const g = groupRef(c.platform, post.group_native_id);
-        if (!groups.has(g)) groups.set(g, { platform: c.platform, name: `a group on ${c.platform}`, url: post.url, mine: false });
-      }
     }
   }
-  return { people, groups };
+  return people;
 }
 
 function postLine(c: Candidate) {
@@ -172,7 +161,6 @@ function sectionStatus(capsule: Capsule, section: 'posts' | 'feed' | 'groups' | 
   return value.length ? `${section}: ${value.length}` : `${section}: pushed, none`;
 }
 
-// Fills lines until the character budget runs out.
 function fit(lines: string[], budget: { chars: number }) {
   const out: string[] = [];
   for (const l of lines) {
@@ -190,7 +178,7 @@ export function buildPrompt(input: GenerationInput) {
     ...(c.posts ?? []).map((post) => ({ ref: ref(c.platform, post.native_id), platform: c.platform, post, mine: true })),
   ]);
   const fresh = all.filter((c) => !input.done.has(c.ref)).sort((a, b) => b.post.created_at.localeCompare(a.post.created_at));
-  const known = collect(input.capsules);
+  const people = collectPeople(input.capsules);
 
   const profile = input.coreProfile;
   const header = [
@@ -222,12 +210,19 @@ export function buildPrompt(input: GenerationInput) {
   const candidates = new Map(fresh.slice(0, postLines.length).map((c) => [c.ref, c]));
   budget.chars -= postShare - postBudget.chars;
 
+  const eventLines = fit(
+    input.capsules
+      .flatMap((c) => (c.events ?? []).map((e) => ({ platform: c.platform, e })))
+      .sort((a, b) => b.e.starts_at.localeCompare(a.e.starts_at))
+      .map(({ platform, e }) => `[${eventRef(platform, e.native_id)}] ${e.starts_at} ${e.name}${e.location ? ` at ${e.location}` : ''}`),
+    budget,
+  );
   const groupLines = fit(
-    [...known.groups].map(([id, g]) => `[${id}] ${g.name}${g.mine ? ' (user is a member)' : ''}`),
+    input.capsules.flatMap((c) => (c.groups ?? []).map((g) => `[${groupRef(c.platform, g.native_id)}] ${g.name}`)),
     budget,
   );
   const contactLines = fit(
-    [...known.people].filter(([, p]) => p.contact).map(([id, p]) => `[${id}] ${p.person.display_name}${p.person.username ? ` (${p.person.username})` : ''}`),
+    [...people].filter(([, p]) => p.contact).map(([id, p]) => `[${id}] ${p.person.display_name}${p.person.username ? ` (${p.person.username})` : ''}`),
     budget,
   );
   const platformLines = fit(
@@ -244,13 +239,16 @@ export function buildPrompt(input: GenerationInput) {
     "Contacts (people the user is connected to):",
     contactLines.join('\n') || '(none)',
     '',
-    'Groups seen in the capsules:',
+    'Events the user is attending, newest first:',
+    eventLines.join('\n') || '(none)',
+    '',
+    'Groups the user is in:',
     groupLines.join('\n') || '(none)',
     '',
     "Platforms the user hasn't connected:",
     platformLines.join('\n') || '(none)',
   ].join('\n');
-  return { prompt, candidates, known };
+  return { prompt, candidates, people };
 }
 
 // Models sometimes wrap JSON in prose or a code fence.
@@ -301,7 +299,7 @@ function signalsFrom(reply: Reply, candidates: Map<string, Candidate>): Signal[]
   return signals;
 }
 
-function recommendationsFrom(reply: Reply, input: GenerationInput, known: ReturnType<typeof collect>): Recommendation[] {
+function recommendationsFrom(reply: Reply, input: GenerationInput, people: Map<string, KnownPerson>): Recommendation[] {
   const offered = new Map((input.platforms ?? []).map((p) => [p.id, p]));
   const everyPlatform = new Map((input.allPlatforms ?? input.platforms ?? []).map((p) => [p.id, p]));
   const mismatched = new Set((input.mismatches ?? []).flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
@@ -313,24 +311,21 @@ function recommendationsFrom(reply: Reply, input: GenerationInput, known: Return
       const p = r.platform_id ? offered.get(r.platform_id) : undefined;
       if (p) rec = { id: `platform:${p.id}`, kind: 'platform', verified: true, platform_id: p.id, name: p.name, url: p.url, reason: r.reason };
     } else if (r.target) {
-      if (r.kind === 'person') {
-        const target = known.people.get(r.target);
-        if (!target) continue;
-        let matched: Recommendation['matched_from'];
-        if (r.matched_from) {
-          const from = known.people.get(r.matched_from);
-          if (!from || !from.contact || from.platform === target.platform || target.contact || mismatched.has(`${r.target}|${r.matched_from}`)) continue;
-          matched = { ref: r.matched_from, platform_id: from.platform, name: from.person.display_name, url: from.person.profile_url ?? null };
-        }
-        rec = {
-          id: `person:${r.target}`, kind: 'person', verified: true, platform_id: target.platform, name: target.person.display_name,
-          url: target.person.profile_url ?? null, reason: r.reason, ref: r.target, ...(matched ? { matched_from: matched } : {}),
-        };
-      } else {
-        const g = known.groups.get(r.target);
-        if (!g || g.mine) continue;
-        rec = { id: `group:${r.target}`, kind: 'group', verified: true, platform_id: g.platform, name: g.name, url: g.url, reason: r.reason, ref: r.target };
+      // Groups in the capsules are ones the user is in, so only people can be capsule-backed.
+      const target = r.kind === 'person' ? people.get(r.target) : undefined;
+      if (!target) continue;
+      let matched: Recommendation['matched_from'];
+      if (r.matched_from) {
+        const from = people.get(r.matched_from);
+        if (!from || !from.contact || from.platform === target.platform || target.contact || mismatched.has(`${r.target}|${r.matched_from}`)) continue;
+        matched = { ref: r.matched_from, platform_id: from.platform, name: from.person.display_name, url: from.person.profile_url ?? null };
       }
+      rec = {
+        id: `person:${r.target}`, kind: 'person', verified: true, platform_id: target.platform, name: target.person.display_name,
+        url: target.person.profile_url ?? null, reason: r.reason, ref: r.target,
+        ...(matched ? { matched_from: matched } : {}),
+        ...(target.contact ? { already_connected: true } : {}),
+      };
     } else if (r.unverified) {
       const p = everyPlatform.get(r.unverified.platform_id);
       const name = r.unverified.name.trim();
@@ -346,7 +341,7 @@ function recommendationsFrom(reply: Reply, input: GenerationInput, known: Return
 }
 
 export async function generate(input: GenerationInput, llm: Llm): Promise<GenerationResult> {
-  const { prompt, candidates, known } = buildPrompt(input);
+  const { prompt, candidates, people } = buildPrompt(input);
   const reply = await ask(llm, prompt);
-  return { signals: signalsFrom(reply, candidates), recommendations: recommendationsFrom(reply, input, known) };
+  return { signals: signalsFrom(reply, candidates), recommendations: recommendationsFrom(reply, input, people) };
 }

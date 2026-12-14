@@ -21,7 +21,7 @@ beforeEach(() => {
 const annaLinkedIn = { native_id: 'u-anna', display_name: 'Anna Berg', profile_url: 'https://www.linkedin.com/in/annab' };
 const annaBsky = { native_id: 'did-anna', display_name: 'Anna B', profile_url: 'https://bsky.app/profile/annab' };
 const settle = async () => {
-  await t.gateway.core.profiles.idle();
+  await t.gateway.core.coreProfiles.idle();
   await t.gateway.core.generation.idle();
 };
 
@@ -99,16 +99,22 @@ describe('core profile', () => {
 describe('screens', () => {
   test('Now shows recommendations with dismiss and not-the-same-person; Me shows and edits the profile', async () => {
     const { browser, mcp } = await setUp('steffen');
-    recommendations = [crossPlatform, { kind: 'group', unverified: { platform_id: 'facebook', name: 'Watch Collectors DK' }, reason: 'Watches' }];
+    recommendations = [
+      crossPlatform,
+      { kind: 'group', unverified: { platform_id: 'facebook', name: 'Watch Collectors DK' }, reason: 'Watches' },
+      { kind: 'person', target: 'linkedin:person:u-anna', reason: 'Catch up' },
+    ];
     await mcp.call('refresh', { wait: true });
 
     const now = await browser.get('/now');
     expect(now.html).toMatch(/data-recommendation="person:bluesky:person:did-anna"/);
     expect(now.html).toMatch(/href="https:\/\/www\.facebook\.com\/search\/top\?q=Watch%20Collectors%20DK"/);
     expect(now.html).toMatch(/unverified/);
+    expect(now.html).toMatch(/data-recommendation="person:linkedin:person:u-anna"[\s\S]*?already connected/);
 
     await browser.post('/now/dismiss', { recommendation_id: 'unverified:group:facebook:watch collectors dk' });
     await browser.post('/now/mismatch', { person_a: 'bluesky:person:did-anna', person_b: 'linkedin:person:u-anna' });
+    await browser.post('/now/dismiss', { recommendation_id: 'person:linkedin:person:u-anna' });
     expect((await browser.get('/now')).html).not.toMatch(/data-recommendation=/);
 
     expect((await browser.get('/me')).html).toMatch(/collects watches|video software/);

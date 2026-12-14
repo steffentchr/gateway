@@ -103,6 +103,16 @@ describe('talking to the LLM', () => {
     expect(llm.lastPrompt).toMatch(/bluesky[\s\S]*groups: not pushed/);
   });
 
+  test('events the user is attending reach the prompt, newest first', async () => {
+    const llm = new FakeLlm();
+    const events = [
+      { native_id: 'e1', name: 'Superliga: FCK v Brøndby', starts_at: '2026-11-01T17:00:00Z', location: 'Parken' },
+      { native_id: 'e2', name: 'Watch fair', starts_at: '2026-12-20T10:00:00Z' },
+    ];
+    await generate(input({ capsules: [capsule('facebook', { events })] }), llm);
+    expect(llm.lastPrompt).toMatch(/\[facebook:event:e2\] 2026-12-20T10:00:00Z Watch fair[\s\S]*\[facebook:event:e1\] .*FCK v Brøndby at Parken/);
+  });
+
   test('a large capsule is trimmed to the budget, newest posts first', async () => {
     const feed = Array.from({ length: 2000 }, (_, i) =>
       post('linkedin', `p${i}`, new Date(Date.UTC(2026, 0, 1) + i * 60_000).toISOString(), 'x'.repeat(300)),

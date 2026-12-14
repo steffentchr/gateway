@@ -5,6 +5,14 @@ import { html } from '../html.ts';
 
 const PAGE_SIZE = 60;
 
+function siteName(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
+
 function platformRow(p: Platform, connected: boolean, back: string) {
   return html`
 <div class="card" data-platform="${p.id}" data-connected="${String(connected)}">
@@ -12,12 +20,13 @@ function platformRow(p: Platform, connected: boolean, back: string) {
     <a href="/platforms/${p.id}"><strong>${p.name}</strong></a>
     ${p.country ? html`<span class="muted">${p.country}</span>` : ''}
     ${p.categories.map((c) => html`<span class="tag">${c}</span>`)}
+    ${p.url ? html`<a href="${p.url}" rel="noopener" class="muted">${siteName(p.url)}</a>` : ''}
     <form class="inline" method="post" action="/connect/${p.id}${connected ? '/disconnect' : ''}" style="margin-left:auto">
       <input type="hidden" name="back" value="${back}">
       <button>${connected ? 'Disconnect' : 'Connect'}</button>
     </form>
   </div>
-  <div class="muted">${p.card?.summary ?? p.directoryDescription}</div>
+  <div class="muted">${p.directoryDescription}</div>
 </div>`;
 }
 
@@ -53,7 +62,7 @@ ${european.platforms.map((p) => platformRow(p, connected.has(p.id), back))}
   ${offset > 0 ? html`<a href="${pageLink(Math.max(0, offset - PAGE_SIZE))}">Previous</a>` : ''}
   ${offset + PAGE_SIZE < european.total ? html`<a href="${pageLink(offset + PAGE_SIZE)}">Next</a>` : ''}
 </p>
-<p><a href="/connections">Continue</a></p>`;
+<p><a href="/now">Continue</a></p>`;
 }
 
 export async function platformPage(core: Core, account: Account, id: string) {

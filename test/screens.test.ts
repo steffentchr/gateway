@@ -20,6 +20,9 @@ test('connect', async () => {
   expect(res.status).toBe(200);
   expect(res.html).toMatch(/data-platform="facebook"/);
   expect(res.html).toMatch(/European/);
+  expect(res.html).toMatch(/href="\/now">Continue/);
+  const theta = await browser.get('/connect?query=theta');
+  expect(theta.html).toMatch(/data-platform="theta"[\s\S]*?href="https:\/\/theta\.dk\/"[\s\S]*?Democratic digital infrastructure/);
 });
 
 test('platform card', async () => {

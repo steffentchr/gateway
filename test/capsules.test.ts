@@ -30,7 +30,8 @@ describe('pushing capsules', () => {
     expect(Date.parse(capsule.pushed_at)).not.toBeNaN();
     expect(capsule.identity.username).toBe('steffentchr');
     expect(capsule.feed).toHaveLength(1);
-    expect((await mcp.call('list_connections')).connections.map((c: any) => c.platform_id)).toEqual(['bluesky']);
+    const { connections } = await mcp.call('list_connections');
+    expect(connections).toMatchObject([{ platform_id: 'bluesky', has_capsule: true, pushed_at: capsule.pushed_at }]);
     await mcp.close();
   });
 
@@ -150,6 +151,11 @@ describe('connections screen', () => {
     expect(page.html).toMatch(/data-connection="oase"[^>]*data-has-capsule="false"/);
     expect((await browser.get('/connections/bluesky/capsule')).html).toMatch(/hello from bluesky/);
 
+    await browser.post('/connections/bluesky/capsule/delete');
+    expect(await mcp.callError('get_capsule', { platform_id: 'bluesky' })).toMatch(/No capsule/);
+    expect((await mcp.call('list_connections')).connections.find((c: any) => c.platform_id === 'bluesky').has_capsule).toBe(false);
+
+    await mcp.call('push_capsule', { platform_id: 'bluesky', capsule: { feed: [post('p2')] } });
     await browser.post('/connections/bluesky/disconnect', { delete_capsule: '1' });
     expect(await mcp.callError('get_capsule', { platform_id: 'bluesky' })).toMatch(/No capsule/);
     await mcp.close();
