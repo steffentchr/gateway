@@ -247,15 +247,15 @@ export function buildMcpServer(core: Core, accountId: number) {
   );
 
   addTool(server, 'list_nudges', "Open nudges: things the agent prepared for the user to do themselves, with a draft and a link. Gateway never sends anything.", {}, async () => ({
-    nudges: (await core.agent.openNudges(accountId)).map(presentNudge),
+    nudges: (await core.nudges.openNudges(accountId)).map(presentNudge),
   }));
 
   addTool(server, 'mark_nudge_done', 'The user did it.', { nudge_id: z.number().int() }, async (a) => {
-    await core.agent.markDone(accountId, a.nudge_id);
+    await core.nudges.markDone(accountId, a.nudge_id);
   });
 
   addTool(server, 'put_off_nudge', 'Not now: the nudge goes away, and the same one is not proposed again for 7 days.', { nudge_id: z.number().int() }, async (a) => {
-    await core.agent.putOff(accountId, a.nudge_id);
+    await core.nudges.putOff(accountId, a.nudge_id);
   });
 
   addTool(
@@ -264,24 +264,24 @@ export function buildMcpServer(core: Core, accountId: number) {
     "Let the agent handle a signal: it drafts a nudge for the signal's posts.",
     { posts: z.array(z.object({ platform_id: z.string(), native_id: z.string() })).min(1) },
     async (a) => {
-      await core.agent.handle(accountId, a.posts);
+      await core.nudges.handle(accountId, a.posts);
     },
   );
 
   addTool(server, 'list_wishes', "The user's wishes. Active ones shape every mood; proposed ones are the agent's ideas, waiting for a tick.", {}, async () => ({
-    wishes: (await core.agent.wishes(accountId)).map((w) => ({ id: w.id, text: w.text, platform_id: w.platformId, active: w.active, proposed: w.proposed })),
+    wishes: (await core.wishes.list(accountId)).map((w) => ({ id: w.id, text: w.text, platform_id: w.platformId, active: w.active, proposed: w.proposed })),
   }));
 
   addTool(server, 'add_wish', 'Add a wish in the user\'s words; it is active at once.', { text: z.string() }, async (a) => {
-    await core.agent.addWish(accountId, a.text);
+    await core.wishes.add(accountId, a.text);
   });
 
   addTool(server, 'set_wish', 'Tick or untick a wish.', { wish_id: z.number().int(), active: z.boolean() }, async (a) => {
-    await core.agent.setWish(accountId, a.wish_id, a.active);
+    await core.wishes.set(accountId, a.wish_id, a.active);
   });
 
   addTool(server, 'remove_wish', 'Remove a wish.', { wish_id: z.number().int() }, async (a) => {
-    await core.agent.removeWish(accountId, a.wish_id);
+    await core.wishes.remove(accountId, a.wish_id);
   });
 
   addTool(server, 'get_core_profile', "Who the user is across platforms: the LLM's text from their capsules, plus the user's own edits, which win where they disagree.", {}, async () => {

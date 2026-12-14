@@ -106,6 +106,18 @@ describe('nudges', () => {
   });
 });
 
+describe('person page', () => {
+  test("shows the person's open nudges, and feed cards link to the person", async () => {
+    const { browser, mcp } = await setUp('personal');
+    nudges = [lunch];
+    await mcp.call('refresh', { wait: true });
+    const [annaP] = (await mcp.call('list_people')).people;
+    expect((await browser.get(`/people/${annaP.id}`)).html).toMatch(/From your agent · AI[\s\S]*Invite Anna to lunch/);
+    expect((await browser.get('/feed')).html).toMatch(new RegExp(`href="/people/${annaP.id}">Anna Berg`));
+    await mcp.close();
+  });
+});
+
 describe('wishes', () => {
   test('proposed wishes stay out of the prompt until ticked; written ones are active at once', async () => {
     const { browser, mcp } = await setUp('wisher');

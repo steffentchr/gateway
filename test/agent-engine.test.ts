@@ -33,7 +33,7 @@ describe('nudges', () => {
   test('a nudge put off recently is not proposed again', async () => {
     const putOff = new Set([nudgeFingerprint('Invite Anna to lunch', ['linkedin:person:anna'])]);
     const llm = new FakeLlm({ signals: [], nudges: [lunch] });
-    expect((await generate(input({ putOffNudges: putOff, putOffTitles: ['Invite Anna to lunch'] }), llm)).nudges).toEqual([]);
+    expect((await generate(input({ agent: { wishes: [], openNudgeTitles: [], putOffNudges: putOff, putOffTitles: ['Invite Anna to lunch'] } }), llm)).nudges).toEqual([]);
     expect(llm.lastPrompt).toMatch(/put off[\s\S]*Invite Anna to lunch/i);
   });
 
@@ -50,7 +50,7 @@ describe('wishes', () => {
       signals: [],
       wishes: [{ text: 'A Spanish language partner, weekly', platform_id: 'tandem' }, { text: 'Something', platform_id: 'nowhere' }],
     });
-    const { wishes } = await generate(input({ wishes: ['Play padel twice a week'] }), llm);
+    const { wishes } = await generate(input({ agent: { wishes: ['Play padel twice a week'], openNudgeTitles: [], putOffNudges: new Set(), putOffTitles: [] } }), llm);
     expect(llm.lastPrompt).toMatch(/Wishes[\s\S]*Play padel twice a week/);
     expect(wishes).toEqual([{ text: 'A Spanish language partner, weekly', platform_id: 'tandem' }, { text: 'Something', platform_id: null }]);
   });

@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import type { Llm } from '../generation/llm.ts';
+import { askJson, CHARS_PER_TOKEN } from '../generation/reply.ts';
+import { keptApart } from '../refs.ts';
 
 export interface ContactInfo {
   ref: string;
@@ -14,8 +16,6 @@ Each line is one contact: an id in brackets, the name, sometimes a username, and
 Find contacts that are the same human on different platforms. Only group when you are fairly sure: the same full name, or a clearly matching username or profile.
 Reply with one JSON object and nothing else: {"groups": [[id, id, ...], ...]}, listing only groups of two or more ids. Use the ids exactly as given.`;
 
-const CHARS_PER_TOKEN = 4;
-
 // The LLM's proposal; an invalid reply proposes nothing, which leaves everyone on their own.
 export async function proposeGroups(llm: Llm, contacts: ContactInfo[], budgetTokens: number): Promise<string[][]> {
   let budget = budgetTokens * CHARS_PER_TOKEN;
@@ -28,15 +28,9 @@ export async function proposeGroups(llm: Llm, contacts: ContactInfo[], budgetTok
   }
   if (lines.length < 2) return [];
   const known = new Set(contacts.map((c) => c.ref));
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const raw = await llm.complete({ system: SYSTEM, user: lines.join('\n') });
-    try {
-      const start = raw.indexOf('{');
-      const { groups } = z.object({ groups: z.array(z.array(z.string())) }).parse(JSON.parse(raw.slice(start, raw.lastIndexOf('}') + 1)));
-      return groups.map((g) => [...new Set(g)].filter((r) => known.has(r))).filter((g) => g.length > 1);
-    } catch {}
-  }
-  return [];
+  const reply = await askJson(llm, { system: SYSTEM, user: lines.join('\n') }, z.object({ groups: z.array(z.array(z.string())) }));
+  if ('error' in reply) return [];
+  return reply.value.groups.map((g) => [...new Set(g)].filter((r) => known.has(r))).filter((g) => g.length > 1);
 }
 
 // The user's merges always hold. An LLM grouping is taken only when it doesn't put two contacts
@@ -55,7 +49,7 @@ export function resolveGroups(refs: string[], proposed: string[][], merges: [str
     for (const r of refs) out.set(find(r), [...(out.get(find(r)) ?? []), r]);
     return out;
   };
-  const apart = new Set(splits.flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
+  const apart = keptApart(splits);
 
   for (const [a, b] of merges) if (parent.has(a) && parent.has(b)) parent.set(find(a), find(b));
   for (const group of proposed) {

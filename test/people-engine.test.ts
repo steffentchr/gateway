@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import type { Capsule } from '../src/capsules.ts';
 import { generate, type GenerationInput } from '../src/generation/engine.ts';
+import { applyRules, type RuleContext } from '../src/generation/rules.ts';
 import { proposeGroups, resolveGroups, type ContactInfo } from '../src/people/grouping.ts';
 import { FakeLlm } from './fake-llm.ts';
 
@@ -44,50 +45,64 @@ describe('grouping contacts into people', () => {
 const anna = { native_id: 'did-anna', display_name: 'Anna B' };
 const capsule = (content: Partial<Capsule>): Capsule => ({ capsule_version: 1, platform: 'bluesky', pushed_at: '2026-12-14T00:00:00Z', ...content });
 const post = (id: string, createdAt: string, author = anna) => ({ native_id: id, url: `https://bsky.app/p/${id}`, author, created_at: createdAt, text: id });
+const capsules = [
+  capsule({
+    feed: [
+      post('a1', '2026-12-13T08:00:00Z'),
+      post('a2', '2026-12-12T08:00:00Z'),
+      post('old', '2025-01-01T08:00:00Z'),
+      post('c1', '2026-12-13T09:00:00Z', { native_id: 'cy', display_name: 'Cy' }),
+    ],
+  }),
+];
+const annaRefs = { id: 1, name: 'Anna', refs: ['bluesky:person:did-anna'] };
 
 function input(overrides: Partial<GenerationInput> = {}): GenerationInput {
-  return {
-    mood: { name: 'Work', prompt: 'Only work' },
-    capsules: [
-      capsule({
-        feed: [
-          post('a1', '2026-12-13T08:00:00Z'),
-          post('a2', '2026-12-12T08:00:00Z'),
-          post('old', '2026-10-01T08:00:00Z'),
-          post('c1', '2026-12-13T09:00:00Z', { native_id: 'cy', display_name: 'Cy' }),
-        ],
-      }),
-    ],
-    done: new Set(['bluesky:a2']),
-    budgetTokens: 20_000,
-    neverMiss: [{ name: 'Anna', refs: ['bluesky:person:did-anna'] }],
-    now: new Date('2026-12-14T12:00:00Z'),
-    ...overrides,
-  };
+  return { mood: { name: 'Work', prompt: 'Only work' }, capsules, done: new Set(['bluesky:a2']), budgetTokens: 20_000, ...overrides };
 }
 
-describe('never miss', () => {
-  test("a recent, not-done post by a never-missed person is added when the LLM left it out", async () => {
+const rules = (overrides: Partial<RuleContext> = {}): RuleContext => ({
+  capsules,
+  done: new Set(['bluesky:a2']),
+  neverMiss: [annaRefs],
+  closeFriends: [],
+  prioritiseCloseFriends: false,
+  ...overrides,
+});
+
+describe('rules', () => {
+  test('every not-done feed post by a never-missed person is added when the LLM left it out, however old', async () => {
     const { signals } = await generate(input(), new FakeLlm({ signals: [{ kind: 'post', title: 'Cy', reason: 'r', posts: ['bluesky:c1'] }] }));
-    expect(signals.map((s) => [s.posts[0].native_id, s.reason])).toEqual([
+    expect(applyRules(signals, rules()).map((s) => [s.posts[0].native_id, s.reason])).toEqual([
       ['c1', 'r'],
       ['a1', 'You never miss Anna'],
+      ['old', 'You never miss Anna'],
     ]);
   });
 
   test('a post the LLM already shows is not added twice', async () => {
     const { signals } = await generate(input(), new FakeLlm({ signals: [{ kind: 'digest', title: 'D', summary: 's', reason: 'r', posts: ['bluesky:a1', 'bluesky:c1'] }] }));
-    expect(signals).toHaveLength(1);
+    expect(applyRules(signals, rules({ capsules: [capsule({ feed: [post('a1', '2026-12-13T08:00:00Z')] })] }))).toHaveLength(1);
+  });
+
+  test("a mood that prioritises close friends shows their signals first, keeping the LLM's order otherwise", async () => {
+    const { signals } = await generate(
+      input(),
+      new FakeLlm({ signals: ['c1', 'a1', 'a2'].map((id) => ({ kind: 'post', title: id, reason: 'r', posts: [`bluesky:${id}`] })) }),
+    );
+    const ordered = applyRules(signals, rules({ neverMiss: [], closeFriends: [annaRefs], prioritiseCloseFriends: true }));
+    expect(ordered.map((s) => s.title)).toEqual(['a1', 'c1']);
+    expect(applyRules(signals, rules({ neverMiss: [], closeFriends: [annaRefs] })).map((s) => s.title)).toEqual(['c1', 'a1']);
   });
 
   test('close friends are named in the prompt', async () => {
     const llm = new FakeLlm();
-    await generate(input({ closeFriends: [{ name: 'Anna', refs: ['bluesky:person:did-anna'] }] }), llm);
+    await generate(input({ closeFriends: [annaRefs] }), llm);
     expect(llm.lastPrompt).toMatch(/Close friends[\s\S]*Anna[\s\S]*bluesky:person:did-anna/);
   });
 
   test("signal posts carry their author's ref", async () => {
-    const { signals } = await generate(input({ neverMiss: [] }), new FakeLlm({ signals: [{ kind: 'post', title: 'Cy', reason: 'r', posts: ['bluesky:c1'] }] }));
+    const { signals } = await generate(input(), new FakeLlm({ signals: [{ kind: 'post', title: 'Cy', reason: 'r', posts: ['bluesky:c1'] }] }));
     expect(signals[0].posts[0].author_ref).toBe('bluesky:person:cy');
   });
 });

@@ -1,7 +1,9 @@
 import { z } from 'zod';
 import type { Capsules } from './capsules.ts';
+import { Debounced } from './debounced.ts';
 import type { Sql } from './db/db.ts';
 import type { Llm } from './generation/llm.ts';
+import { askJson } from './generation/reply.ts';
 
 export interface CoreProfile {
   generated: string;
@@ -21,15 +23,13 @@ export class CoreProfiles {
   private readonly sql: Sql;
   private readonly llm: Llm;
   private readonly capsules: Capsules;
-  private readonly debounceMs: number;
-  private readonly pending = new Map<number, NodeJS.Timeout>();
-  private readonly running = new Set<Promise<void>>();
+  private readonly debounced: Debounced;
 
   constructor(deps: { sql: Sql; llm: Llm; capsules: Capsules; debounceMs: number }) {
     this.sql = deps.sql;
     this.llm = deps.llm;
     this.capsules = deps.capsules;
-    this.debounceMs = deps.debounceMs;
+    this.debounced = new Debounced((accountId) => this.refresh(accountId), deps.debounceMs, 'core profile');
   }
 
   async get(accountId: number): Promise<CoreProfile> {
@@ -44,24 +44,14 @@ export class CoreProfiles {
   }
 
   schedule(accountId: number) {
-    clearTimeout(this.pending.get(accountId));
-    this.pending.set(accountId, setTimeout(() => this.start(accountId), this.debounceMs));
+    this.debounced.schedule(accountId);
   }
 
-  // Lets shutdown and tests flush pending refreshes instead of waiting out the debounce.
+
   async idle() {
-    for (const accountId of [...this.pending.keys()]) this.start(accountId);
-    while (this.running.size) await Promise.allSettled([...this.running]);
+    await this.debounced.idle();
   }
 
-  private start(accountId: number) {
-    clearTimeout(this.pending.get(accountId));
-    this.pending.delete(accountId);
-    const run = this.refresh(accountId)
-      .catch((err) => console.error('core profile', err))
-      .finally(() => this.running.delete(run));
-    this.running.add(run);
-  }
 
   private async refresh(accountId: number) {
     const capsules = await this.capsules.all(accountId);
@@ -78,9 +68,9 @@ export class CoreProfiles {
     ]);
     let budget = CHAR_BUDGET;
     const fitted = lines.filter((l) => (budget -= l.length + 1) > 0);
-    const raw = await this.llm.complete({ system: SYSTEM, user: fitted.join('\n') });
-    const start = raw.indexOf('{');
-    const { profile } = z.object({ profile: z.string() }).parse(JSON.parse(raw.slice(start, raw.lastIndexOf('}') + 1)));
+    const reply = await askJson(this.llm, { system: SYSTEM, user: fitted.join('\n') }, z.object({ profile: z.string() }));
+    if ('error' in reply) throw new Error(`invalid core profile reply: ${reply.error}`);
+    const profile = reply.value.profile;
     await this.sql`
       insert into core_profiles (account_id, generated, generated_at) values (${accountId}, ${profile.trim()}, now())
       on conflict (account_id) do update set generated = excluded.generated, generated_at = excluded.generated_at`;

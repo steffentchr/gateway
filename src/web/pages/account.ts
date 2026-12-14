@@ -41,6 +41,14 @@ ${extra.pendingEmail
   <button class="btn-sm">Save</button>
 </form>
 
+<h2 id="layout">Layout</h2>
+<form method="post" action="/feed/layout" class="chips">
+  <input type="hidden" name="back" value="/account#layout">
+  ${(['cards', 'compact', 'people'] as const).map(
+    (l) => html`<button class="chip ${account.layout === l ? 'on' : ''}" name="layout" value="${l}">${{ cards: 'Cards', compact: 'Compact', people: 'People first' }[l]}</button>`,
+  )}
+</form>
+
 <h2 id="time-zone">Time zone</h2>
 <form method="post" action="/account/time-zone" class="row">
   <input name="time_zone" value="${account.timeZone}" style="flex:1"><button class="btn-sm">Save</button>

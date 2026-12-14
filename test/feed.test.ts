@@ -64,7 +64,8 @@ describe('feed', () => {
     await mcp.call('refresh', { wait: true });
     await mcp.call('set_layout', { layout: 'compact' });
     expect((await browser.get('/feed')).html).toMatch(/class="card compact" data-signal/);
-    await browser.post('/feed/layout', { layout: 'cards' });
+    expect((await browser.get('/account')).html).toMatch(/<button class="chip on" name="layout" value="compact">/);
+    await browser.post('/feed/layout', { layout: 'cards', back: '/account#layout' });
     expect((await browser.get('/feed')).html).toMatch(/class="card" data-signal/);
     expect(await mcp.callError('set_layout', { layout: 'sideways' })).toMatch(/layout/);
     await mcp.close();
@@ -127,5 +128,15 @@ describe('algorithm controls', () => {
     await browser.post('/moods', { name: 'Evening', prompt: 'family', windows: '' });
     expect((await mcp.call('list_moods')).moods.map((m: any) => m.name)).toContain('Evening');
     await mcp.close();
+  });
+});
+
+describe('cards', () => {
+  test('show the time in your time zone and link authors who are your people', async () => {
+    const { when } = await import('../src/web/format.ts');
+    const at = new Date('2026-12-15T12:00:00Z');
+    expect(when('2026-12-15T09:05:00Z', at, 'Europe/Copenhagen')).toBe('today 10:05');
+    expect(when('2026-12-14T22:30:00Z', at, 'Europe/Copenhagen')).toBe('yesterday 23:30');
+    expect(when('2026-12-01T08:00:00Z', at, 'Europe/Copenhagen')).toBe('2026-12-01');
   });
 });

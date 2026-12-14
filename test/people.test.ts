@@ -76,6 +76,22 @@ describe('people', () => {
     await mcp.close();
   });
 
+  test('splitting one contact off a merged person leaves the rest merged through later groupings', async () => {
+    const { mcp } = await setUp('mergesplit');
+    const before = (await mcp.call('list_people')).people;
+    await mcp.call('merge_people', { person_id: byName(before, 'Anna Berg').id, other_person_id: byName(before, 'Bo Lund').id });
+    const [merged] = (await mcp.call('list_people')).people;
+    await mcp.call('split_contact', { person_id: merged.id, contact_ref: 'bluesky:person:did-anna' });
+
+    groups = [];
+    await mcp.call('push_capsule_section', { platform_id: 'linkedin', section: 'contacts', items: [anna, bo] });
+    await settle();
+    const after = (await mcp.call('list_people')).people;
+    expect(byName(after, 'Anna Berg').contacts.map((c: any) => c.ref).sort()).toEqual(['linkedin:person:anna', 'linkedin:person:bo']);
+    groups = [['linkedin:person:anna', 'bluesky:person:did-anna']];
+    await mcp.close();
+  });
+
   test('"not the same person" on a recommendation is a split', async () => {
     const { mcp } = await setUp('notsame');
     await mcp.call('not_the_same_person', { ref_a: 'bluesky:person:did-anna', ref_b: 'linkedin:person:anna' });
@@ -93,6 +109,24 @@ describe('close friends and never miss', () => {
     const results = await mcp.call('refresh', { wait: true });
     expect(llm.lastPrompt).toMatch(/Close friends[\s\S]*Anna Berg/);
     expect(results.signals.map((s: any) => [s.posts[0].native_id, s.reason])).toEqual([['a1', 'You never miss Anna Berg']]);
+    await mcp.close();
+  });
+
+  test('never miss and close friends first take effect at once, without a new run', async () => {
+    const { mcp } = await setUp('instant');
+    signals = [{ kind: 'post', title: 'Journo', reason: 'r', posts: ['bluesky:j1'] }];
+    await mcp.call('refresh', { wait: true });
+    const runs = llm.requests.length;
+    const annaP = byName((await mcp.call('list_people')).people, 'Anna Berg');
+
+    await mcp.call('update_person', { person_id: annaP.id, never_miss: true, close_friend: true });
+    expect((await mcp.call('get_results')).signals.map((s: any) => s.posts[0].native_id)).toEqual(['j1', 'a1']);
+    const mood = await mcp.call('get_current_mood');
+    await mcp.call('update_mood', { mood_id: mood.id, prioritise_close_friends: true });
+    await settle();
+    expect((await mcp.call('get_results')).signals.map((s: any) => s.posts[0].native_id)).toEqual(['a1', 'j1']);
+    expect(llm.requests.length).toBeGreaterThanOrEqual(runs);
+    signals = [];
     await mcp.close();
   });
 

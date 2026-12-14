@@ -117,13 +117,13 @@ describe('now screen', () => {
 
     await mcp.call('push_capsule', { platform_id: 'bluesky', capsule: { feed: [post('p1')] } });
     llm.reply({ signals: [signal('p1')] });
-    await browser.post('/now/refresh');
+    await browser.post('/feed/refresh');
     await settle();
 
     const page = await browser.get('/feed');
     expect(page.html).toMatch(/href="https:\/\/bsky\.app\/p\/p1"/);
     expect(page.html).toMatch(/fits/);
-    await browser.post('/now/done', { posts: 'bluesky:p1' });
+    await browser.post('/feed/done', { posts: 'bluesky:p1' });
     expect((await browser.get('/feed')).html).not.toMatch(/bsky\.app\/p\/p1/);
     await mcp.close();
   });

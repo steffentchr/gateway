@@ -113,9 +113,9 @@ describe('screens', () => {
     expect(now.html).toMatch(/unverified/);
     expect(now.html).toMatch(/data-recommendation="person:linkedin:person:u-anna"[\s\S]*?already connected/);
 
-    await browser.post('/now/dismiss', { recommendation_id: 'unverified:group:facebook:watch collectors dk' });
-    await browser.post('/now/mismatch', { person_a: 'bluesky:person:did-anna', person_b: 'linkedin:person:u-anna' });
-    await browser.post('/now/dismiss', { recommendation_id: 'person:linkedin:person:u-anna' });
+    await browser.post('/feed/dismiss', { recommendation_id: 'unverified:group:facebook:watch collectors dk' });
+    await browser.post('/feed/not-the-same-person', { ref_a: 'bluesky:person:did-anna', ref_b: 'linkedin:person:u-anna' });
+    await browser.post('/feed/dismiss', { recommendation_id: 'person:linkedin:person:u-anna' });
     expect((await browser.get('/feed')).html).not.toMatch(/data-recommendation=/);
 
     expect((await browser.get('/account')).html).toMatch(/collects watches|video software/);

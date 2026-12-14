@@ -79,7 +79,6 @@ export interface PlatformQuery {
   tier?: 'global' | 'european';
   country?: string;
   category?: string;
-  // Any of these categories.
   categories?: string[];
   includeHidden?: boolean;
   limit?: number;

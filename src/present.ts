@@ -1,4 +1,4 @@
-import type { StoredNudge } from './agent.ts';
+import type { StoredNudge } from './agent/nudges.ts';
 import type { Connection } from './connections.ts';
 import type { Platform } from './directory.ts';
 import type { Results } from './generation/service.ts';

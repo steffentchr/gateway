@@ -4,8 +4,6 @@ import { formatWindow } from '../../moods.ts';
 import { html } from '../html.ts';
 import type { PageResult } from '../page.ts';
 
-// The algorithm controls: change the current mood in your own words, its close-friends switch,
-// the account's layout, and the list of moods.
 export async function controlsPage(core: Core, account: Account, proposal?: { change: string; prompt: string }): Promise<PageResult> {
   const [moods, current] = await Promise.all([core.moods.list(account.id), core.moods.current(account.id)]);
   return {

@@ -50,6 +50,10 @@ _Avoid_: Algorithm, filter, view, profile
 The one mood the user is in right now. Gateway shows its signals and recommendations unless another mood is asked for by name.
 _Avoid_: Active mood, selected mood
 
+**Algorithm controls**:
+Where the user shapes what they see: the current mood's prompt, its close-friends switch, the layout and the list of moods. Names the whole sheet, never a single mood.
+_Avoid_: Settings, preferences
+
 **Mood window**:
 A recurring time slot, such as weekdays 07:00–09:00, during which a mood becomes the current mood by itself.
 _Avoid_: Schedule, trigger
@@ -103,7 +107,7 @@ One human the user is connected to, grouping their contacts across platforms, or
 _Avoid_: Contact (for the grouped human), friend, profile, identity
 
 **Close friend**:
-A person the user marks as close. A mood can ask for close friends first; otherwise it is a hint the LLM weighs.
+A person the user marks as close. A mood can put close friends first, which Gateway guarantees as a rule; otherwise it is a hint the LLM weighs.
 _Avoid_: Favourite, inner circle, best friend
 
 **Never miss**:

@@ -2,12 +2,15 @@ import type { Capsules } from '../capsules.ts';
 import type { Connections } from '../connections.ts';
 import type { Directory, Platform } from '../directory.ts';
 import type { CoreProfiles } from '../core-profiles.ts';
-import type { Agent } from '../agent.ts';
+import type { Nudges } from '../agent/nudges.ts';
+import type { Wishes } from '../agent/wishes.ts';
 import type { People } from '../people/people.ts';
 import type { Sql } from '../db/db.ts';
 import { GatewayError } from '../errors.ts';
 import type { Mood, Moods } from '../moods.ts';
-import { generate, ref, type PlatformBrief, type Recommendation, type Signal } from './engine.ts';
+import { keptApart, postRef } from '../refs.ts';
+import { generate, type PlatformBrief, type Recommendation, type Signal } from './engine.ts';
+import { applyRules } from './rules.ts';
 import type { Llm } from './llm.ts';
 import { rewriteMoodPrompt } from './rewrite.ts';
 
@@ -40,7 +43,8 @@ export class Generation {
   private readonly connections: Connections;
   private readonly coreProfiles: CoreProfiles;
   private readonly people: People;
-  private readonly agent: Agent;
+  private readonly nudges: Nudges;
+  private readonly wishes: Wishes;
   private readonly now: () => Date;
   private readonly budgetTokens: number;
   // One run at a time per mood; a new request waits for the one in flight.
@@ -55,7 +59,8 @@ export class Generation {
     connections: Connections;
     coreProfiles: CoreProfiles;
     people: People;
-    agent: Agent;
+    nudges: Nudges;
+    wishes: Wishes;
     now: () => Date;
     budgetTokens: number;
   }) {
@@ -63,7 +68,8 @@ export class Generation {
     this.connections = deps.connections;
     this.coreProfiles = deps.coreProfiles;
     this.people = deps.people;
-    this.agent = deps.agent;
+    this.nudges = deps.nudges;
+    this.wishes = deps.wishes;
     this.sql = deps.sql;
     this.llm = deps.llm;
     this.capsules = deps.capsules;
@@ -108,14 +114,22 @@ export class Generation {
     const [latest] = await this.sql`select status, error from result_sets where mood_id = ${mood.id} order by id desc limit 1`;
     const [account] = await this.sql`select capsules_changed_at from accounts where id = ${accountId}`;
     const done = await this.done(accountId);
-    const signals = ((ok?.signals ?? []) as Signal[])
-      .map((s) => ({ ...s, posts: s.posts.filter((p) => !done.has(ref(p.platform_id, p.native_id))) }))
+    const rules = await this.people.rules(accountId);
+    const generated = ((ok?.signals ?? []) as Signal[])
+      .map((s) => ({ ...s, posts: s.posts.filter((p) => !done.has(postRef(p.platform_id, p.native_id))) }))
       .filter((s) => s.posts.length);
     const dismissed = await this.dismissed(mood.id);
-    const keptApart = new Set((await this.people.splits(accountId)).flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
+    const signals = applyRules(generated, {
+      capsules: await this.capsules.all(accountId),
+      done,
+      neverMiss: rules.neverMiss,
+      closeFriends: rules.closeFriends,
+      prioritiseCloseFriends: mood.prioritiseCloseFriends,
+    });
+    const apart = keptApart(await this.people.splits(accountId));
     const personByRef = new Map((await this.people.list(accountId)).flatMap((p) => p.contacts.map((c) => [c.ref, p.id] as const)));
     const recommendations = ((ok?.recommendations ?? []) as Recommendation[])
-      .filter((r) => !dismissed.has(r.id) && !(r.ref && r.matched_from && keptApart.has(`${r.ref}|${r.matched_from.ref}`)))
+      .filter((r) => !dismissed.has(r.id) && !(r.ref && r.matched_from && apart.has(`${r.ref}|${r.matched_from.ref}`)))
       .map((r) => (r.ref && personByRef.has(r.ref) ? { ...r, person_id: personByRef.get(r.ref) } : r));
     return {
       mood: { id: mood.id, name: mood.name, prompt: mood.prompt, windows: mood.windows, prioritiseCloseFriends: mood.prioritiseCloseFriends },
@@ -151,7 +165,7 @@ export class Generation {
 
   private async done(accountId: number) {
     const rows = await this.sql`select platform_id, native_id from done_posts where account_id = ${accountId}`;
-    return new Set(rows.map((r) => ref(r.platformId, r.nativeId)));
+    return new Set(rows.map((r) => postRef(r.platformId, r.nativeId)));
   }
 
   private async run(accountId: number, moodId: number) {
@@ -182,9 +196,8 @@ export class Generation {
           dismissed: await this.dismissed(moodId),
           splits: await this.people.splits(accountId),
           prioritiseCloseFriends: mood.prioritiseCloseFriends,
-          ...(await this.people.rules(accountId)),
-          ...(await this.agent.forGeneration(accountId)),
-          now: startedAt,
+          closeFriends: (await this.people.rules(accountId)).closeFriends,
+          agent: { wishes: await this.wishes.active(accountId), ...(await this.nudges.forGeneration(accountId)) },
         },
         this.llm,
       );
@@ -192,7 +205,8 @@ export class Generation {
         insert into result_sets (account_id, mood_id, status, summary, signals, recommendations, capsules_as_of, started_at)
         values (${accountId}, ${moodId}, 'ok', ${result.summary}, ${this.sql.json(result.signals as any)}, ${this.sql.json(result.recommendations as any)},
           ${account.capsulesChangedAt}, ${startedAt})`;
-      await this.agent.storeFromRun(accountId, moodId, result.nudges, result.wishes);
+      await this.nudges.storeFromRun(accountId, moodId, result.nudges);
+      await this.wishes.propose(accountId, result.wishes);
     } catch (err) {
       const message = err instanceof GatewayError ? err.message : `Generation failed: ${(err as Error).message}`;
       if (!(err instanceof GatewayError)) console.error('generation', err);

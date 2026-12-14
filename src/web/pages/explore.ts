@@ -60,14 +60,13 @@ export function recommendationCard(r: Recommendation, platformNames: Map<string,
   <div class="row" style="margin-top:8px">
     ${r.kind === 'platform' ? html`<form class="inline" method="post" action="/connect/${r.platform_id}"><input type="hidden" name="back" value="${back}"><button class="btn-sm primary">Join</button></form>` : ''}
     ${r.ref && r.matched_from
-      ? html`<form class="inline" method="post" action="/now/mismatch"><input type="hidden" name="person_a" value="${r.ref}"><input type="hidden" name="person_b" value="${r.matched_from.ref}"><input type="hidden" name="back" value="${back}"><button class="btn-sm">Not the same person</button></form>`
+      ? html`<form class="inline" method="post" action="/feed/not-the-same-person"><input type="hidden" name="ref_a" value="${r.ref}"><input type="hidden" name="ref_b" value="${r.matched_from.ref}"><input type="hidden" name="back" value="${back}"><button class="btn-sm">Not the same person</button></form>`
       : ''}
-    <form class="inline" method="post" action="/now/dismiss"><input type="hidden" name="recommendation_id" value="${r.id}"><input type="hidden" name="back" value="${back}"><button class="btn-sm">Not for me</button></form>
+    <form class="inline" method="post" action="/feed/dismiss"><input type="hidden" name="recommendation_id" value="${r.id}"><input type="hidden" name="back" value="${back}"><button class="btn-sm">Not for me</button></form>
   </div>
 </div>`;
 }
 
-// The three sections Rebuild shows: what you're on, what the agent suggests, what else is out there.
 export async function exploreSections(core: Core, account: Account, chipId: string, back: string, basePath: string) {
   const [connections, results] = await Promise.all([core.connections.list(account.id), core.generation.results(account.id)]);
   const connected = new Set(connections.map((c) => c.platformId));
@@ -97,9 +96,9 @@ ${mine.length
     : html`<p class="muted">Nothing connected yet. Pick the platforms you use below or in the <a href="/explore/directory">full Directory</a>.</p>`}
 
 ${platformRecs.length
-    ? html`<div class="eyebrow ai">Suggested by your agent · AI</div>
+    ? html`<div class="eyebrow ai">Recommended by your agent · AI</div>
 <h2>You might like these</h2>
-<p class="muted small">Nobody pays to appear here. Each suggestion says why.</p>
+<p class="muted small">Nobody pays to appear here. Each recommendation says why.</p>
 ${platformRecs.map((r) => recommendationCard(r, names, back))}`
     : ''}
 

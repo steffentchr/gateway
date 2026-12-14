@@ -3,14 +3,10 @@ import type { Core } from '../../core.ts';
 import type { Person } from '../../people/people.ts';
 import { html } from '../html.ts';
 import type { PageResult } from '../page.ts';
-
-export const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]!.toUpperCase())
-    .join('');
+import { initials } from '../format.ts';
+import { nudgeCard } from './agent.ts';
+import { recommendationCard } from './explore.ts';
+import { contactRef } from '../../refs.ts';
 
 async function platformNames(core: Core, people: Person[]) {
   const ids = [...new Set(people.flatMap((p) => p.contacts.map((c) => c.platformId)))];
@@ -42,18 +38,23 @@ ${people.map(
 }
 
 export async function personPage(core: Core, account: Account, personId: number): Promise<PageResult> {
-  const [person, everyone, capsules] = await Promise.all([
+  const [person, everyone, capsules, nudges, results] = await Promise.all([
     core.people.get(account.id, personId),
     core.people.list(account.id),
     core.capsules.all(account.id),
+    core.nudges.openNudges(account.id),
+    core.generation.results(account.id),
   ]);
   const names = await platformNames(core, [person]);
   const refs = new Set(person.contacts.map((c) => c.ref));
   const posts = capsules
-    .flatMap((c) => (c.feed ?? []).filter((p) => refs.has(`${c.platform}:person:${p.author.native_id}`)).map((p) => ({ platform: c.platform, post: p })))
+    .flatMap((c) => (c.feed ?? []).filter((p) => refs.has(contactRef(c.platform, p.author.native_id))).map((p) => ({ platform: c.platform, post: p })))
     .sort((a, b) => b.post.created_at.localeCompare(a.post.created_at))
     .slice(0, 10);
   const others = everyone.filter((p) => p.id !== person.id);
+  const theirNudges = nudges.filter((n) => n.people.some((p) => refs.has(p.ref)));
+  const theirRecommendations = results.recommendations.filter((r) => r.person_id === person.id || (r.ref && refs.has(r.ref)));
+  const back = `/people/${person.id}`;
 
   return {
     title: person.displayName,
@@ -86,6 +87,12 @@ ${others.length
   <select name="other_person_id" style="flex:1">${others.map((o) => html`<option value="${o.id}">${o.displayName}</option>`)}</select>
   <button class="btn-sm">Merge</button>
 </form></details>`
+    : ''}
+
+${theirNudges.length || theirRecommendations.length
+    ? html`<div class="eyebrow ai">From your agent · AI</div>
+${theirNudges.map((n) => nudgeCard(n, back))}
+${theirRecommendations.map((r) => recommendationCard(r, names, back))}`
     : ''}
 
 <div class="eyebrow">Recent posts</div>

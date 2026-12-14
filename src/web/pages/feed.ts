@@ -6,6 +6,7 @@ import { html } from '../html.ts';
 import type { PageResult } from '../page.ts';
 import type { Person } from '../../people/people.ts';
 import { recommendationCard } from './explore.ts';
+import { when } from '../format.ts';
 
 const DAY_NAMES: Record<string, string> = { sat: 'Saturday', sun: 'Sunday' };
 
@@ -26,6 +27,19 @@ export function greeting(at: Date, timeZone: string, name?: string) {
 
 const TYPE_LABEL: Record<string, string> = { needs_help: 'needs help' };
 
+interface CardContext {
+  platformNames: Map<string, string>;
+  byRef: Map<string, Person>;
+  compact: boolean;
+  now: Date;
+  timeZone: string;
+}
+
+function authorOf(p: Signal['posts'][number], byRef: Map<string, Person>) {
+  const person = p.author_ref ? byRef.get(p.author_ref) : undefined;
+  return person ? html`<a href="/people/${person.id}">${person.displayName}</a>` : p.author;
+}
+
 function neverMissButton(s: Signal, byRef: Map<string, Person>) {
   const author = s.posts.find((p) => p.author_ref);
   if (!author?.author_ref) return '';
@@ -37,20 +51,21 @@ function neverMissButton(s: Signal, byRef: Map<string, Person>) {
   <button class="btn-sm">Never miss ${name}</button></form>`;
 }
 
-function signalCard(s: Signal, platformNames: Map<string, string>, compact: boolean, byRef: Map<string, Person>) {
+function signalCard(s: Signal, ctx: CardContext) {
+  const { platformNames, byRef, compact } = ctx;
   const first = s.posts[0];
   return html`
 <div class="card${compact ? ' compact' : ''}" data-signal data-type="${s.type ?? 'post'}">
-  <div class="row meta">${platformNames.get(first.platform_id) ?? first.platform_id} · ${first.created_at.slice(0, 10)}
+  <div class="row meta">${platformNames.get(first.platform_id) ?? first.platform_id} · ${when(first.created_at, ctx.now, ctx.timeZone)}
     <span class="tag end ${s.kind === 'digest' ? 'ai' : ''}">${s.kind === 'digest' ? 'digest · AI' : (TYPE_LABEL[s.type] ?? s.type ?? 'post')}</span></div>
   <h3 style="margin:4px 0">${s.title}</h3>
   ${s.summary && !compact ? html`<p class="small">${s.summary}</p>` : ''}
   ${(compact ? s.posts.slice(0, 1) : s.posts).map(
-    (p) => html`<div class="small"><a href="${p.url}" rel="noopener">${platformNames.get(p.platform_id) ?? p.platform_id}</a> · ${p.author}${p.text ? html`: ${p.text.slice(0, 200)}` : ''}</div>`,
+    (p) => html`<div class="small"><a href="${p.url}" rel="noopener">${platformNames.get(p.platform_id) ?? p.platform_id}</a> · ${authorOf(p, byRef)}${p.text ? html`: ${p.text.slice(0, 200)}` : ''}</div>`,
   )}
   <details><summary>Why this?</summary><p class="small">${s.reason}</p></details>
   <div class="row" style="margin-top:8px">
-    <form class="inline" method="post" action="/now/done">
+    <form class="inline" method="post" action="/feed/done">
       ${s.posts.map((p) => html`<input type="hidden" name="posts" value="${p.platform_id}:${p.native_id}">`)}<button class="btn-sm">Done</button>
     </form>
     ${neverMissButton(s, byRef)}
@@ -63,14 +78,14 @@ function signalCard(s: Signal, platformNames: Map<string, string>, compact: bool
 
 // People first: the LLM's order is kept within each person, people in order of their first signal.
 function peopleFirst(signals: Signal[], byRef: Map<string, Person>): [string, Signal[]][] {
-  const groups = new Map<string, Signal[]>();
+  const groups = new Map<number, [string, Signal[]]>();
   const rest: Signal[] = [];
   for (const s of signals) {
     const person = s.posts.map((p) => (p.author_ref ? byRef.get(p.author_ref) : undefined)).find(Boolean);
-    if (person) groups.set(person.displayName, [...(groups.get(person.displayName) ?? []), s]);
+    if (person) groups.set(person.id, [person.displayName, [...(groups.get(person.id)?.[1] ?? []), s]]);
     else rest.push(s);
   }
-  return [...groups, ...(rest.length ? ([['Everything else', rest]] as [string, Signal[]][]) : [])];
+  return [...groups.values(), ...(rest.length ? ([['Everything else', rest]] as [string, Signal[]][]) : [])];
 }
 
 export async function feedPage(core: Core, account: Account): Promise<PageResult> {
@@ -82,8 +97,9 @@ export async function feedPage(core: Core, account: Account): Promise<PageResult
     core.people.list(account.id),
   ]);
   const byRef = new Map(people.flatMap((p) => p.contacts.map((c) => [c.ref, p] as const)));
+  const card = (s: Signal, compactCard = account.layout === 'compact') =>
+    signalCard(s, { platformNames, byRef, compact: compactCard, now: core.now(), timeZone: account.timeZone });
   const name = capsules.find((c) => c.identity)?.identity?.display_name.split(' ')[0];
-  const compact = account.layout === 'compact';
   const platformIds = [
     ...new Set([
       ...results.signals.flatMap((s) => s.posts.map((p) => p.platform_id)),
@@ -109,7 +125,7 @@ export async function feedPage(core: Core, account: Account): Promise<PageResult
   ${results.generatedAt ? html`Updated ${results.generatedAt.toISOString().slice(0, 16).replace('T', ' ')} UTC` : 'Not generated yet'}
   ${results.stale ? html`<span class="tag" data-stale>capsules changed</span>` : ''}
   ${results.running ? html`<span class="tag ai">generating…</span>` : ''}
-  <form class="inline end" method="post" action="/now/refresh"><button class="btn-sm">Refresh</button></form>
+  <form class="inline end" method="post" action="/feed/refresh"><button class="btn-sm">Refresh</button></form>
 </div>
 ${results.lastError ? html`<p class="error small">The last run failed: ${results.lastError}</p>` : ''}
 ${results.summary
@@ -121,11 +137,11 @@ ${summaries.length === 0
       ? html`<p class="muted">Nothing to show for this mood${results.generatedAt ? '' : ' yet'}.</p>`
       : account.layout === 'people'
         ? peopleFirst(results.signals, byRef).map(
-            ([name, signals]) => html`<div data-person-group="${name}"><div class="eyebrow">${name}</div>${signals.map((s) => signalCard(s, platformNames, false, byRef))}</div>`,
+            ([name, signals]) => html`<div data-person-group="${name}"><div class="eyebrow">${name}</div>${signals.map((s) => card(s, false))}</div>`,
           )
-        : results.signals.map((s) => signalCard(s, platformNames, compact, byRef))}
+        : results.signals.map((s) => card(s))}
 ${results.recommendations.length
-    ? html`<div class="eyebrow ai">Suggested by your agent · AI</div>${results.recommendations.map((r) => recommendationCard(r, platformNames, '/feed'))}`
+    ? html`<div class="eyebrow ai">Recommended by your agent · AI</div>${results.recommendations.map((r) => recommendationCard(r, platformNames, '/feed'))}`
     : ''}
 ${summaries.length ? html`<p class="end-note">That's everything for now. No endless scroll.</p>` : ''}`,
   };

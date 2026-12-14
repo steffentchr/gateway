@@ -41,6 +41,8 @@ function postRefs(value: unknown) {
     });
 }
 
+const SETUP_TOKEN = 'Made during setup';
+
 type Handler = (req: Request, res: Response, account: Account) => Promise<PageResult | void>;
 
 export function webRoutes(core: Core, options: WebOptions) {
@@ -65,7 +67,7 @@ export function webRoutes(core: Core, options: WebOptions) {
     if (!account) return res.redirect(303, '/');
     try {
       const result = await handler(req, res, account);
-      if (result && !res.headersSent) render(res, result, true, 200, await core.agent.newCount(account.id));
+      if (result && !res.headersSent) render(res, result, true, 200, await core.nudges.newCount(account.id));
     } catch (err) {
       if (!(err instanceof GatewayError)) return next(err);
       render(res, errorPage(err.message), true, err instanceof NotFoundError ? 404 : 400);
@@ -73,8 +75,6 @@ export function webRoutes(core: Core, options: WebOptions) {
   };
 
   const redirect = (to: string) => (_req: Request, res: Response) => res.redirect(301, to);
-
-  // Sign-in: email, then a code. Signing up and signing in are the same.
 
   router.get('/', async (req, res) => {
     if (await accountFor(req)) return res.redirect(303, '/feed');
@@ -120,23 +120,27 @@ export function webRoutes(core: Core, options: WebOptions) {
     res.redirect(303, '/');
   });
 
-  // Onboarding, once per new account.
-
-  router.get('/start', page(async () => zeroPage()));
-  router.get('/start/platforms', page(async (_req, _res, account) => platformsStep(core, account)));
+  router.get('/start', page(async (_req, res, account) => {
+    if (account.onboardedAt) return res.redirect(303, '/feed');
+    return zeroPage();
+  }));
+  router.get('/start/platforms', page(async (req, _res, account) => platformsStep(core, account, String(req.query.query ?? ''))));
   router.post('/start/platforms', page(async (req, res, account) => {
     const chosen = new Set([req.body.platforms ?? []].flat().map(String));
-    const global = (await core.directory.list({ tier: 'global', limit: 100 })).platforms;
-    for (const p of global) {
-      if (chosen.has(p.id)) await core.connections.connect(account.id, p.id);
-      else await core.connections.disconnect(account.id, p.id);
+    // Only the platforms the step showed change; anything connected elsewhere stays.
+    for (const id of new Set([req.body.shown ?? []].flat().map(String))) {
+      if (chosen.has(id)) await core.connections.connect(account.id, id);
+      else await core.connections.disconnect(account.id, id);
     }
     res.redirect(303, '/start/mcp');
   }));
   router.get('/start/mcp', page(async (req, _res, account) => mcpStep(core, account, `${req.protocol}://${req.get('host')}`)));
   router.post('/start/mcp', page(async (req, _res, account) => {
-    const { token } = await core.tokens.create(account.id, 'First token');
-    return mcpStep(core, account, `${req.protocol}://${req.get('host')}`, token);
+    const host = `${req.protocol}://${req.get('host')}`;
+    const made = (await core.tokens.list(account.id)).some((token) => token.name === SETUP_TOKEN && !token.revokedAt);
+    if (made) return mcpStep(core, account, host, undefined, true);
+    const { token } = await core.tokens.create(account.id, SETUP_TOKEN);
+    return mcpStep(core, account, host, token);
   }));
   router.get('/start/world', page(async (req, _res, account) => worldStep(core, account, req.query as Record<string, string>)));
   router.get('/start/done', page(async (_req, _res, account) => doneStep(core, account)));
@@ -146,8 +150,6 @@ export function webRoutes(core: Core, options: WebOptions) {
       res.redirect(303, '/feed');
     }));
   }
-
-  // The four tabs.
 
   router.get('/feed', page(async (_req, _res, account) => feedPage(core, account)));
   router.get('/people', page(async (_req, _res, account) => peoplePage(core, account)));
@@ -185,52 +187,52 @@ export function webRoutes(core: Core, options: WebOptions) {
   router.get('/agent', page(async (_req, _res, account) => agentPage(core, account)));
 
   router.post('/agent/handle', page(async (req, res, account) => {
-    await core.agent.handle(account.id, postRefs(req.body.posts));
+    await core.nudges.handle(account.id, postRefs(req.body.posts));
     res.redirect(303, '/agent');
   }));
 
   router.post('/agent/nudges/:id/done', page(async (req, res, account) => {
-    await core.agent.markDone(account.id, Number(req.params.id));
-    res.redirect(303, '/agent');
+    await core.nudges.markDone(account.id, Number(req.params.id));
+    res.redirect(303, localPath(req.body.back, '/agent'));
   }));
 
   router.post('/agent/nudges/:id/put-off', page(async (req, res, account) => {
-    await core.agent.putOff(account.id, Number(req.params.id));
-    res.redirect(303, '/agent');
+    await core.nudges.putOff(account.id, Number(req.params.id));
+    res.redirect(303, localPath(req.body.back, '/agent'));
   }));
 
   router.post('/agent/wishes', page(async (req, res, account) => {
-    await core.agent.addWish(account.id, String(req.body.text ?? ''));
+    await core.wishes.add(account.id, String(req.body.text ?? ''));
     res.redirect(303, '/agent');
   }));
 
   router.post('/agent/wishes/:id', page(async (req, res, account) => {
-    await core.agent.setWish(account.id, Number(req.params.id), req.body.active === '1');
+    await core.wishes.set(account.id, Number(req.params.id), req.body.active === '1');
     res.redirect(303, '/agent');
   }));
 
   router.post('/agent/wishes/:id/remove', page(async (req, res, account) => {
-    await core.agent.removeWish(account.id, Number(req.params.id));
+    await core.wishes.remove(account.id, Number(req.params.id));
     res.redirect(303, '/agent');
   }));
 
-  router.post('/now/refresh', page(async (req, res, account) => {
+  router.post('/feed/refresh', page(async (req, res, account) => {
     await core.generation.refresh(account.id);
     res.redirect(303, localPath(req.body.back, '/feed'));
   }));
 
-  router.post('/now/done', page(async (req, res, account) => {
+  router.post('/feed/done', page(async (req, res, account) => {
     await core.generation.markDone(account.id, postRefs(req.body.posts));
     res.redirect(303, localPath(req.body.back, '/feed'));
   }));
 
-  router.post('/now/dismiss', page(async (req, res, account) => {
+  router.post('/feed/dismiss', page(async (req, res, account) => {
     await core.generation.dismiss(account.id, String(req.body.recommendation_id ?? ''));
     res.redirect(303, localPath(req.body.back, '/feed'));
   }));
 
-  router.post('/now/mismatch', page(async (req, res, account) => {
-    await core.people.notSamePerson(account.id, String(req.body.person_a ?? ''), String(req.body.person_b ?? ''));
+  router.post('/feed/not-the-same-person', page(async (req, res, account) => {
+    await core.people.notSamePerson(account.id, String(req.body.ref_a ?? ''), String(req.body.ref_b ?? ''));
     res.redirect(303, localPath(req.body.back, '/feed'));
   }));
 
@@ -259,8 +261,6 @@ export function webRoutes(core: Core, options: WebOptions) {
     if (req.body.delete_capsule === '1') await core.capsules.delete(account.id, platformId);
     res.redirect(303, '/explore');
   }));
-
-  // Algorithm controls and moods.
 
   router.get('/feed/controls', page(async (_req, _res, account) => controlsPage(core, account)));
 
@@ -316,8 +316,6 @@ export function webRoutes(core: Core, options: WebOptions) {
     res.redirect(303, '/feed/controls');
   }));
 
-  // Account sheet.
-
   router.get('/account', page(async (req, _res, account) => accountPage(core, account, req)));
 
   router.post('/account/email', page(async (req, _res, account) => {
@@ -351,11 +349,14 @@ export function webRoutes(core: Core, options: WebOptions) {
     res.redirect(303, '/account#mcp');
   }));
 
-  // Where the old pages went.
   router.get('/now', redirect('/feed'));
   router.get('/connect', redirect('/explore/directory'));
   router.get('/connections', redirect('/explore'));
   router.get('/me', redirect('/account#profile'));
+  // A form posted from a page loaded before the move keeps working.
+  for (const [from, to] of [['refresh', 'refresh'], ['done', 'done'], ['dismiss', 'dismiss'], ['mismatch', 'not-the-same-person']]) {
+    router.post(`/now/${from}`, (_req, res) => res.redirect(308, `/feed/${to}`));
+  }
 
   return router;
 }

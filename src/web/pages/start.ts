@@ -20,28 +20,39 @@ export function zeroPage(): PageResult {
   };
 }
 
-export async function platformsStep(core: Core, account: Account): Promise<PageResult> {
-  const [global, connections] = await Promise.all([core.directory.list({ tier: 'global', limit: 100 }), core.connections.list(account.id)]);
+export async function platformsStep(core: Core, account: Account, query = ''): Promise<PageResult> {
+  const [global, found, connections] = await Promise.all([
+    core.directory.list({ tier: 'global', limit: 100 }),
+    query.trim() ? core.directory.list({ tier: 'european', query: query.trim(), limit: 20 }) : Promise.resolve({ total: 0, platforms: [] }),
+    core.connections.list(account.id),
+  ]);
   const connected = new Set(connections.map((c) => c.platformId));
+  const shown = [...global.platforms, ...found.platforms];
   return {
     title: 'Your platforms',
     back: '/start',
     body: html`
-<form id="platforms" method="post" action="/start/platforms">
-  <div class="eyebrow">Step 1 of 3</div>
-  <h1>Which platforms do you use?</h1>
-  <p class="lede">Tick the ones you're on. European platforms are in the Directory; you can add them next.</p>
-  ${global.platforms.map(
-    (p) => html`<label class="check"><input type="checkbox" name="platforms" value="${p.id}" ${connected.has(p.id) ? 'checked' : ''}>
-    <span><strong>${p.name}</strong><br><span class="muted small">${p.directoryDescription}</span></span></label>`,
-  )}
+<div class="eyebrow">Step 1 of 3</div>
+<h1>Which platforms do you use?</h1>
+<p class="lede">Tick the ones you're on. Search for the European ones.</p>
+<form method="get" action="/start/platforms" class="row">
+  <input name="query" placeholder="Search the Directory, e.g. Oase" value="${query}" style="flex:1"><button class="btn-sm">Search</button>
 </form>
-<p><a href="/explore/directory">Search the Directory for European platforms →</a></p>`,
+<form id="platforms" method="post" action="/start/platforms">
+  ${shown.map((p) => html`<input type="hidden" name="shown" value="${p.id}">`)}
+  ${query.trim() ? html`<div class="eyebrow">Found ${found.total}</div>${found.platforms.map((p) => platformCheck(p, connected))}<div class="eyebrow">Global</div>` : ''}
+  ${global.platforms.map((p) => platformCheck(p, connected))}
+</form>`,
     foot: html`<button class="btn" form="platforms">Continue</button>`,
   };
 }
 
-export async function mcpStep(core: Core, account: Account, host: string, newToken?: string): Promise<PageResult> {
+function platformCheck(p: { id: string; name: string; directoryDescription: string }, connected: Set<string>) {
+  return html`<label class="check"><input type="checkbox" name="platforms" value="${p.id}" ${connected.has(p.id) ? 'checked' : ''}>
+    <span><strong>${p.name}</strong><br><span class="muted small">${p.directoryDescription}</span></span></label>`;
+}
+
+export async function mcpStep(core: Core, account: Account, host: string, newToken?: string, alreadyMade = false): Promise<PageResult> {
   const endpoint = `${host}/mcp`;
   return {
     title: 'Bring your data in',
@@ -53,7 +64,9 @@ export async function mcpStep(core: Core, account: Account, host: string, newTok
 ${newToken
     ? html`<div class="card"><div class="eyebrow">Your token</div><p class="small">Copy it now; it won't be shown again.</p><pre data-token="${newToken}">${newToken}</pre>
 <div class="eyebrow">Add Gateway to Claude Code</div><pre>claude mcp add --scope user --transport http gateway ${endpoint} --header "Authorization: Bearer ${newToken}"</pre></div>`
-    : html`<form method="post" action="/start/mcp"><button class="btn-sm primary">Create my MCP token</button></form>`}
+    : alreadyMade
+      ? html`<div class="card"><p class="small">You've already made a token during setup. If you've lost it, revoke it and make a new one in your <a href="/account#mcp">account</a>.</p></div>`
+      : html`<form method="post" action="/start/mcp"><button class="btn-sm primary">Create my MCP token</button></form>`}
 <div class="card">
   <div class="eyebrow">Then, in the Gateway repo</div>
   <p class="small">Ask Claude to <em>"ingest my LinkedIn download from ~/Downloads/linkedin"</em>, or to <em>"browse my Facebook feed into Gateway"</em>. The gateway-ingest skill does the rest.</p>
@@ -74,12 +87,11 @@ ${await exploreSections(core, account, q.chip ?? 'all', `/start/world?chip=${q.c
 }
 
 export async function doneStep(core: Core, account: Account): Promise<PageResult> {
-  const [connections, capsules, dismissed] = await Promise.all([
+  const [connections, people, dismissed] = await Promise.all([
     core.connections.list(account.id),
-    core.capsules.all(account.id),
+    core.people.list(account.id),
     core.sql`select count(*)::int as n from dismissals d join moods m on m.id = d.mood_id where m.account_id = ${account.id}`,
   ]);
-  const people = new Set(capsules.flatMap((c) => (c.contacts ?? []).map((p) => `${c.platform}:${p.native_id}`))).size;
   return {
     title: 'All set',
     body: html`
@@ -87,8 +99,7 @@ export async function doneStep(core: Core, account: Account): Promise<PageResult
 <h1>Your social world, in one place.</h1>
 <div class="stats">
   <div class="stat"><strong>${connections.length}</strong><span class="muted small">Platforms connected</span></div>
-  <div class="stat"><strong>${capsules.length}</strong><span class="muted small">Capsules pushed</span></div>
-  <div class="stat"><strong>${people}</strong><span class="muted small">People you know</span></div>
+  <div class="stat"><strong>${people.length}</strong><span class="muted small">People you know</span></div>
   <div class="stat"><strong>${dismissed[0].n}</strong><span class="muted small">"No thank yous" kept</span></div>
 </div>
 <p class="lede" style="margin-top:16px">Your capsules, connections and no-thank-yous are yours: you can see, change or delete all of it.</p>`,
