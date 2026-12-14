@@ -49,7 +49,7 @@ test('Directory and platform card', async () => {
 });
 
 test('moods and account', async () => {
-  const moods = await ok('/moods', /What(&#39;|')s going on/);
+  const moods = await ok('/feed/controls', /Make your feed yours[\s\S]*Your moods[\s\S]*What(&#39;|')s going on/);
   const id = moods.match(/data-mood="(\d+)"/)![1];
   await ok(`/moods/${id}`, /name="prompt"/);
   await ok('/account', /fresh|steffen@example\.com[\s\S]*Core profile[\s\S]*Time zone[\s\S]*claude mcp add --scope user --transport http gateway http:\/\/127\.0\.0\.1:\d+\/mcp/);

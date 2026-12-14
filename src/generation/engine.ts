@@ -28,7 +28,11 @@ export interface GenerationInput {
   dismissed?: Set<string>;
   // Pairs of person refs the user said are not the same human.
   mismatches?: [string, string][];
+  prioritiseCloseFriends?: boolean;
 }
+
+export const SIGNAL_TYPES = ['post', 'event', 'article', 'activity', 'listing', 'conversation', 'needs_help'] as const;
+export type SignalType = (typeof SIGNAL_TYPES)[number];
 
 export interface SignalPost {
   platform_id: string;
@@ -41,6 +45,7 @@ export interface SignalPost {
 
 export interface Signal {
   kind: 'post' | 'digest';
+  type: SignalType;
   title: string;
   summary?: string;
   reason: string;
@@ -63,14 +68,17 @@ export interface Recommendation {
 }
 
 export interface GenerationResult {
+  summary: string | null;
   signals: Signal[];
   recommendations: Recommendation[];
 }
 
 const replySchema = z.object({
+  summary: z.string().optional(),
   signals: z.array(
     z.object({
       kind: z.enum(['post', 'digest']),
+      type: z.string().optional(),
       title: z.string(),
       summary: z.string().optional(),
       reason: z.string(),
@@ -97,12 +105,16 @@ const SYSTEM = `You are Gateway, the user's own feed reader across all their soc
 The user is in a mood: a plain-language prompt describing what they want to see right now. You decide what to show them.
 
 Reply with one JSON object and nothing else:
-{"signals": [{"kind": "post" | "digest", "title": string, "summary"?: string, "reason": string, "posts": [string]}],
+{"summary": string,
+ "signals": [{"kind": "post" | "digest", "type": "post" | "event" | "article" | "activity" | "listing" | "conversation" | "needs_help", "title": string, "summary"?: string, "reason": string, "posts": [string]}],
  "recommendations": [{"kind": "person" | "group" | "platform", "reason": string,
    "target"?: string, "matched_from"?: string, "platform_id"?: string,
    "unverified"?: {"platform_id": string, "name": string}}]}
 
+Summary: two or three plain sentences on what is going on in the user's social world for this mood, like a friend catching them up.
+
 Signals:
+- "type" says what the signal is about: an event, an article, an activity (a match, a ride, a streak), a listing (something for sale or rent), a conversation, someone who needs help, or a plain post.
 - Something worth the user's attention: one post, or the same story posted in several places (list every post), or a digest that collates several posts into what is going on (give a short summary).
 - Refer to posts only by the ids shown in brackets, like "linkedin:123". Never invent posts or ids.
 
@@ -199,6 +211,7 @@ export function buildPrompt(input: GenerationInput) {
       const sections = (['posts', 'feed', 'groups', 'events', 'contacts'] as const).map((s) => sectionStatus(c, s)).join(', ');
       return `- ${c.platform}${who}: ${sections}`;
     }),
+    ...(input.prioritiseCloseFriends ? ['', 'This mood puts close friends first: show what they share before anything else.'] : []),
     ...(input.mismatches?.length ? ['', 'Not the same person (never match these):', ...input.mismatches.map(([a, b]) => `- ${a} and ${b}`)] : []),
   ].join('\n');
 
@@ -290,6 +303,7 @@ function signalsFrom(reply: Reply, candidates: Map<string, Candidate>): Signal[]
     if (!refs.length) continue;
     signals.push({
       kind: s.kind,
+      type: (SIGNAL_TYPES as readonly string[]).includes(s.type ?? '') ? (s.type as SignalType) : 'post',
       title: s.title,
       ...(s.kind === 'digest' && s.summary ? { summary: s.summary } : {}),
       reason: s.reason,
@@ -343,5 +357,7 @@ function recommendationsFrom(reply: Reply, input: GenerationInput, people: Map<s
 export async function generate(input: GenerationInput, llm: Llm): Promise<GenerationResult> {
   const { prompt, candidates, people } = buildPrompt(input);
   const reply = await ask(llm, prompt);
-  return { signals: signalsFrom(reply, candidates), recommendations: recommendationsFrom(reply, input, people) };
+  const signals = signalsFrom(reply, candidates);
+  const summary = reply.summary?.trim() || signals.find((s) => s.kind === 'digest' && s.summary)?.summary || null;
+  return { summary, signals, recommendations: recommendationsFrom(reply, input, people) };
 }

@@ -23,6 +23,7 @@ export interface Mood {
   name: string;
   prompt: string;
   windows: MoodWindow[];
+  prioritiseCloseFriends: boolean;
 }
 
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$|^24:00$/, 'use HH:MM');
@@ -84,11 +85,11 @@ export class Moods {
   }
 
   async list(accountId: number): Promise<Mood[]> {
-    return this.sql<Mood[]>`select id, name, prompt, windows from moods where account_id = ${accountId} order by id`;
+    return this.sql<Mood[]>`select id, name, prompt, windows, prioritise_close_friends from moods where account_id = ${accountId} order by id`;
   }
 
   async get(accountId: number, moodId: number): Promise<Mood> {
-    const [mood] = await this.sql<Mood[]>`select id, name, prompt, windows from moods where id = ${moodId} and account_id = ${accountId}`;
+    const [mood] = await this.sql<Mood[]>`select id, name, prompt, windows, prioritise_close_friends from moods where id = ${moodId} and account_id = ${accountId}`;
     if (!mood) throw new NotFoundError(`Unknown mood: ${moodId}`);
     return mood;
   }
@@ -103,20 +104,26 @@ export class Moods {
     const windows = await this.validateWindows(accountId, null, input.windows ?? []);
     const [mood] = await this.sql<Mood[]>`
       insert into moods (account_id, name, prompt, windows) values (${accountId}, ${fields.name}, ${fields.prompt}, ${this.sql.json(windows as any)})
-      returning id, name, prompt, windows`;
+      returning id, name, prompt, windows, prioritise_close_friends`;
     for (const listener of this.saved) await listener(accountId, mood.id);
     return mood;
   }
 
-  async update(accountId: number, moodId: number, input: { name?: string; prompt?: string; windows?: unknown }): Promise<Mood> {
+  async update(
+    accountId: number,
+    moodId: number,
+    input: { name?: string; prompt?: string; windows?: unknown; prioritiseCloseFriends?: boolean },
+  ): Promise<Mood> {
     const existing = await this.get(accountId, moodId);
     const fields = this.validate({ name: input.name ?? existing.name, prompt: input.prompt ?? existing.prompt });
     const windows = input.windows === undefined ? existing.windows : await this.validateWindows(accountId, moodId, input.windows);
     const [mood] = await this.sql<Mood[]>`
-      update moods set name = ${fields.name}, prompt = ${fields.prompt}, windows = ${this.sql.json(windows as any)}
-      where id = ${moodId} returning id, name, prompt, windows`;
-    const nameOrPromptChanged = fields.name !== existing.name || fields.prompt !== existing.prompt;
-    if (nameOrPromptChanged) for (const listener of this.saved) await listener(accountId, mood.id);
+      update moods set name = ${fields.name}, prompt = ${fields.prompt}, windows = ${this.sql.json(windows as any)},
+        prioritise_close_friends = ${input.prioritiseCloseFriends ?? existing.prioritiseCloseFriends}
+      where id = ${moodId} returning id, name, prompt, windows, prioritise_close_friends`;
+    const changesWhatItShows =
+      fields.name !== existing.name || fields.prompt !== existing.prompt || mood.prioritiseCloseFriends !== existing.prioritiseCloseFriends;
+    if (changesWhatItShows) for (const listener of this.saved) await listener(accountId, mood.id);
     return mood;
   }
 

@@ -1,6 +1,7 @@
 import type { Connection } from './connections.ts';
 import type { Platform } from './directory.ts';
 import type { Results } from './generation/service.ts';
+import type { Mood } from './moods.ts';
 
 // The shapes Gateway shows to MCP clients: snake_case, like the capsule schema.
 
@@ -32,7 +33,8 @@ export function presentConnection(c: Connection) {
 
 export function presentResults(r: Results) {
   return {
-    mood: r.mood,
+    mood: presentMood(r.mood),
+    summary: r.summary,
     generated_at: r.generatedAt?.toISOString() ?? null,
     stale: r.stale,
     running: r.running,
@@ -40,4 +42,8 @@ export function presentResults(r: Results) {
     signals: r.signals,
     recommendations: r.recommendations,
   };
+}
+
+export function presentMood(m: Mood) {
+  return { id: m.id, name: m.name, prompt: m.prompt, windows: m.windows, prioritise_close_friends: m.prioritiseCloseFriends };
 }

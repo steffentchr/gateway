@@ -8,7 +8,11 @@ export interface Account {
   email: string;
   timeZone: string;
   onboardedAt: Date | null;
+  layout: Layout;
 }
+
+export const LAYOUTS = ['cards', 'compact', 'people'] as const;
+export type Layout = (typeof LAYOUTS)[number];
 
 type Purpose = 'sign-in' | 'change-email';
 
@@ -50,8 +54,8 @@ export class Accounts {
     const [row] = await this.sql`
       insert into accounts (email) values (${email})
       on conflict (email) do update set email = excluded.email
-      returning id, email, time_zone, onboarded_at, (xmax = 0) as inserted`;
-    const account: Account = { id: row.id, email: row.email, timeZone: row.timeZone, onboardedAt: row.onboardedAt };
+      returning id, email, time_zone, onboarded_at, layout, (xmax = 0) as inserted`;
+    const account: Account = { id: row.id, email: row.email, timeZone: row.timeZone, onboardedAt: row.onboardedAt, layout: row.layout };
     if (row.inserted) await this.onCreated(account);
     return { account, isNew: row.inserted };
   }
@@ -70,8 +74,13 @@ export class Accounts {
   }
 
   async find(id: number): Promise<Account | null> {
-    const [account] = await this.sql<Account[]>`select id, email, time_zone, onboarded_at from accounts where id = ${id}`;
+    const [account] = await this.sql<Account[]>`select id, email, time_zone, onboarded_at, layout from accounts where id = ${id}`;
     return account ?? null;
+  }
+
+  async setLayout(id: number, layout: string) {
+    if (!(LAYOUTS as readonly string[]).includes(layout)) throw new GatewayError(`Unknown layout ${layout}; use ${LAYOUTS.join(', ')}`);
+    await this.sql`update accounts set layout = ${layout} where id = ${id}`;
   }
 
   async markOnboarded(id: number) {

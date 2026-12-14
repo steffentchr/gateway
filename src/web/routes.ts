@@ -12,7 +12,8 @@ import { agentPage } from './pages/agent.ts';
 import { capsulePage } from './pages/connections.ts';
 import { directoryPage, explorePage, platformPage } from './pages/explore.ts';
 import { feedPage } from './pages/feed.ts';
-import { moodEditPage, moodsPage } from './pages/moods.ts';
+import { controlsPage } from './pages/controls.ts';
+import { moodEditPage } from './pages/moods.ts';
 import { peoplePage } from './pages/people.ts';
 import { doneStep, mcpStep, platformsStep, worldStep, zeroPage } from './pages/start.ts';
 import { codePage, emailPage, welcomePage } from './pages/welcome.ts';
@@ -196,9 +197,31 @@ export function webRoutes(core: Core, options: WebOptions) {
     res.redirect(303, '/explore');
   }));
 
-  // Moods; they move into the algorithm controls with the feed redesign.
+  // Algorithm controls and moods.
 
-  router.get('/moods', page(async (_req, _res, account) => moodsPage(core, account)));
+  router.get('/feed/controls', page(async (_req, _res, account) => controlsPage(core, account)));
+
+  router.post('/feed/controls/rewrite', page(async (req, _res, account) => {
+    const change = String(req.body.change ?? '');
+    return controlsPage(core, account, { change, prompt: await core.generation.rewritePrompt(account.id, change) });
+  }));
+
+  router.post('/feed/controls/save', page(async (req, res, account) => {
+    await core.moods.update(account.id, Number(req.body.mood_id), { prompt: String(req.body.prompt ?? '') });
+    res.redirect(303, '/feed');
+  }));
+
+  router.post('/feed/controls/prioritise', page(async (req, res, account) => {
+    await core.moods.update(account.id, Number(req.body.mood_id), { prioritiseCloseFriends: req.body.on === '1' });
+    res.redirect(303, '/feed/controls');
+  }));
+
+  router.post('/feed/layout', page(async (req, res, account) => {
+    await core.accounts.setLayout(account.id, String(req.body.layout ?? ''));
+    res.redirect(303, localPath(req.body.back, '/feed'));
+  }));
+
+  router.get('/moods', redirect('/feed/controls'));
 
   router.post('/moods', page(async (req, res, account) => {
     await core.moods.create(account.id, {
@@ -206,7 +229,7 @@ export function webRoutes(core: Core, options: WebOptions) {
       prompt: String(req.body.prompt ?? ''),
       windows: parseWindowLines(String(req.body.windows ?? '')),
     });
-    res.redirect(303, '/moods');
+    res.redirect(303, '/feed/controls');
   }));
 
   router.get('/moods/:id', page(async (req, _res, account) => moodEditPage(core, account, Number(req.params.id))));
@@ -217,17 +240,17 @@ export function webRoutes(core: Core, options: WebOptions) {
       prompt: String(req.body.prompt ?? ''),
       windows: parseWindowLines(String(req.body.windows ?? '')),
     });
-    res.redirect(303, '/moods');
+    res.redirect(303, '/feed/controls');
   }));
 
   router.post('/moods/:id/current', page(async (req, res, account) => {
     await core.moods.setCurrent(account.id, Number(req.params.id));
-    res.redirect(303, localPath(req.body.back, '/moods'));
+    res.redirect(303, localPath(req.body.back, '/feed'));
   }));
 
   router.post('/moods/:id/delete', page(async (req, res, account) => {
     await core.moods.delete(account.id, Number(req.params.id));
-    res.redirect(303, '/moods');
+    res.redirect(303, '/feed/controls');
   }));
 
   // Account sheet.

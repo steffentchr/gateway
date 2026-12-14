@@ -7,6 +7,7 @@ import { GatewayError } from '../errors.ts';
 import type { Mood, Moods } from '../moods.ts';
 import { generate, ref, type PlatformBrief, type Recommendation, type Signal } from './engine.ts';
 import type { Llm } from './llm.ts';
+import { rewriteMoodPrompt } from './rewrite.ts';
 
 export interface PostRef {
   platform_id: string;
@@ -15,6 +16,7 @@ export interface PostRef {
 
 export interface Results {
   mood: Mood;
+  summary: string | null;
   generatedAt: Date | null;
   stale: boolean;
   running: boolean;
@@ -102,7 +104,7 @@ export class Generation {
   async results(accountId: number, moodId?: number): Promise<Results> {
     const mood = moodId === undefined ? await this.moods.current(accountId) : await this.moods.get(accountId, moodId);
     const [ok] = await this.sql`
-      select signals, recommendations, capsules_as_of, finished_at from result_sets where mood_id = ${mood.id} and status = 'ok' order by id desc limit 1`;
+      select summary, signals, recommendations, capsules_as_of, finished_at from result_sets where mood_id = ${mood.id} and status = 'ok' order by id desc limit 1`;
     const [latest] = await this.sql`select status, error from result_sets where mood_id = ${mood.id} order by id desc limit 1`;
     const [account] = await this.sql`select capsules_changed_at from accounts where id = ${accountId}`;
     const done = await this.done(accountId);
@@ -115,7 +117,8 @@ export class Generation {
       (r) => !dismissed.has(r.id) && !(r.ref && r.matched_from && mismatched.has(mismatchPair(r.ref, r.matched_from.ref).join('|'))),
     );
     return {
-      mood: { id: mood.id, name: mood.name, prompt: mood.prompt, windows: mood.windows },
+      mood: { id: mood.id, name: mood.name, prompt: mood.prompt, windows: mood.windows, prioritiseCloseFriends: mood.prioritiseCloseFriends },
+      summary: ok?.summary ?? null,
       generatedAt: ok?.finishedAt ?? null,
       stale: Boolean(account.capsulesChangedAt && (!ok || !ok.capsulesAsOf || account.capsulesChangedAt > ok.capsulesAsOf)),
       running: this.runs.has(mood.id),
@@ -123,6 +126,11 @@ export class Generation {
       signals,
       recommendations,
     };
+  }
+
+  async rewritePrompt(accountId: number, change: string, moodId?: number) {
+    const mood = moodId === undefined ? await this.moods.current(accountId) : await this.moods.get(accountId, moodId);
+    return rewriteMoodPrompt(this.llm, mood, change);
   }
 
   async dismiss(accountId: number, recommendationId: string, moodId?: number) {
@@ -181,12 +189,13 @@ export class Generation {
           coreProfile: coreProfile.generated || coreProfile.edits ? coreProfile : null,
           dismissed: await this.dismissed(moodId),
           mismatches: await this.mismatches(accountId),
+          prioritiseCloseFriends: mood.prioritiseCloseFriends,
         },
         this.llm,
       );
       await this.sql`
-        insert into result_sets (account_id, mood_id, status, signals, recommendations, capsules_as_of, started_at)
-        values (${accountId}, ${moodId}, 'ok', ${this.sql.json(result.signals as any)}, ${this.sql.json(result.recommendations as any)},
+        insert into result_sets (account_id, mood_id, status, summary, signals, recommendations, capsules_as_of, started_at)
+        values (${accountId}, ${moodId}, 'ok', ${result.summary}, ${this.sql.json(result.signals as any)}, ${this.sql.json(result.recommendations as any)},
           ${account.capsulesChangedAt}, ${startedAt})`;
     } catch (err) {
       const message = err instanceof GatewayError ? err.message : `Generation failed: ${(err as Error).message}`;

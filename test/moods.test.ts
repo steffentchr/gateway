@@ -122,7 +122,7 @@ describe('moods screen', () => {
   test('lists moods and switches the current mood', async () => {
     const { browser, mcp } = await signedInMcp(t, 'anna');
     const footy = await mcp.call('create_mood', { name: 'Football', prompt: 'Superliga' });
-    const page = await browser.get('/moods');
+    const page = await browser.get('/feed/controls');
     expect(page.html).toMatch(/data-mood="\d+"[^>]*data-current="true"[^>]*>[\s\S]*?What(&#39;|')s going on/);
     await browser.post(`/moods/${footy.id}/current`);
     expect((await mcp.call('get_current_mood')).name).toBe('Football');

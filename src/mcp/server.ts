@@ -6,7 +6,7 @@ import { capsuleJsonSchema, type Capsule } from '../capsules.ts';
 import type { Core } from '../core.ts';
 import { GatewayError } from '../errors.ts';
 import { DAYS } from '../moods.ts';
-import { presentConnection, presentPlatform, presentPlatformCard, presentResults } from '../present.ts';
+import { presentConnection, presentMood, presentPlatform, presentPlatformCard, presentResults } from '../present.ts';
 
 type Handler<S extends ZodRawShape> = (args: z.infer<z.ZodObject<S>>) => Promise<unknown>;
 
@@ -105,11 +105,11 @@ export function buildMcpServer(core: Core, accountId: number) {
     .optional()
     .describe("Recurring time slots, in the user's time zone, when this mood becomes current by itself. Windows of different moods can't overlap.");
 
-  addTool(server, 'list_moods', "The user's moods.", {}, async () => ({ moods: await core.moods.list(accountId) }));
+  addTool(server, 'list_moods', "The user's moods.", {}, async () => ({ moods: (await core.moods.list(accountId)).map(presentMood) }));
 
   addTool(server, 'get_current_mood', 'The mood the user is in now, since when, and their time zone.', {}, async () => {
     const { since, timeZone, ...mood } = await core.moods.current(accountId);
-    return { ...mood, since: since.toISOString(), time_zone: timeZone };
+    return { ...presentMood(mood), since: since.toISOString(), time_zone: timeZone };
   });
 
   addTool(server, 'set_current_mood', 'Switch the current mood. A manual switch holds until the next mood window starts.', { mood_id: z.number().int() }, async (a) => {
@@ -117,12 +117,28 @@ export function buildMcpServer(core: Core, accountId: number) {
   });
 
   addTool(server, 'create_mood', 'Create a mood: a name and a plain-language prompt describing what to show.', { name: z.string(), prompt: z.string(), windows }, async (a) =>
-    core.moods.create(accountId, a),
+    presentMood(await core.moods.create(accountId, a)),
   );
 
-  addTool(server, 'update_mood', "Change a mood's name, prompt or windows.", { mood_id: z.number().int(), name: z.string().optional(), prompt: z.string().optional(), windows }, async (a) =>
-    core.moods.update(accountId, a.mood_id, a),
+  addTool(
+    server,
+    'update_mood',
+    "Change a mood's name, prompt, windows, or whether it puts close friends first. A new name, prompt or switch regenerates the mood.",
+    { mood_id: z.number().int(), name: z.string().optional(), prompt: z.string().optional(), windows, prioritise_close_friends: z.boolean().optional() },
+    async (a) => presentMood(await core.moods.update(accountId, a.mood_id, { ...a, prioritiseCloseFriends: a.prioritise_close_friends })),
   );
+
+  addTool(
+    server,
+    'rewrite_mood_prompt',
+    "Fold a change, in the user's words, into a mood's prompt (the current mood by default). Returns the proposed prompt without saving it; save it with update_mood once the user agrees.",
+    { change: z.string(), mood_id: z.number().int().optional() },
+    async (a) => ({ prompt: await core.generation.rewritePrompt(accountId, a.change, a.mood_id) }),
+  );
+
+  addTool(server, 'set_layout', 'How the feed is laid out for the user: cards, compact, or people (grouped by person).', { layout: z.string() }, async (a) => {
+    await core.accounts.setLayout(accountId, a.layout);
+  });
 
   addTool(server, 'delete_mood', "Delete a mood. The last mood can't be deleted.", { mood_id: z.number().int() }, async (a) => {
     await core.moods.delete(accountId, a.mood_id);

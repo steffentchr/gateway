@@ -125,3 +125,34 @@ describe('talking to the LLM', () => {
     expect(prompt).not.toMatch(/linkedin:p0\b/);
   });
 });
+
+describe('signal types and the summary', () => {
+  test('each signal carries a type from the fixed set, and unknown types become post', async () => {
+    const llm = new FakeLlm({
+      signals: [
+        { kind: 'post', type: 'event', title: 'Gig', reason: 'r', posts: ['linkedin:l1'] },
+        { kind: 'post', type: 'gossip', title: 'Odd', reason: 'r', posts: ['linkedin:l2'] },
+        { kind: 'post', title: 'Untyped', reason: 'r', posts: ['bluesky:b1'] },
+      ],
+    });
+    const { signals } = await generate(input(), llm);
+    expect(signals.map((s) => s.type)).toEqual(['event', 'post', 'post']);
+  });
+
+  test('the summary is the model\'s summary, or the first digest\'s when it gave none', async () => {
+    const withSummary = await generate(input(), new FakeLlm({ summary: 'Two friends posted.', signals: [] }));
+    expect(withSummary.summary).toBe('Two friends posted.');
+    const fromDigest = await generate(
+      input(),
+      new FakeLlm({ signals: [{ kind: 'digest', title: 'Week', summary: 'A busy week.', reason: 'r', posts: ['linkedin:l1'] }] }),
+    );
+    expect(fromDigest.summary).toBe('A busy week.');
+    expect((await generate(input(), new FakeLlm({ signals: [] }))).summary).toBeNull();
+  });
+
+  test('a mood that prioritises close friends says so in the prompt', async () => {
+    const llm = new FakeLlm();
+    await generate(input({ prioritiseCloseFriends: true }), llm);
+    expect(llm.lastPrompt).toMatch(/close friends first/i);
+  });
+});
